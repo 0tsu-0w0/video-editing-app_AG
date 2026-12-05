@@ -535,6 +535,28 @@ pub enum EditCommand {
     SetProfilerHud {
         profiler_hud: crate::perf_engine::ProfilerHudConfig,
     },
+    /// v12.0 #65: アクティブシーンの HDR マスタリング（PQ/HLG/4000nit/SDR トリム）設定を更新する
+    SetHdrMastering {
+        hdr_mastering: crate::v120_studio::HdrMasteringConfig,
+    },
+    /// v12.0 #66: アクティブシーンのプロ・カラリスト設定（パワーウィンドウ・6×6 カラーワーパー・フィルムプリント）を更新する
+    SetProColorist {
+        pro_colorist: crate::v120_studio::ProColoristConfig,
+    },
+    /// v12.0 #67: アクティブシーンの統合プロ DAW ミキサー（8 バンド EQ・Phase Vocoder・サイドチェイン）設定を更新する
+    SetProDaw {
+        pro_daw: crate::v120_studio::ProDawConfig,
+    },
+    /// v12.0 #68: テキストアイテムの縦書き・ルビ・縦中横・JIS 禁則設定を更新する
+    SetVerticalTypography {
+        item_id: ItemId,
+        vertical_typography: crate::v120_studio::VerticalTypographyConfig,
+    },
+    /// v12.0 #68: ベクターシェイプの幾何学リピーター設定を更新する
+    SetShapeRepeater {
+        item_id: ItemId,
+        shape_repeater: crate::v120_studio::ShapeRepeaterConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -641,6 +663,11 @@ impl EditCommand {
             Self::SetGpuRenderGraph { .. } => "set_gpu_render_graph",
             Self::SetAdaptivePlayback { .. } => "set_adaptive_playback",
             Self::SetProfilerHud { .. } => "set_profiler_hud",
+            Self::SetHdrMastering { .. } => "set_hdr_mastering",
+            Self::SetProColorist { .. } => "set_pro_colorist",
+            Self::SetProDaw { .. } => "set_pro_daw",
+            Self::SetVerticalTypography { .. } => "set_vertical_typography",
+            Self::SetShapeRepeater { .. } => "set_shape_repeater",
             Self::Batch { .. } => "batch_execute",
         }
     }

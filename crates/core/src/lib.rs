@@ -46,6 +46,7 @@ pub mod text_edit;
 pub mod time;
 pub mod timeline_index;
 pub mod timeline_ops;
+pub mod v120_studio;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -202,8 +203,9 @@ pub use rigging::{
     solve_two_bone_ik,
 };
 pub use scene3d::{
-    Mesh3DConfig, Mesh3DData, Mesh3DPreset, Vertex3D, build_cube_mesh, build_extruded_3d_text_mesh,
-    build_sphere_mesh, build_torus_mesh, encode_mesh_to_glb, parse_gltf_or_glb, resolve_mesh_data,
+    Mesh3DConfig, Mesh3DData, Mesh3DPreset, Vertex3D, build_beveled_3d_text_mesh, build_cube_mesh,
+    build_extruded_3d_text_mesh, build_sphere_mesh, build_torus_mesh, encode_mesh_to_glb,
+    parse_gltf_or_glb, resolve_mesh_data,
 };
 pub use script_import::{
     ScriptBuildConfig, ScriptLine, build_script_timeline_commands, parse_script_auto,
@@ -261,6 +263,21 @@ pub use v80_vfx::{
     AdrCountdownState, AdrCue, AdrSessionConfig, AdrTake, OpticalVfxConfig, OpticalVfxPreset,
     PlanarTrackConfig, PlanarTrackFrame, PlanarTrackResult, PseudoDepthMode, RotoBrushConfig,
     RotoKeyframe, SpatialAudioBusMode, SpatialBusConfig, build_planar_track_corner_pin_command,
+};
+pub use v120_studio::{
+    AafClipRef, AafStemPackageManifest, AafTrackManifest, ColorWarperGrid, ColorWarperPreset,
+    EqFilterType, FilmPrintConfig, FilmPrintStock, HdrLuminanceReport, HdrMasteringConfig,
+    HdrStandard, ParametricEq8Config, ParametricEqBand, PhaseVocoderConfig, PowerWindowGrade,
+    PowerWindowShape, ProColoristConfig, ProDawConfig, RepeaterInstanceTransform, RepeaterPattern,
+    ShapeRepeaterConfig, SidechainCompConfig, VerticalGlyphPlacement, VerticalRubyToken,
+    VerticalTypographyConfig, analyze_hdr_luminance_from_linear_rgb, apply_film_print_stock_rgb,
+    build_aaf_stem_manifest, build_aaf_stem_manifest_json, build_aaf_stem_manifest_xml,
+    build_ffmpeg_hdr_mastering_args, compute_eq_frequency_response_db, compute_rbj_biquad_coeffs,
+    evaluate_power_window_mask, evaluate_shape_repeater_instances,
+    export_dolby_vision_compatible_xml, hlg_arib_b67_to_linear, is_kinsoku_line_end_prohibited,
+    is_kinsoku_line_start_prohibited, layout_vertical_ruby_columns, linear_nits_to_pq_st2084,
+    linear_to_hlg_arib_b67, needs_vertical_glyph_rotation, parse_ruby_markup,
+    pq_st2084_to_linear_nits, tonemap_hdr_nits_to_target,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

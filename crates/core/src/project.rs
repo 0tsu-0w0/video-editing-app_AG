@@ -1403,6 +1403,12 @@ pub struct TimelineItem {
     /// v8.0 #50: ディスプレイスメント／4×4 グリッドワープ設定
     #[serde(default)]
     pub warp_displace: crate::motion_foundry::WarpDisplaceConfig,
+    /// v12.0 #68: 縦書き・ルビ・縦中横・JIS 禁則処理タイポグラフィ設定
+    #[serde(default)]
+    pub vertical_typography: crate::v120_studio::VerticalTypographyConfig,
+    /// v12.0 #68: `VectorShape` 幾何学リピーター設定（放射状/グリッド/螺旋/リニア）
+    #[serde(default)]
+    pub shape_repeater: crate::v120_studio::ShapeRepeaterConfig,
     pub kind: ItemKind,
 }
 
@@ -1490,6 +1496,8 @@ impl TimelineItem {
             roto_brush: crate::v80_vfx::RotoBrushConfig::default(),
             text_on_path: crate::motion_foundry::TextOnPathConfig::default(),
             warp_displace: crate::motion_foundry::WarpDisplaceConfig::default(),
+            vertical_typography: crate::v120_studio::VerticalTypographyConfig::default(),
+            shape_repeater: crate::v120_studio::ShapeRepeaterConfig::default(),
             kind,
         }
     }
@@ -1949,6 +1957,15 @@ pub struct Scene {
     /// v11.0 #61: 完全ゼロコピー GPU レンダリンググラフ設定（VRAM 常駐テクスチャ連結・8K タイル実行）
     #[serde(default)]
     pub gpu_graph: crate::perf_engine::GpuRenderGraphConfig,
+    /// v12.0 #65: HDR マスタリング設定（PQ ST 2084 / HLG ARIB STD-B67 / 4000nit / Dolby Vision XML）
+    #[serde(default)]
+    pub hdr_mastering: crate::v120_studio::HdrMasteringConfig,
+    /// v12.0 #66: プロ・カラリスト設定（パワーウィンドウ・6×6 カラーワーパー・Kodak 2383/Fuji 3513）
+    #[serde(default)]
+    pub pro_colorist: crate::v120_studio::ProColoristConfig,
+    /// v12.0 #67: 統合プロ DAW ミキサー設定（8 バンド EQ・Phase Vocoder・サイドチェインコンプ）
+    #[serde(default)]
+    pub pro_daw: crate::v120_studio::ProDawConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -1979,6 +1996,9 @@ impl Scene {
             spatial_video: crate::spatial_video::SpatialVideoConfig::default(),
             lighting_3d_adv: crate::fluid_cloth::Lighting3DAdvConfig::default(),
             gpu_graph: crate::perf_engine::GpuRenderGraphConfig::default(),
+            hdr_mastering: crate::v120_studio::HdrMasteringConfig::default(),
+            pro_colorist: crate::v120_studio::ProColoristConfig::default(),
+            pro_daw: crate::v120_studio::ProDawConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

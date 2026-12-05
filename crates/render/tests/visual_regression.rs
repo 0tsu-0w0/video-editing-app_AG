@@ -977,9 +977,150 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
         "Profiler HUD overlay must visibly render onto frame when enabled"
     );
 
-    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 9 本 WGSL Naga 検証）
+    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 10 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 9);
+    assert_eq!(stats.validated_shader_count, 10);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
+}
+
+#[test]
+fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
+    let mut proj = Project::new("GoldenV120", ProjectSettings::default());
+    let scene_id = proj.active_scene_id;
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.width = 320;
+        scene.height = 180;
+
+        // #65 HDR マスタリング（PQ 1000nit + SDR トリムプレビュー）
+        scene.hdr_mastering = ve_core::HdrMasteringConfig {
+            enabled: true,
+            standard: ve_core::HdrStandard::Hdr10Pq1000,
+            mastering_peak_nits: 1000.0,
+            sdr_trim_preview: true,
+            ..ve_core::HdrMasteringConfig::default()
+        };
+
+        // #66 プロ・カラリスト（Power Window + 6x6 Color Warper + Kodak 2383）
+        scene.pro_colorist = ve_core::ProColoristConfig {
+            enabled: true,
+            power_windows: vec![ve_core::PowerWindowGrade::default()],
+            color_warper: ve_core::ColorWarperGrid::from_preset(
+                ve_core::ColorWarperPreset::TealOrangeCinema,
+            ),
+            film_print: ve_core::FilmPrintConfig {
+                stock: ve_core::FilmPrintStock::Kodak2383D65,
+                strength: 0.75,
+                density_contrast: 1.08,
+                warmth: 0.05,
+            },
+        };
+
+        // #68 縦書きルビ＋縦中横＋JIS禁則テキスト
+        let mut v_text = TimelineItem::new(
+            "VerticalRubyTitle",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::Text {
+                content: "<rb>映画<rt>えいが</rt></rb>24時間！".into(),
+                font_family: "sans-serif".into(),
+                font_size: 24.0,
+                color: RgbaColor::WHITE,
+                animator: ve_core::TextAnimator::default(),
+            },
+        );
+        v_text.transform.x = 240.0;
+        v_text.transform.y = 90.0;
+        v_text.vertical_typography = ve_core::VerticalTypographyConfig {
+            enabled: true,
+            ..ve_core::VerticalTypographyConfig::default()
+        };
+        scene.layers[0].items.push(v_text);
+
+        // #68 VectorShape 放射リピーター
+        let mut rep_item = TimelineItem::new(
+            "RadialRepeater",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::VectorShape {
+                config: ve_core::VectorShapeConfig {
+                    width: 28.0,
+                    height: 28.0,
+                    fill: ve_core::VectorFillMode::Solid(RgbaColor {
+                        r: 0.25,
+                        g: 0.85,
+                        b: 0.95,
+                        a: 1.0,
+                    }),
+                    ..ve_core::VectorShapeConfig::default()
+                },
+            },
+        );
+        rep_item.transform.x = 85.0;
+        rep_item.transform.y = 90.0;
+        rep_item.shape_repeater = ve_core::ShapeRepeaterConfig {
+            enabled: true,
+            pattern: ve_core::RepeaterPattern::Radial,
+            copies: 6,
+            radius_px: 34.0,
+            delay_sec_per_copy: 0.0,
+            ..ve_core::ShapeRepeaterConfig::default()
+        };
+        scene.layers[1].items.push(rep_item);
+
+        // #68 3D 面取り押し出しテキスト
+        let mut bevel_3d = TimelineItem::new(
+            "Beveled3DTitle",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::Mesh3D {
+                config: ve_core::Mesh3DConfig {
+                    preset: ve_core::Mesh3DPreset::ExtrudedText,
+                    text_content: "HDR".into(),
+                    extrude_depth: 0.35,
+                    bevel_size: 0.08,
+                    bevel_segments: 3,
+                    width: 120.0,
+                    height: 80.0,
+                    ..ve_core::Mesh3DConfig::default()
+                },
+            },
+        );
+        bevel_3d.transform.x = 160.0;
+        bevel_3d.transform.y = 90.0;
+        scene.layers[2].items.push(bevel_3d);
+    }
+
+    let t = RationalTime::from_seconds(0.5);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let (f1, rep1) = g1
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    let (f2, _rep2) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+
+    // 決定論的完全一致
+    assert_eq!(f1.to_rgba8_srgb(), f2.to_rgba8_srgb());
+    assert!(
+        rep1.pass_breakdown
+            .iter()
+            .any(|p| p.pass_name == "ProColorist"),
+        "expected ProColorist pass timing sample: {:?}",
+        rep1.pass_breakdown
+    );
+    assert!(
+        rep1.pass_breakdown
+            .iter()
+            .any(|p| p.pass_name == "HdrMastering"),
+        "expected HdrMastering pass timing sample: {:?}",
+        rep1.pass_breakdown
+    );
+
+    // 全 10 本 WGSL シェーダー Naga 静的検証（v12.0 HDR_COLOR_WARPER_WGSL を含む）
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 10);
+    assert!(checks.iter().all(|c| c.valid));
 }
