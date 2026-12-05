@@ -547,6 +547,12 @@ impl RenderGraph {
                 if item.warp_displace.enabled {
                     item.warp_displace.luma_displace_px *= uniform;
                 }
+                if item.shape_repeater.enabled {
+                    item.shape_repeater.offset_x *= sx;
+                    item.shape_repeater.offset_y *= sy;
+                    item.shape_repeater.radius_px *= uniform;
+                    item.shape_repeater.spiral_growth_px *= uniform;
+                }
             }
         }
         if scaled.optical_vfx.bokeh_enabled {
@@ -772,6 +778,23 @@ impl RenderGraph {
             }
         }
 
+        // v12.0 #66: プロ・カラリスト（トラッキング連動パワーウィンドウ・6×6 カラーワーパー・Kodak 2383 / Fuji 3513 プリント）
+        if scene.pro_colorist.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v120_render::apply_pro_colorist_pass(
+                &mut canvas,
+                scene,
+                &scene.pro_colorist,
+                time,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ProColorist".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v8.0 #51: シネマ光学 VFX（擬似深度ボケ Rack Focus・ゴッドレイ・Brown-Conrady レンズ歪み＆物理色収差）
         if scene.optical_vfx.is_active() {
             let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
@@ -796,6 +819,18 @@ impl RenderGraph {
             if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
                 passes.push(ve_core::PassTimingSample {
                     pass_name: "CinemaFinishing".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v12.0 #65: HDR マスタリング（ST 2084 PQ 1000/4000nit・ARIB STD-B67 HLG・SDR トリムプレビュー）
+        if scene.hdr_mastering.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            let _ = crate::v120_render::apply_hdr_mastering_pass(&mut canvas, &scene.hdr_mastering);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "HdrMastering".into(),
                     duration_us: t0.elapsed().as_micros() as u64,
                 });
             }
@@ -1344,6 +1379,18 @@ impl RenderGraph {
                         local_time.as_seconds() as f32,
                     ));
                 }
+                if item.vertical_typography.enabled {
+                    return Some(crate::v120_render::render_vertical_ruby_text(
+                        &mut self.text_renderer,
+                        content,
+                        font_family,
+                        scaled_font_size,
+                        *color,
+                        &item.text_style,
+                        palette,
+                        &item.vertical_typography,
+                    ));
+                }
                 let kinetic_buf;
                 let effective_content: &str = if item.kinetic_subtitle.enabled {
                     let dur_s = item.duration.as_seconds().max(1e-4);
@@ -1628,14 +1675,27 @@ impl RenderGraph {
                     global_time,
                     expr_audio_bands,
                 );
-                Some(render_vector_shape(
-                    config,
-                    trim_start,
-                    trim_end,
-                    trim_offset,
-                    tf.scale_x,
-                    tf.scale_y,
-                ))
+                if item.shape_repeater.enabled {
+                    Some(crate::v120_render::render_vector_shape_with_repeater(
+                        config,
+                        &item.shape_repeater,
+                        trim_start,
+                        trim_end,
+                        trim_offset,
+                        tf.scale_x,
+                        tf.scale_y,
+                        local_time.as_seconds() as f32,
+                    ))
+                } else {
+                    Some(render_vector_shape(
+                        config,
+                        trim_start,
+                        trim_end,
+                        trim_offset,
+                        tf.scale_x,
+                        tf.scale_y,
+                    ))
+                }
             }
             ItemKind::Mesh3D { config } => {
                 let sw = (config.width * tf.scale_x).round().clamp(16.0, 2048.0) as u32;

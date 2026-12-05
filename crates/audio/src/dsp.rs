@@ -607,6 +607,38 @@ fn apply_audio_effect(
                 floor_db,
             );
         }
+        "parametric_eq_8" => {
+            let mut eq_cfg = ve_core::ParametricEq8Config {
+                enabled: true,
+                ..ve_core::ParametricEq8Config::default()
+            };
+            for (idx, band) in eq_cfg.bands.iter_mut().enumerate() {
+                if let Some(&g) = node.params.get(&format!("band{idx}_db")) {
+                    band.gain_db = g.clamp(-24.0, 24.0);
+                    band.enabled = true;
+                }
+                if let Some(&f) = node.params.get(&format!("band{idx}_hz")) {
+                    band.freq_hz = f.clamp(20.0, 20_000.0);
+                }
+            }
+            crate::pro_daw::apply_parametric_eq_8(samples, channels, sample_rate, &eq_cfg);
+        }
+        "phase_vocoder_pitch" => {
+            let semis = node
+                .params
+                .get("semitones")
+                .copied()
+                .unwrap_or(0.0)
+                .clamp(-12.0, 12.0);
+            let preserve = node.params.get("preserve_formants").copied().unwrap_or(1.0) >= 0.5;
+            if semis.abs() >= 0.05 {
+                let processed = crate::pro_daw::process_phase_vocoder_pcm(
+                    samples, channels, 1.0, semis, preserve, 1024,
+                );
+                let n = samples.len().min(processed.len());
+                samples[..n].copy_from_slice(&processed[..n]);
+            }
+        }
         _ => {}
     }
 }

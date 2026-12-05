@@ -19,6 +19,7 @@ pub mod sprite;
 pub mod text;
 pub mod v09_fx;
 pub mod v100_render;
+pub mod v120_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -99,6 +100,10 @@ pub use v80_render::{
 pub use v90_render::{draw_live_tally_hud, render_live_stinger_transition, render_vtuber_avatar};
 pub use v100_render::{
     render_cloth_sim_item, render_fluid_sim_item, render_spatial_360_and_stereo_pass,
+};
+pub use v120_render::{
+    HDR_COLOR_WARPER_WGSL, HdrNitWaveformScope, apply_hdr_mastering_pass, apply_pro_colorist_pass,
+    compute_hdr_nit_waveform, render_vector_shape_with_repeater, render_vertical_ruby_text,
 };
 pub use vfx_track::{
     CameraMotionSample, StabilizeConfig, analyze_camera_shake, apply_corner_pin,

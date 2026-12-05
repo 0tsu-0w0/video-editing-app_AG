@@ -2,7 +2,7 @@
 //!
 //! 既存の 6 スタジオ Hub 内サブタブとしてトップバー肥大化ゼロ・機能ゼロ欠落で統合される:
 //! - VFX & Motion Hub:
-//!   - `ui_gpu_render_graph_tab` (#61 完全ゼロコピー GPU レンダリンググラフ＆全 9 WGSL Naga 検証)
+//!   - `ui_gpu_render_graph_tab` (#61 完全ゼロコピー GPU レンダリンググラフ＆全 10 WGSL Naga 検証)
 //! - Edit Hub:
 //!   - `ui_adaptive_prerender_tab` (#62 適応解像度 8K 再生＆複雑度ホットスポット事前レンダリング)
 //! - Deliver Hub:
@@ -50,7 +50,7 @@ impl Default for V110PanelsState {
     fn default() -> Self {
         Self {
             gpu_bench_result: None,
-            gpu_status: "VRAM 常駐 Ping-Pong WGSL Compute 連結グラフ（全 9 本組み込み WGSL・決定論 CPU フォールバック）".into(),
+            gpu_status: "VRAM 常駐 Ping-Pong WGSL Compute 連結グラフ（全 10 本組み込み WGSL・決定論 CPU フォールバック）".into(),
             adaptive_scale: AdaptiveScaleState::default(),
             prerender_plan: None,
             adaptive_status: "EMA ヒステリシス適応解像度（1/1→1/2→1/4・停止時 1/1 即復帰）＆複雑度ホットスポット事前レンダリング".into(),

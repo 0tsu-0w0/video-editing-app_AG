@@ -284,6 +284,9 @@ pub(super) fn apply_command(
                 spatial_video: crate::spatial_video::SpatialVideoConfig::default(),
                 lighting_3d_adv: crate::fluid_cloth::Lighting3DAdvConfig::default(),
                 gpu_graph: crate::perf_engine::GpuRenderGraphConfig::default(),
+                hdr_mastering: crate::v120_studio::HdrMasteringConfig::default(),
+                pro_colorist: crate::v120_studio::ProColoristConfig::default(),
+                pro_daw: crate::v120_studio::ProDawConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1434,6 +1437,88 @@ pub(super) fn apply_command(
             let mut next = profiler_hud.clone();
             next.warn_frame_ms = next.warn_frame_ms.clamp(4.0, 200.0);
             project.profiler_hud = next;
+            Ok(())
+        }
+        EditCommand::SetHdrMastering { hdr_mastering } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = hdr_mastering.clone();
+            next.reference_white_nits = next.reference_white_nits.clamp(80.0, 1000.0);
+            next.mastering_peak_nits = next.mastering_peak_nits.clamp(100.0, 10_000.0);
+            next.mastering_min_nits = next.mastering_min_nits.clamp(0.0001, 0.5);
+            next.rolloff_knee_nits = next
+                .rolloff_knee_nits
+                .clamp(50.0, next.mastering_peak_nits * 0.95);
+            next.sdr_trim_gain = next.sdr_trim_gain.clamp(0.2, 2.5);
+            next.sdr_trim_saturation = next.sdr_trim_saturation.clamp(0.0, 2.5);
+            scene.hdr_mastering = next;
+            Ok(())
+        }
+        EditCommand::SetProColorist { pro_colorist } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = pro_colorist.clone();
+            next.film_print.strength = next.film_print.strength.clamp(0.0, 1.0);
+            next.film_print.density_contrast = next.film_print.density_contrast.clamp(0.5, 1.8);
+            next.film_print.warmth = next.film_print.warmth.clamp(-0.5, 0.5);
+            for pw in &mut next.power_windows {
+                pw.softness = pw.softness.clamp(0.005, 0.6);
+                pw.inside_exposure = pw.inside_exposure.clamp(-3.0, 3.0);
+                pw.outside_exposure = pw.outside_exposure.clamp(-3.0, 3.0);
+                pw.inside_saturation = pw.inside_saturation.clamp(0.0, 2.5);
+                pw.outside_saturation = pw.outside_saturation.clamp(0.0, 2.5);
+            }
+            scene.pro_colorist = next;
+            Ok(())
+        }
+        EditCommand::SetProDaw { pro_daw } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = pro_daw.clone();
+            for b in &mut next.eq8.bands {
+                b.freq_hz = b.freq_hz.clamp(20.0, 20_000.0);
+                b.gain_db = b.gain_db.clamp(-24.0, 24.0);
+                b.q = b.q.clamp(0.15, 18.0);
+            }
+            next.phase_vocoder.time_stretch_ratio =
+                next.phase_vocoder.time_stretch_ratio.clamp(0.5, 2.0);
+            next.phase_vocoder.pitch_shift_semitones =
+                next.phase_vocoder.pitch_shift_semitones.clamp(-12.0, 12.0);
+            next.phase_vocoder.fft_size = next.phase_vocoder.fft_size.clamp(512, 2048);
+            next.sidechain_comp.threshold_db = next.sidechain_comp.threshold_db.clamp(-60.0, 0.0);
+            next.sidechain_comp.ratio = next.sidechain_comp.ratio.clamp(1.0, 20.0);
+            scene.pro_daw = next;
+            Ok(())
+        }
+        EditCommand::SetVerticalTypography {
+            item_id,
+            vertical_typography,
+        } => {
+            let item = find_item_mut(project, *item_id)?;
+            let mut next = vertical_typography.clone();
+            next.ruby_scale = next.ruby_scale.clamp(0.30, 0.65);
+            next.ruby_offset_em = next.ruby_offset_em.clamp(0.45, 1.1);
+            next.char_spacing_em = next.char_spacing_em.clamp(0.8, 2.2);
+            next.column_spacing_em = next.column_spacing_em.clamp(1.1, 3.2);
+            next.max_chars_per_column = next.max_chars_per_column.clamp(3, 64);
+            item.vertical_typography = next;
+            Ok(())
+        }
+        EditCommand::SetShapeRepeater {
+            item_id,
+            shape_repeater,
+        } => {
+            let item = find_item_mut(project, *item_id)?;
+            let mut next = shape_repeater.clone();
+            next.copies = next.copies.clamp(1, 48);
+            next.grid_cols = next.grid_cols.clamp(1, 16);
+            next.scale_decay = next.scale_decay.clamp(0.5, 1.25);
+            next.opacity_decay = next.opacity_decay.clamp(0.4, 1.0);
+            next.delay_sec_per_copy = next.delay_sec_per_copy.clamp(0.0, 2.0);
+            item.shape_repeater = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

@@ -941,9 +941,9 @@ mod tests {
     use ve_core::PassTimingSample;
 
     #[test]
-    fn v110_zero_copy_wgsl_shader_validates_and_benchmark_passes_all_nine() {
+    fn v110_zero_copy_wgsl_shader_validates_and_benchmark_passes_all_ten() {
         let stats = benchmark_v110_zero_copy_graph(160, 90);
-        assert_eq!(stats.validated_shader_count, 9);
+        assert_eq!(stats.validated_shader_count, 10);
         assert!(stats.all_shaders_valid);
         assert_eq!(stats.chained_passes, 2);
         assert_eq!(stats.intermediate_cpu_readbacks, 0);

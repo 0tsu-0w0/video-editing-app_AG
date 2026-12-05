@@ -1,5 +1,25 @@
 # Changelog
 
+## [12.0.0] - 2026-12-05
+
+Cinema Color Science, HDR Mastering, Pro DAW & Typography 2.0 マイルストーン **v12.0（#65〜#68）** を実装し、ロードマップ累計 **68 項目達成・全 108 MCP ツール / 12 ドメイン・全 10 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #65 HDR マスタリング完成（ST 2084 PQ 1000–4000nit / ARIB STD-B67 HLG・MaxCLL/MaxFALL・Dolby Vision XML）
+* `ve-core` / `ve-render`: `v120_studio` / `v120_render` モジュール — ST 2084 PQ (`linear_nits_to_pq_st2084` / `pq_st2084_to_linear_nits`) ＆ ARIB STD-B67 HLG (`linear_to_hlg_arib_b67` / `hlg_arib_b67_to_linear`) OETF/EOTF、ハイライトロールオフ `tonemap_hdr_nits_to_target`、SDR トリムパス同時プレビュー、MaxCLL/MaxFALL 実フレーム輝度解析 `analyze_hdr_luminance_from_linear_rgb` ＆ Nit キャリブレーション済み HDR Waveform スコープ `compute_hdr_nit_waveform`、Dolby Vision CMv4.0 互換 XML 書き出し `export_dolby_vision_compatible_xml`、FFmpeg HDR10/HLG メタデータ引数生成 `build_ffmpeg_hdr_mastering_args`、および第 10 本目の組み込み WGSL Compute シェーダー `HDR_COLOR_WARPER_WGSL`（Naga 一括静的検証済・`Scene::hdr_mastering` / `EditCommand::SetHdrMastering`）を実装
+* `ve-app` / `ve-mcp`: Color Hub 内「🌈 HDR マスタリング＆Nit Waveform (#65)」タブ、MCP `master_hdr_and_analyze_cll` ツールを追加
+
+### #66 プロ・カラリスト専用ツール群（トラッキング連動パワーウィンドウ・6×6 カラーワーパー・フィルムプリント 2383/3513）
+* `ve-core` / `ve-render`: 対象アイテムのキーフレーム/位置変位へ自動追従する楕円・多角形・線形グラデーション Power Window（内側/外側独立露出・彩度・色温度 `PowerWindowGrade` / `evaluate_power_window_mask`）、6 色相×6 彩度リング双線形補間 2D 色度メッシュ `ColorWarperGrid`（4 プリセット付）、および H&D 特性曲線＋色素クロストーク行列による Kodak 2383 (D65/D55) / Fuji 3513 (D65) 銀塩フィルムプリント物理モデル `apply_film_print_stock_rgb` を `RenderGraph`（`ProColorist` パス・`Scene::pro_colorist` / `EditCommand::SetProColorist`）へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🎨 Power Window・カラーワーパー・2383 フィルム (#66)」タブ（6×6 色度ウェブキャンバス付）、MCP `grade_power_window_and_color_warper` ツールを追加
+
+### #67 統合プロ DAW ミキサー ＆ ノンリニア音声編集（8-Band 視覚 EQ・STFT Phase Vocoder・サイドチェイン・STEM/AAF）
+* `ve-core` / `ve-audio`: Pure-Rust Radix-2 FFT/IFFT ＆ リアルタイム対数 FFT スペクトラムアナライザ `compute_fft_spectrum_db`、RBJ 双二次フィルタによる 8 バンドパラメトリック EQ（`apply_parametric_eq_8` / `compute_eq_frequency_response_db`）、STFT 位相ボコーダーによるピッチ維持タイムストレッチ＆フォルマント保護ピッチシフト `phase_vocoder_time_stretch_mono` / `process_phase_vocoder_pcm`、ソフトニー対応サイドチェインコンプレッサー `apply_sidechain_compressor`、`AudioGraph` DSP 2 種追加（`"parametric_eq_8"` / `"phase_vocoder_pitch"`）、および Pro Tools / Audition 互換マルチトラック STEM WAV＋AAF JSON/XML マニフェスト一括書き出し `export_project_stems_and_aaf`（`Scene::pro_daw` / `EditCommand::SetProDaw`）を実装
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎚 統合プロ DAW ミキサー（8-Band EQ・Phase Vocoder・STEM/AAF）(#67)」タブ（視覚 EQ カーブ＋FFT スペクトラム重畳キャンバス付）、MCP `pro_daw_stretch_eq_and_stems` ツールを追加
+
+### #68 高度タイポグラフィ ＆ モーショングラフィックス 2.0（縦書き/ルビ完全組版・幾何学リピーター・3D 面取り押し出し文字）
+* `ve-core` / `ve-render`: 日本語縦書き完全組版エンジン `layout_vertical_ruby_columns` / `render_vertical_ruby_text`（右→左列組版・2 桁数字自動縦中横・長音/括弧 90° CW 回転・JIS X 4051 行頭/行末禁則処理・`<rb>漢字<rt>かんじ</rt></rb>` ＆ `｜漢字《かんじ》` ルビ自動配置、`TimelineItem::vertical_typography` / `EditCommand::SetVerticalTypography`）、`VectorShape` プロシージャル幾何学リピーター `evaluate_shape_repeater_instances` / `render_vector_shape_with_repeater`（Linear / Radial / Grid / Spiral＋スケール/不透明度減衰＆遅延出現アニメ、`TimelineItem::shape_repeater` / `EditCommand::SetShapeRepeater`）、および `Mesh3D` 多段面取りベベル付き 3D 押し出しジェネレータ `build_beveled_3d_text_mesh`（`bevel_size` / `bevel_segments`）を実装
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「✒ 縦書きルビ・幾何学リピーター・3D ベベル文字 (#68)」タブ、MCP `create_vertical_ruby_text_and_repeater` ツール（第 12 ドメイン `v120_hdr_daw_typography`・**全 108 MCP ツール / 12 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel` を追加
+
 ## [11.0.0] - 2026-11-27
 
 Zero-Copy GPU Engine, Real-Time 8K & Native Studio Performance マイルストーン **v11.0（#61〜#64）** を実装し、ロードマップ累計 **64 項目達成・全 104 MCP ツール / 11 ドメイン・全 9 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

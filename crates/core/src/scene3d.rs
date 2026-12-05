@@ -53,6 +53,12 @@ pub struct Mesh3DConfig {
     /// 3D 押し出し奥行き (0.05..=2.0)
     #[serde(default = "default_extrude_depth")]
     pub extrude_depth: f32,
+    /// v12.0 #68: 3D 押し出しベベル面取りサイズ (0.0 = フラット / 0.01..=0.4 = 面取りベベル)
+    #[serde(default)]
+    pub bevel_size: f32,
+    /// v12.0 #68: 3D ベベル分割数 (1..=4)
+    #[serde(default = "default_bevel_segments")]
+    pub bevel_segments: u32,
     /// PBR アルベド基本色
     #[serde(default = "default_mesh_color")]
     pub base_color: RgbaColor,
@@ -90,6 +96,9 @@ fn default_3d_text() -> String {
 }
 fn default_extrude_depth() -> f32 {
     0.32
+}
+fn default_bevel_segments() -> u32 {
+    2
 }
 fn default_mesh_color() -> RgbaColor {
     RgbaColor {
@@ -131,6 +140,8 @@ impl Default for Mesh3DConfig {
             gltf_path: None,
             text_content: default_3d_text(),
             extrude_depth: default_extrude_depth(),
+            bevel_size: 0.0,
+            bevel_segments: default_bevel_segments(),
             base_color: default_mesh_color(),
             metallic: default_metallic(),
             roughness: default_roughness(),
@@ -401,6 +412,16 @@ pub fn build_torus_mesh(major_segs: u32, minor_segs: u32) -> Mesh3DData {
 
 /// 5x7 ドットグリフから 3D 押し出し立体テキストメッシュを構築する（文字ごとに前面・背面・側面を生成）
 pub fn build_extruded_3d_text_mesh(text: &str, depth: f32) -> Mesh3DData {
+    build_beveled_3d_text_mesh(text, depth, 0.0, 1)
+}
+
+/// v12.0 #68: 5x7 ドットグリフからベベル面取り付き 3D 立体押し出しタイトルメッシュを生成する
+pub fn build_beveled_3d_text_mesh(
+    text: &str,
+    depth: f32,
+    bevel_size: f32,
+    bevel_segments: u32,
+) -> Mesh3DData {
     let clean: Vec<char> = text.trim().chars().take(12).collect();
     let chars = if clean.is_empty() {
         vec!['3', 'D']
@@ -408,6 +429,8 @@ pub fn build_extruded_3d_text_mesh(text: &str, depth: f32) -> Mesh3DData {
         clean
     };
     let half_d = (depth.clamp(0.05, 1.5)) * 0.5;
+    let bevel = bevel_size.clamp(0.0, 0.35);
+    let segs = bevel_segments.clamp(1, 4);
     let mut vertices = Vec::new();
     let mut indices = Vec::new();
 
@@ -428,12 +451,23 @@ pub fn build_extruded_3d_text_mesh(text: &str, depth: f32) -> Mesh3DData {
                 let x1 = x0 + cell * 0.94;
                 let y1 = (3.5 - row_idx as f32) * cell;
                 let y0 = y1 - cell * 0.94;
-                push_box(
-                    &mut vertices,
-                    &mut indices,
-                    [x0, y0, -half_d],
-                    [x1, y1, half_d],
-                );
+                if bevel > 0.002 {
+                    push_beveled_box(
+                        &mut vertices,
+                        &mut indices,
+                        [x0, y0, -half_d],
+                        [x1, y1, half_d],
+                        bevel,
+                        segs,
+                    );
+                } else {
+                    push_box(
+                        &mut vertices,
+                        &mut indices,
+                        [x0, y0, -half_d],
+                        [x1, y1, half_d],
+                    );
+                }
             }
         }
     }
@@ -445,6 +479,136 @@ pub fn build_extruded_3d_text_mesh(text: &str, depth: f32) -> Mesh3DData {
     };
     mesh.normalize_bounds();
     mesh
+}
+
+fn push_beveled_box(
+    vertices: &mut Vec<Vertex3D>,
+    indices: &mut Vec<u32>,
+    min: [f32; 3],
+    max: [f32; 3],
+    bevel_frac: f32,
+    segments: u32,
+) {
+    let [x0, y0, z0] = min;
+    let [x1, y1, z1] = max;
+    let bw = ((x1 - x0).min(y1 - y0) * 0.42 * bevel_frac).min((z1 - z0) * 0.35);
+    let bz = bw.min((z1 - z0) * 0.35);
+    if bw <= 1e-5 || bz <= 1e-5 {
+        push_box(vertices, indices, min, max);
+        return;
+    }
+
+    // Z 軸に沿った断面プロファイル (z, inset_xy, normal_z_bias)
+    let mut rings: Vec<(f32, f32)> = Vec::with_capacity((segments as usize) * 2 + 2);
+    for s in 0..=segments {
+        let ang = (s as f32 / segments as f32) * std::f32::consts::FRAC_PI_2;
+        let z = z1 - bz * (1.0 - ang.cos());
+        let inset = bw * (1.0 - ang.sin());
+        rings.push((z, inset));
+    }
+    for s in 0..=segments {
+        let ang = (s as f32 / segments as f32) * std::f32::consts::FRAC_PI_2;
+        let z = z0 + bz * (1.0 - ang.sin());
+        let inset = bw * (1.0 - ang.cos());
+        rings.push((z, inset));
+    }
+
+    let push_quad =
+        |verts: &mut Vec<Vertex3D>, idxs: &mut Vec<u32>, p: [[f32; 3]; 4], n: [f32; 3]| {
+            let base = verts.len() as u32;
+            let uvs = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+            for (pos, uv) in p.into_iter().zip(uvs) {
+                verts.push(Vertex3D { pos, normal: n, uv });
+            }
+            idxs.extend_from_slice(&[base, base + 1, base + 2, base, base + 2, base + 3]);
+        };
+
+    // 前面キャップ
+    let (fz, fi) = rings[0];
+    push_quad(
+        vertices,
+        indices,
+        [
+            [x0 + fi, y0 + fi, fz],
+            [x1 - fi, y0 + fi, fz],
+            [x1 - fi, y1 - fi, fz],
+            [x0 + fi, y1 - fi, fz],
+        ],
+        [0.0, 0.0, 1.0],
+    );
+    // 背面キャップ
+    let (rz, ri) = *rings.last().unwrap();
+    push_quad(
+        vertices,
+        indices,
+        [
+            [x1 - ri, y0 + ri, rz],
+            [x0 + ri, y0 + ri, rz],
+            [x0 + ri, y1 - ri, rz],
+            [x1 - ri, y1 - ri, rz],
+        ],
+        [0.0, 0.0, -1.0],
+    );
+
+    // 隣接リング間を 4 側面（ベベル斜面＋側面）で接続
+    for pair in rings.windows(2) {
+        let (za, ia) = pair[0];
+        let (zb, ib) = pair[1];
+        let dz = (za - zb).abs().max(1e-6);
+        let di = ib - ia;
+        let norm_len = (dz * dz + di * di).sqrt().max(1e-6);
+        let nz = (-di / norm_len).clamp(-1.0, 1.0);
+        let nxy = (dz / norm_len).clamp(0.0, 1.0);
+
+        // 右面 (+X)
+        push_quad(
+            vertices,
+            indices,
+            [
+                [x1 - ia, y0 + ia, za],
+                [x1 - ib, y0 + ib, zb],
+                [x1 - ib, y1 - ib, zb],
+                [x1 - ia, y1 - ia, za],
+            ],
+            [nxy, 0.0, nz],
+        );
+        // 左面 (-X)
+        push_quad(
+            vertices,
+            indices,
+            [
+                [x0 + ib, y0 + ib, zb],
+                [x0 + ia, y0 + ia, za],
+                [x0 + ia, y1 - ia, za],
+                [x0 + ib, y1 - ib, zb],
+            ],
+            [-nxy, 0.0, nz],
+        );
+        // 上面 (+Y)
+        push_quad(
+            vertices,
+            indices,
+            [
+                [x0 + ia, y1 - ia, za],
+                [x1 - ia, y1 - ia, za],
+                [x1 - ib, y1 - ib, zb],
+                [x0 + ib, y1 - ib, zb],
+            ],
+            [0.0, nxy, nz],
+        );
+        // 下面 (-Y)
+        push_quad(
+            vertices,
+            indices,
+            [
+                [x0 + ib, y0 + ib, zb],
+                [x1 - ib, y0 + ib, zb],
+                [x1 - ia, y0 + ia, za],
+                [x0 + ia, y0 + ia, za],
+            ],
+            [0.0, -nxy, nz],
+        );
+    }
 }
 
 fn push_box(vertices: &mut Vec<Vertex3D>, indices: &mut Vec<u32>, min: [f32; 3], max: [f32; 3]) {
@@ -859,9 +1023,12 @@ pub fn resolve_mesh_data(cfg: &Mesh3DConfig, base_dir: Option<&Path>) -> Mesh3DD
         Mesh3DPreset::Cube => build_cube_mesh(),
         Mesh3DPreset::Sphere => build_sphere_mesh(16, 24),
         Mesh3DPreset::Torus => build_torus_mesh(28, 14),
-        Mesh3DPreset::ExtrudedText => {
-            build_extruded_3d_text_mesh(&cfg.text_content, cfg.extrude_depth)
-        }
+        Mesh3DPreset::ExtrudedText => build_beveled_3d_text_mesh(
+            &cfg.text_content,
+            cfg.extrude_depth,
+            cfg.bevel_size,
+            cfg.bevel_segments,
+        ),
         Mesh3DPreset::GltfFile => {
             if let Some(p) = cfg.gltf_path.as_deref()
                 && !p.trim().is_empty()

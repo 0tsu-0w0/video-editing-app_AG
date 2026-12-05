@@ -1,4 +1,4 @@
-# アーキテクチャ設計書 (`video-editing-app_AG` — v11.0.0)
+# アーキテクチャ設計書 (`video-editing-app_AG` — v12.0.0)
 
 ## 1. ワークスペース依存関係（8 クレート・Pure Rust・ゼロ `unsafe`）
 
@@ -6,14 +6,14 @@
 
 ```mermaid
 flowchart TD
-    app["ve-app (eframe / egui_dock / Tri-Workspace + 6 Studio Hubs + 適応8K/HUD)"]
-    mcp["ve-mcp (内蔵 MCP: Streamable HTTP / 11 ドメイン・全 104 ツール)"]
-    render["ve-render (wgpu / Linear f16 / 9 WGSL Compute / Zero-Copy GPU Graph / 3D PBR + IBL + 流体/360°)"]
+    app["ve-app (eframe / egui_dock / Tri-Workspace + 6 Studio Hubs + HDR/DAW/縦書き/HUD)"]
+    mcp["ve-mcp (内蔵 MCP: Streamable HTTP / 12 ドメイン・全 108 ツール)"]
+    render["ve-render (wgpu / Linear f16 / 10 WGSL Compute / HDR PQ-HLG / Color Warper / 縦書き / Zero-Copy GPU)"]
     ai["ve-ai (Whisper / Gemini / Claude / TTS / Keyring)"]
-    audio["ve-audio (AudioGraph / 修復 / ADR / 5.1・FOA Ambisonics)"]
-    media["ve-media (FFmpeg CLI / HW Decode / RTMP・SRT / Symphonia)"]
+    audio["ve-audio (AudioGraph / 8-Band FFT EQ / Phase Vocoder / STEM+AAF / 修復 / 5.1・Ambisonics)"]
+    media["ve-media (FFmpeg CLI / HW Decode / HDR10 / RTMP・SRT / Symphonia)"]
     plugin["ve-plugin-api (公開 Plugin API + Pure-Rust WASM 1.0 VM)"]
-    core["ve-core (RationalTime / Project / Arc Undo / FastBin SHA-256 / 区間木 / DAM / Perf Engine)"]
+    core["ve-core (RationalTime / Project / Arc Undo / FastBin SHA-256 / v12.0 Studio / Perf Engine)"]
 
     app --> mcp
     app --> render
@@ -42,12 +42,14 @@ flowchart TD
     plugin --> core
 ```
 
-### 大規模モジュールの責務分割（v10.0〜v11.0）
+### 大規模モジュールの責務分割（v10.0〜v12.0）
 * `crates/core/src/command/` — `mod.rs`（`EditCommand` / `Arc<Project>` 共有 `CommandBus`）・`apply.rs`（決定論コマンド適用器）・`tests.rs`
 * `crates/core/src/perf_engine.rs` — ゼロコピー GPU DAG プランナー・適応解像度 EMA＆スマート事前レンダリング・FastBin SHA-256 スナップショット＆メモリ監査・プロファイラ統計＆自動ボトルネック診断
+* `crates/core/src/v120_studio.rs` — ST 2084 PQ/HLG HDR＆Dolby Vision XML・Power Window/6×6 Color Warper/Kodak 2383 フィルムプリント・RBJ 8-Band EQ/Phase Vocoder/AAF マニフェスト・日本語縦書きルビ/JIS 禁則/幾何学リピーター
+* `crates/audio/src/pro_daw.rs` — Pure-Rust Radix-2 FFT/IFFT・8-Band パラメトリック EQ・STFT Phase Vocoder タイムストレッチ＆フォルマント保護ピッチシフト・サイドチェインコンプレッサー・STEM WAV＋AAF 書き出し
 * `crates/render/src/graph/` — `mod.rs`（`RenderGraph` コア合成＆`render_project_scene_profiled`＆並列バッチ描画）・`effects.rs`（エフェクトチェーン・トランジション・ブラー・回転）・`tests.rs`
 * `crates/app/src/timeline/` — `mod.rs`（タイムライン描画＆操作）・`actions.rs`（ミニマップ・分割・コピペ・ジャンプカット・ビート検出・ヘルパー）・`tests.rs`
-* `crates/mcp/src/tools/` — 11 ドメイン別サブモジュール（`edit_nle` / `vfx_motion` / `color_finishing` / `audio_voice` / `ai_collab` / `deliver_system` / `v70_unified` / `v80_cinema_audio` / `v90_broadcast_ecosystem` / `v100_spatial_cinema_os` / `v110_performance_gpu`）
+* `crates/mcp/src/tools/` — 12 ドメイン別サブモジュール（`edit_nle` / `vfx_motion` / `color_finishing` / `audio_voice` / `ai_collab` / `deliver_system` / `v70_unified` / `v80_cinema_audio` / `v90_broadcast_ecosystem` / `v100_spatial_cinema_os` / `v110_performance_gpu` / `v120_hdr_daw_typography`）
 
 ## 2. 時間表現（有理数タイムベース）
 * `ve_core::RationalTime` は `TICKS_PER_SECOND = 705_600_000`（Flicks）を採用しています。
@@ -63,13 +65,13 @@ flowchart TD
 1. **入力変換:** すべての素材（PNG / PSD / テキストグリフ / 映像フレーム）は入口で **Linear sRGB + Premultiplied Alpha**（`Rgba16Float` 8 B/px 4K/8K フレームプール ＆ RAM プレビュー）へ変換します。
 2. **評価順序 ＆ 適応スケーリング:**
    * Step 0: EMA ヒステリシス適応解像度（1/1→1/2→1/4・停止時 1/1 復帰）＋パス別マイクロ秒実測 `render_project_scene_profiled`
-   * Step 1: 10,000+ クリップ区間木 $O(\log N)$ クエリ → キーフレーム＆エクスプレッション評価 → 立ち絵口パク・VTuber 2D メッシュ・2D Navier-Stokes 流体・PBD クロス・3D PBR（2 パス PCF ソフトシャドウマップ＆HDRI IBL） → 個別エフェクト＆WASM プラグイン＆ロトブラシ
+   * Step 1: 10,000+ クリップ区間木 $O(\log N)$ クエリ → キーフレーム＆エクスプレッション評価 → 縦書きルビ/JIS 禁則テキスト・幾何学リピーター `VectorShape`・面取りベベル 3D 押し出しテキスト・立ち絵口パク・VTuber 2D メッシュ・2D Navier-Stokes 流体・PBD クロス・3D PBR（2 パス PCF ソフトシャドウマップ＆HDRI IBL） → 個別エフェクト＆WASM プラグイン＆ロトブラシ
    * Step 2: トラックマット（Alpha / Luma ＆各反転） → グループ制御 → AviUtl2 風タイムラインフィルタオブジェクト → シーンチェンジ
-   * Step 3: 最終合成（3D Z ソート / ノード合成グラフ） → シネマ光学 VFX → ACEScg/OCIO＆3D LUT → 35mm フィニッシング → 360° 全天球（OverCapture / Tiny Planet / 水平ロック）＆ ステレオスコピック空間 3D パス → オプションのダークガラス調プロファイラ HUD
-3. **組み込み WGSL Compute シェーダー（全 9 本・Naga 静的検証済・決定論 CPU フォールバック付）:**
-   * `effects.wgsl` (v0.2) / `composite_compute.wgsl` (v1.0) / `color_grade_compute.wgsl` ＆ `video_scopes_compute.wgsl` (v3.0) / `fast_blend_mask.wgsl` ＆ `fast_aces_color_mgmt.wgsl` (v7.0) / `spatial_360_equirect.wgsl` ＆ `fluid_2d_advection.wgsl` (v10.0) / `zero_copy_composite_grade.wgsl` (v11.0 — 1 コマンドバッファ VRAM 常駐 Ping-Pong 連結)
+   * Step 3: 最終合成（3D Z ソート / ノード合成グラフ） → 3-Way/3D LUT → ACEScg/OCIO → **v12.0 ProColorist（トラッキング連動 Power Window・6×6 カラーワーパー・Kodak 2383 / Fuji 3513 プリント）** → シネマ光学 VFX → 35mm フィニッシング → **v12.0 HdrMastering（ST 2084 PQ 1000/4000nit・HLG・SDR トリムプレビュー）** → 360° 全天球＆空間 3D パス → オプションのダークガラス調プロファイラ HUD
+3. **組み込み WGSL Compute シェーダー（全 10 本・Naga 静的検証済・決定論 CPU フォールバック付）:**
+   * `effects.wgsl` (v0.2) / `composite_compute.wgsl` (v1.0) / `color_grade_compute.wgsl` ＆ `video_scopes_compute.wgsl` (v3.0) / `fast_blend_mask.wgsl` ＆ `fast_aces_color_mgmt.wgsl` (v7.0) / `spatial_360_equirect.wgsl` ＆ `fluid_2d_advection.wgsl` (v10.0) / `zero_copy_composite_grade.wgsl` (v11.0) / `hdr_color_warper.wgsl` (v12.0 — ST 2084 PQ / HLG + フィルムプリント高速パス)
 
-## 5. 内蔵 MCP サーバー仕様（全 104 ツール / 11 ドメイン）
+## 5. 内蔵 MCP サーバー仕様（全 108 ツール / 12 ドメイン）
 * バインド先: `127.0.0.1:<ephemeral_port>`（`POST /mcp`、Streamable HTTP / JSON-RPC 2.0）
 * 認証: アプリ起動ごとにランダム生成される `Authorization: Bearer <token>` が必須
-* 公開ツール（全 **104 種** / **11 ドメイン**）: タイムライン NLE・VFX/モーション・カラー/3D LUT/ACEScg・音声 DSP/修復/ADR/Ambisonics・AI ビジョン/ディレクター/CRDT・納品/WASM/QC・6 スタジオ Hub/GPU プール/区間木/A/B 比較・平面追跡/ロト/SVG ワープ/光学 VFX・ライブスイッチャー/VTuber VMC/OSC・MIDI・StreamDeck/スマート DAM・360° 空間 3D/流体・クロス・HDRI IBL/BVH・シルエットモキャップ/LAN 分散レンダーファーム/自律 AI シネマプロデューサー・ゼロコピー GPU グラフ/適応 8K 事前レンダリング/FastBin メモリ監査・コンパクション/リアルタイムプロファイラ＆自動ボトルネック診断まで完全網羅。
+* 公開ツール（全 **108 種** / **12 ドメイン**）: タイムライン NLE・VFX/モーション・カラー/3D LUT/ACEScg・音声 DSP/修復/ADR/Ambisonics・AI ビジョン/ディレクター/CRDT・納品/WASM/QC・6 スタジオ Hub/GPU プール/区間木/A/B 比較・平面追跡/ロト/SVG ワープ/光学 VFX・ライブスイッチャー/VTuber VMC/OSC・MIDI・StreamDeck/スマート DAM・360° 空間 3D/流体・クロス・HDRI IBL/BVH・シルエットモキャップ/LAN 分散レンダーファーム/自律 AI シネマプロデューサー・ゼロコピー GPU グラフ/適応 8K 事前レンダリング/FastBin メモリ監査・コンパクション/リアルタイムプロファイラ・**HDR マスタリング＆Dolby XML/Power Window・カラーワーパー・フィルムプリント/プロ DAW 8-Band EQ・Phase Vocoder・STEM+AAF/縦書きルビ・幾何学リピーター・3D ベベル文字**まで完全網羅。

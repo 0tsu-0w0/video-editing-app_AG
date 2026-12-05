@@ -238,6 +238,9 @@ pub fn build_reformatted_scene_command(
         spatial_video: src.spatial_video.clone(),
         lighting_3d_adv: src.lighting_3d_adv.clone(),
         gpu_graph: src.gpu_graph.clone(),
+        hdr_mastering: src.hdr_mastering.clone(),
+        pro_colorist: src.pro_colorist.clone(),
+        pro_daw: src.pro_daw.clone(),
         layers: new_layers,
     };
 

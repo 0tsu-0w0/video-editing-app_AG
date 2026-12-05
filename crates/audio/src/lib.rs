@@ -8,6 +8,7 @@ pub mod mixer;
 pub mod multicam;
 pub mod output;
 pub mod podcast_studio;
+pub mod pro_daw;
 pub mod recorder;
 pub mod restoration;
 pub mod spatial_master;
@@ -39,6 +40,10 @@ pub use output::{AudioEngineState, AudioOutputError};
 pub use podcast_studio::{
     PodcastAnalysisResult, SpeakerTrackSpec, SpeakerTurnSegment, analyze_podcast_speakers,
     apply_podcast_voice_leveler, build_podcast_auto_switch_commands,
+};
+pub use pro_daw::{
+    StemExportResult, apply_parametric_eq_8, apply_sidechain_compressor, compute_fft_spectrum_db,
+    export_project_stems_and_aaf, phase_vocoder_time_stretch_mono, process_phase_vocoder_pcm,
 };
 pub use recorder::{VoiceoverError, VoiceoverRecorder};
 pub use restoration::{

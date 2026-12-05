@@ -606,7 +606,7 @@ fn v09_mcp_tools_expressions_templates_and_fx() {
 
     // Verify exact MCP tool count = 58 (v2.0)
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -801,7 +801,7 @@ fn v10_mcp_tools_multicam_nle_delivery_and_ecosystem() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1078,7 +1078,7 @@ fn v20_mcp_tools_node_graph_ai_vision_director_and_collab() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1294,7 +1294,7 @@ fn v21_mcp_tools_color_vfx_spatial_and_kinetic() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
 }
 
 #[test]
@@ -1487,7 +1487,7 @@ fn v30_mcp_tools_gpu_3d_dubbing_and_crdt() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1695,7 +1695,7 @@ fn v40_mcp_tools_aces_physics_generative_and_qc() {
     assert!(html_body.contains("data:image/png;base64,"));
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1916,7 +1916,7 @@ fn v50_mcp_tools_rig2d_bgm_speed_ramp_and_finishing() {
     assert!(xml_path.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2096,7 +2096,7 @@ fn v60_mcp_tools_dataviz_vfxpaint_podcast_and_packager() {
     assert!(bundle_dir.join("subtitles/shorts_reels_9x16.srt").exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2183,8 +2183,8 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     .unwrap();
     let cat_json: Value =
         serde_json::from_str(cat_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(cat_json["domain_count"], 11);
-    assert_eq!(cat_json["total_tools"], 104);
+    assert_eq!(cat_json["domain_count"], 12);
+    assert_eq!(cat_json["total_tools"], 108);
 
     let verify_res = call_tool(
         &session,
@@ -2195,7 +2195,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     let verify_json: Value =
         serde_json::from_str(verify_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(verify_json["valid"], true);
-    assert_eq!(verify_json["unique_tool_count"], 104);
+    assert_eq!(verify_json["unique_tool_count"], 108);
 
     // 3. #47 gpu_v70_frame_pool: status, benchmark (custom lightweight), run_fast_blend_aces
     let gpu_st_res = call_tool(
@@ -2312,7 +2312,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     assert!(!ab_png["content"][0]["data"].as_str().unwrap().is_empty());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
 }
 
 #[test]
@@ -2639,7 +2639,7 @@ fn v80_mcp_tools_planar_roto_svg_morph_optical_and_audio_restoration() {
     assert!(wav_foa.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2893,7 +2893,7 @@ fn v90_mcp_tools_live_switcher_vtuber_hardware_and_smart_dam() {
     assert_eq!(relink_json["applied"], true);
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 104);
+    assert_eq!(defs.as_array().unwrap().len(), 108);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -3074,9 +3074,9 @@ fn v100_mcp_tools_spatial_fluids_mocap_farm_and_cinema_os_100_tools() {
     .unwrap();
     let sum_json: Value =
         serde_json::from_str(sum_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(sum_json["mcp_domains"], 11);
-    assert_eq!(sum_json["mcp_total_tools"], 104);
-    assert_eq!(sum_json["roadmap_completed"], "64/76");
+    assert_eq!(sum_json["mcp_domains"], 12);
+    assert_eq!(sum_json["mcp_total_tools"], 108);
+    assert_eq!(sum_json["roadmap_completed"], "68/76");
 }
 
 #[test]
@@ -3085,12 +3085,12 @@ fn v100_mcp_all_100_tools_schema_audit_and_error_resilience() {
     let arr = defs
         .as_array()
         .expect("tool_definitions must be JSON array");
-    assert_eq!(arr.len(), 104, "must expose exactly 104 MCP tools");
+    assert_eq!(arr.len(), 108, "must expose exactly 108 MCP tools");
 
     let catalog = tool_domain_catalog();
-    assert_eq!(catalog.len(), 11, "must have exactly 11 domains");
+    assert_eq!(catalog.len(), 12, "must have exactly 12 domains");
     let catalog_sum: usize = catalog.iter().map(|d| d.tool_count).sum();
-    assert_eq!(catalog_sum, 104);
+    assert_eq!(catalog_sum, 108);
 
     let mut seen = std::collections::BTreeSet::new();
     for def in arr {
@@ -3112,7 +3112,7 @@ fn v100_mcp_all_100_tools_schema_audit_and_error_resilience() {
         );
     }
 
-    // 不正・空引数や未知ツール名でもパニックせず安全に Ok/Err を返すことを全 104 ツール横断で検証
+    // 不正・空引数や未知ツール名でもパニックせず安全に Ok/Err を返すことを全 108 ツール横断で検証
     let proj = Project::new("ResilienceAudit", ProjectSettings::default());
     let session = Arc::new(Mutex::new(EditorSession::new(proj)));
     assert!(call_tool(&session, "nonexistent_tool_xyz", &json!({})).is_err());
@@ -3131,6 +3131,10 @@ fn v100_mcp_all_100_tools_schema_audit_and_error_resilience() {
         "manage_adaptive_playback_and_prerender",
         "audit_and_compact_project_memory",
         "profile_timeline_bottlenecks",
+        "master_hdr_and_analyze_cll",
+        "grade_power_window_and_color_warper",
+        "pro_daw_stretch_eq_and_stems",
+        "create_vertical_ruby_text_and_repeater",
         "mcp_catalog_introspect",
         "studio_hub_control",
     ] {
@@ -3185,7 +3189,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let gpu_json: Value =
         serde_json::from_str(gpu_cfg["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 9);
+    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 10);
     assert_eq!(gpu_json["all_wgsl_shaders_valid"], true);
     assert_eq!(gpu_json["execution_plan"]["requires_8k_tiling"], true);
 
@@ -3197,7 +3201,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let bench_json: Value =
         serde_json::from_str(gpu_bench["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 9);
+    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 10);
     assert_eq!(bench_json["benchmark"]["intermediate_cpu_readbacks"], 0);
 
     // 2. #62 manage_adaptive_playback_and_prerender (configure + simulate_adaptive)
@@ -3313,6 +3317,209 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
         serde_json::from_str(opt_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(opt_json["auto_optimized"], true);
     assert_eq!(opt_json["has_pending_auto_optimize"], false);
+
+    let _ = std::fs::remove_dir_all(&tmp_dir);
+}
+
+#[test]
+fn v120_mcp_all_four_hdr_daw_typography_tools_work_end_to_end() {
+    let tmp_dir = std::env::temp_dir().join(format!("ve_mcp_v120_{}", Uuid::new_v4()));
+    let proj = Project::new("McpV120", ProjectSettings::default());
+    let folder = ve_core::ProjectFolder::init(&tmp_dir, &proj).unwrap();
+    let mut ed = EditorSession::new(proj);
+    ed.folder = Some(folder);
+    let session = Arc::new(Mutex::new(ed));
+
+    // 1. #68 create_vertical_ruby_text_and_repeater (vertical ruby + radial repeater + beveled 3D text)
+    let vt_res = call_tool(
+        &session,
+        "create_vertical_ruby_text_and_repeater",
+        &json!({
+            "action": "add_vertical_text",
+            "layer_index": 0,
+            "content": "<rb>映画<rt>えいが</rt></rb>24時間！",
+            "font_size": 44.0
+        }),
+    )
+    .unwrap();
+    let vt_json: Value =
+        serde_json::from_str(vt_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(
+        vt_json["layout_metrics"]["ruby_glyph_count"]
+            .as_u64()
+            .unwrap()
+            >= 3
+    );
+    let vt_id = vt_json["item_id"].as_str().unwrap().to_string();
+
+    let rep_res = call_tool(
+        &session,
+        "create_vertical_ruby_text_and_repeater",
+        &json!({
+            "action": "add_repeater_shape",
+            "layer_index": 1,
+            "pattern": "radial",
+            "copies": 8,
+            "radius_px": 90.0
+        }),
+    )
+    .unwrap();
+    let rep_json: Value =
+        serde_json::from_str(rep_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(rep_json["evaluated_instance_count_at_2s"], 8);
+
+    let b3d_res = call_tool(
+        &session,
+        "create_vertical_ruby_text_and_repeater",
+        &json!({
+            "action": "add_beveled_3d_text",
+            "layer_index": 2,
+            "content": "HDR10",
+            "extrude_depth": 0.4,
+            "bevel_size": 0.08,
+            "bevel_segments": 3
+        }),
+    )
+    .unwrap();
+    let b3d_json: Value =
+        serde_json::from_str(b3d_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(b3d_json["mesh_triangle_count"].as_u64().unwrap() > 100);
+
+    // 2. #65 master_hdr_and_analyze_cll (configure PQ 1000nit + analyze + export Dolby Vision XML)
+    let hdr_cfg = call_tool(
+        &session,
+        "master_hdr_and_analyze_cll",
+        &json!({
+            "action": "configure",
+            "enabled": true,
+            "standard": "hdr10_pq_1000",
+            "sdr_trim_preview": true,
+            "target_width": 160,
+            "target_height": 90
+        }),
+    )
+    .unwrap();
+    let hdr_json: Value =
+        serde_json::from_str(hdr_cfg["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(hdr_json["hdr_mastering"]["enabled"], true);
+    assert!(!hdr_json["ffmpeg_hdr_args"].as_array().unwrap().is_empty());
+
+    let xml_path = tmp_dir.join("dolby_vision_cmv4.xml");
+    let dv_res = call_tool(
+        &session,
+        "master_hdr_and_analyze_cll",
+        &json!({
+            "action": "export_dolby_xml",
+            "output_xml_path": xml_path.display().to_string(),
+            "target_width": 160,
+            "target_height": 90
+        }),
+    )
+    .unwrap();
+    let dv_json: Value =
+        serde_json::from_str(dv_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(
+        dv_json["dolby_vision_xml"]
+            .as_str()
+            .unwrap()
+            .contains("<DolbyVisionMetadata")
+    );
+    assert!(xml_path.exists());
+
+    // 3. #66 grade_power_window_and_color_warper (add tracking PW + TealOrange warper + Kodak 2383)
+    let pw_res = call_tool(
+        &session,
+        "grade_power_window_and_color_warper",
+        &json!({
+            "action": "add_power_window",
+            "window_name": "TitleKey",
+            "shape": "ellipse",
+            "track_source_item_id": vt_id,
+            "inside_exposure": 0.45,
+            "outside_exposure": -0.35
+        }),
+    )
+    .unwrap();
+    let pw_json: Value =
+        serde_json::from_str(pw_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(pw_json["power_window_count"], 1);
+
+    let film_res = call_tool(
+        &session,
+        "grade_power_window_and_color_warper",
+        &json!({
+            "action": "configure",
+            "warper_preset": "teal_orange_cinema",
+            "film_stock": "kodak_2383_d65",
+            "film_strength": 0.85
+        }),
+    )
+    .unwrap();
+    let film_json: Value =
+        serde_json::from_str(film_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(
+        film_json["pro_colorist"]["film_print"]["stock"],
+        "kodak2383_d65"
+    );
+
+    // 4. #67 pro_daw_stretch_eq_and_stems (configure EQ + Vocoder + Sidechain -> demo process -> STEM/AAF export)
+    let eq_res = call_tool(
+        &session,
+        "pro_daw_stretch_eq_and_stems",
+        &json!({
+            "action": "configure",
+            "eq_enabled": true,
+            "eq_band_index": 4,
+            "eq_filter_type": "bell",
+            "eq_freq_hz": 2500.0,
+            "eq_gain_db": 4.5,
+            "vocoder_enabled": true,
+            "time_stretch_ratio": 1.15,
+            "pitch_shift_semitones": 2.0,
+            "preserve_formants": true,
+            "sidechain_enabled": true,
+            "sidechain_threshold_db": -22.0,
+            "sidechain_ratio": 4.0
+        }),
+    )
+    .unwrap();
+    let eq_json: Value =
+        serde_json::from_str(eq_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(eq_json["pro_daw"]["eq8"]["enabled"], true);
+    assert_eq!(eq_json["eq_response_points"], 48);
+
+    let voc_res = call_tool(
+        &session,
+        "pro_daw_stretch_eq_and_stems",
+        &json!({ "action": "process_demo_vocoder" }),
+    )
+    .unwrap();
+    let voc_json: Value =
+        serde_json::from_str(voc_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(
+        voc_json["vocoder_preview"]["output_frames"]
+            .as_u64()
+            .unwrap()
+            > voc_json["vocoder_preview"]["input_frames"]
+                .as_u64()
+                .unwrap()
+    );
+
+    let stem_dir = tmp_dir.join("stems_out");
+    let stem_res = call_tool(
+        &session,
+        "pro_daw_stretch_eq_and_stems",
+        &json!({
+            "action": "export_stems_aaf",
+            "output_dir": stem_dir.display().to_string()
+        }),
+    )
+    .unwrap();
+    let stem_json: Value =
+        serde_json::from_str(stem_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(stem_json["stem_aaf_export"]["stem_count"].as_u64().unwrap() >= 1);
+    assert!(stem_dir.join("session_aaf_manifest.json").exists());
+    assert!(stem_dir.join("session_aaf_manifest.xml").exists());
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
