@@ -23,12 +23,12 @@ fn enterprise_v140_all_version_migrations_and_ssim_lufs_perf_regression_gate() {
         mig.results
     );
 
-    // 2. 全 12 本の組み込み WGSL シェーダー Naga 検証
+    // 2. 全 13 本の組み込み WGSL シェーダー Naga 検証
     let wgsl = validate_all_builtin_wgsl_shaders();
-    assert_eq!(wgsl.len(), 12);
+    assert_eq!(wgsl.len(), 13);
     assert!(
         wgsl.iter().all(|w| w.valid),
-        "all 12 builtin WGSL shaders must validate cleanly: {wgsl:?}"
+        "all 13 builtin WGSL shaders must validate cleanly: {wgsl:?}"
     );
 
     // 3. ブランド適用済みプロジェクトでの SSIM / PSNR / LUFS / 描画時間 / メモリ / WCAG AAA 回帰ゲート

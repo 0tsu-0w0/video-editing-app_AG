@@ -22,6 +22,7 @@ pub mod v100_render;
 pub mod v120_render;
 pub mod v130_render;
 pub mod v140_render;
+pub mod v150_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -117,6 +118,10 @@ pub use v140_render::{
     ACCESSIBILITY_CVD_V140_WGSL, apply_cvd_simulation_pass, compute_image_psnr_db,
     compute_image_ssim, compute_mean_luminance, compute_sobel_edge_change_ratio,
     evaluate_visual_diff, run_enterprise_regression_suite,
+};
+pub use v150_render::{
+    GPU_SURFACE_PRESENT_V150_WGSL, apply_gpu_surface_present_cpu, benchmark_gpu_surface_present,
+    generate_filmstrip_thumbnails_parallel, render_gaussian_splat_3d_item,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

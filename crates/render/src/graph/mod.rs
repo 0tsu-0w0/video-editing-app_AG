@@ -526,6 +526,10 @@ impl RenderGraph {
                         config.height = (config.height * sy).max(32.0);
                         config.extrude_3d_depth *= uniform;
                     }
+                    ItemKind::GaussianSplat3D { config } => {
+                        config.width = (config.width * sx).max(32.0);
+                        config.height = (config.height * sy).max(32.0);
+                    }
                     ItemKind::Text { font_size, .. } => {
                         *font_size = (*font_size * uniform).max(4.0);
                         item.text_style.outline_width *= uniform;
@@ -2000,6 +2004,18 @@ impl RenderGraph {
                 Some(crate::v130_render::render_voronoi_fracture_item(
                     config,
                     fluid_cfg,
+                    local_time.as_seconds() as f32,
+                    sw,
+                    sh,
+                ))
+            }
+            ItemKind::GaussianSplat3D { config } => {
+                let sw = (config.width * tf.scale_x).round().clamp(32.0, 2048.0) as u32;
+                let sh = (config.height * tf.scale_y).round().clamp(32.0, 2048.0) as u32;
+                let base_dir = self.project_folder.as_ref().map(|f| f.root());
+                Some(crate::v150_render::render_gaussian_splat_3d_item(
+                    config,
+                    base_dir,
                     local_time.as_seconds() as f32,
                     sw,
                     sh,

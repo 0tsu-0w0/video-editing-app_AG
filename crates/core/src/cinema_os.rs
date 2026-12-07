@@ -797,6 +797,7 @@ pub fn analyze_viewer_retention(
                             | ItemKind::ClothSim { .. }
                             | ItemKind::SkinnedCharacter3D { .. }
                             | ItemKind::VoronoiFracture { .. }
+                            | ItemKind::GaussianSplat3D { .. }
                             | ItemKind::VtuberAvatar { .. }
                             | ItemKind::DataChart { .. }
                     )

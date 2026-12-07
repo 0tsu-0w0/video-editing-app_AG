@@ -606,7 +606,7 @@ fn v09_mcp_tools_expressions_templates_and_fx() {
 
     // Verify exact MCP tool count = 58 (v2.0)
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -801,7 +801,7 @@ fn v10_mcp_tools_multicam_nle_delivery_and_ecosystem() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1078,7 +1078,7 @@ fn v20_mcp_tools_node_graph_ai_vision_director_and_collab() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1294,7 +1294,7 @@ fn v21_mcp_tools_color_vfx_spatial_and_kinetic() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
 }
 
 #[test]
@@ -1487,7 +1487,7 @@ fn v30_mcp_tools_gpu_3d_dubbing_and_crdt() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1695,7 +1695,7 @@ fn v40_mcp_tools_aces_physics_generative_and_qc() {
     assert!(html_body.contains("data:image/png;base64,"));
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1916,7 +1916,7 @@ fn v50_mcp_tools_rig2d_bgm_speed_ramp_and_finishing() {
     assert!(xml_path.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2096,7 +2096,7 @@ fn v60_mcp_tools_dataviz_vfxpaint_podcast_and_packager() {
     assert!(bundle_dir.join("subtitles/shorts_reels_9x16.srt").exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2183,8 +2183,8 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     .unwrap();
     let cat_json: Value =
         serde_json::from_str(cat_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(cat_json["domain_count"], 14);
-    assert_eq!(cat_json["total_tools"], 120);
+    assert_eq!(cat_json["domain_count"], 15);
+    assert_eq!(cat_json["total_tools"], 124);
 
     let verify_res = call_tool(
         &session,
@@ -2195,7 +2195,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     let verify_json: Value =
         serde_json::from_str(verify_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(verify_json["valid"], true);
-    assert_eq!(verify_json["unique_tool_count"], 120);
+    assert_eq!(verify_json["unique_tool_count"], 124);
 
     // 3. #47 gpu_v70_frame_pool: status, benchmark (custom lightweight), run_fast_blend_aces
     let gpu_st_res = call_tool(
@@ -2312,7 +2312,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     assert!(!ab_png["content"][0]["data"].as_str().unwrap().is_empty());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
 }
 
 #[test]
@@ -2639,7 +2639,7 @@ fn v80_mcp_tools_planar_roto_svg_morph_optical_and_audio_restoration() {
     assert!(wav_foa.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2893,7 +2893,7 @@ fn v90_mcp_tools_live_switcher_vtuber_hardware_and_smart_dam() {
     assert_eq!(relink_json["applied"], true);
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -3074,9 +3074,9 @@ fn v100_mcp_tools_spatial_fluids_mocap_farm_and_cinema_os_100_tools() {
     .unwrap();
     let sum_json: Value =
         serde_json::from_str(sum_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(sum_json["mcp_domains"], 14);
-    assert_eq!(sum_json["mcp_total_tools"], 120);
-    assert_eq!(sum_json["roadmap_completed"], "76/76");
+    assert_eq!(sum_json["mcp_domains"], 15);
+    assert_eq!(sum_json["mcp_total_tools"], 124);
+    assert_eq!(sum_json["roadmap_completed"], "80/92");
 }
 
 #[test]
@@ -3085,12 +3085,12 @@ fn v100_mcp_all_100_tools_schema_audit_and_error_resilience() {
     let arr = defs
         .as_array()
         .expect("tool_definitions must be JSON array");
-    assert_eq!(arr.len(), 120, "must expose exactly 120 MCP tools");
+    assert_eq!(arr.len(), 124, "must expose exactly 124 MCP tools");
 
     let catalog = tool_domain_catalog();
-    assert_eq!(catalog.len(), 14, "must have exactly 14 domains");
+    assert_eq!(catalog.len(), 15, "must have exactly 15 domains");
     let catalog_sum: usize = catalog.iter().map(|d| d.tool_count).sum();
-    assert_eq!(catalog_sum, 120);
+    assert_eq!(catalog_sum, 124);
 
     let mut seen = std::collections::BTreeSet::new();
     for def in arr {
@@ -3189,7 +3189,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let gpu_json: Value =
         serde_json::from_str(gpu_cfg["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 12);
+    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 13);
     assert_eq!(gpu_json["all_wgsl_shaders_valid"], true);
     assert_eq!(gpu_json["execution_plan"]["requires_8k_tiling"], true);
 
@@ -3201,7 +3201,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let bench_json: Value =
         serde_json::from_str(gpu_bench["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 12);
+    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 13);
     assert_eq!(bench_json["benchmark"]["intermediate_cpu_readbacks"], 0);
 
     // 2. #62 manage_adaptive_playback_and_prerender (configure + simulate_adaptive)
@@ -3630,7 +3630,7 @@ fn v130_mcp_all_four_cinema3d_vfx_tools_work_end_to_end() {
     let comp_json: Value =
         serde_json::from_str(comp_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(comp_json["naga_valid"], true);
-    assert_eq!(comp_json["builtin_wgsl_count"], 12);
+    assert_eq!(comp_json["builtin_wgsl_count"], 13);
     assert_eq!(comp_json["all_builtin_valid"], true);
 
     let save_res = call_tool(
@@ -3758,7 +3758,7 @@ fn v130_mcp_all_four_cinema3d_vfx_tools_work_end_to_end() {
 
     // 合計 120 ツール / 14 ドメイン確認
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -3973,13 +3973,170 @@ fn v140_mcp_all_eight_ecosystem_swarm_wasm_enterprise_tools_work_end_to_end() {
     .unwrap();
     let gate_json: Value =
         serde_json::from_str(gate_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(gate_json["version"], "14.0.0");
-    assert_eq!(gate_json["roadmap_completed"], "76/76");
-    assert_eq!(gate_json["builtin_wgsl_shader_count"], 12);
+    assert_eq!(gate_json["version"], "15.0.0");
+    assert_eq!(gate_json["roadmap_completed"], "80/92");
+    assert_eq!(gate_json["builtin_wgsl_shader_count"], 13);
     assert_eq!(gate_json["all_wgsl_valid"], true);
     assert_eq!(gate_json["regression_report"]["all_gates_passed"], true);
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 120);
-    assert_eq!(tool_domain_catalog().len(), 14);
+    assert_eq!(defs.as_array().unwrap().len(), 124);
+    assert_eq!(tool_domain_catalog().len(), 15);
+}
+
+#[test]
+fn v150_mcp_all_four_hyperreal_3dgs_atmos_tools_work_end_to_end() {
+    let tmp_dir = std::env::temp_dir().join(format!("ve_mcp_v150_{}", Uuid::new_v4()));
+    let _ = std::fs::create_dir_all(&tmp_dir);
+    let proj = Project::new("McpV150", ProjectSettings::default());
+    let session = Arc::new(Mutex::new(EditorSession::new(proj)));
+
+    // 1. #77 configure_gpu_surface_present
+    let surf_res = call_tool(
+        &session,
+        "configure_gpu_surface_present",
+        &json!({
+            "action": "configure",
+            "mode": "direct_zero_copy",
+            "surface_format": "rgba16_float",
+            "vsync_mailbox": true,
+            "target_present_hz": 120,
+            "show_pacing_overlay": true,
+            "bench_width": 3840,
+            "bench_height": 2160
+        }),
+    )
+    .unwrap();
+    let surf_json: Value =
+        serde_json::from_str(surf_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(surf_json["wgsl_total"], 13);
+    assert_eq!(surf_json["wgsl_all_valid"], true);
+    assert_eq!(surf_json["telemetry"]["dma_bytes_saved_pct"], 100.0);
+    assert_eq!(surf_json["version"], "15.0.0");
+    assert_eq!(surf_json["roadmap_completed"], "80/92");
+
+    // 2. #79 compose_gaussian_splat_3d_or_nerf (add + export_ply + inspect_ply)
+    let gs_res = call_tool(
+        &session,
+        "compose_gaussian_splat_3d_or_nerf",
+        &json!({
+            "action": "add",
+            "preset": "studio_turntable_gem",
+            "render_mode": "hybrid_splat_nerf",
+            "splat_count": 96,
+            "nerf_raymarch_steps": 16
+        }),
+    )
+    .unwrap();
+    let gs_json: Value =
+        serde_json::from_str(gs_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(gs_json["resolved_splats"], 96);
+    assert!(gs_json["preview_visible_pixels"].as_u64().unwrap() > 100);
+
+    let ply_path = tmp_dir.join("test_3dgs.ply");
+    let ply_res = call_tool(
+        &session,
+        "compose_gaussian_splat_3d_or_nerf",
+        &json!({
+            "action": "export_ply",
+            "preset": "neon_cyber_street",
+            "splat_count": 48,
+            "ply_path": ply_path.display().to_string()
+        }),
+    )
+    .unwrap();
+    let ply_json: Value =
+        serde_json::from_str(ply_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(ply_json["exported_splats"], 48);
+    assert_eq!(ply_json["roundtrip_parsed_splats"], 48);
+
+    // 3. #78 build_multires_waveform_and_filmstrip (configure + filmstrip + waveform pyramid)
+    let strip_res = call_tool(
+        &session,
+        "build_multires_waveform_and_filmstrip",
+        &json!({
+            "action": "generate_filmstrip",
+            "thumbs_per_clip": 4,
+            "thumb_width": 64,
+            "thumb_height": 36,
+            "worker_threads": 2
+        }),
+    )
+    .unwrap();
+    let strip_json: Value =
+        serde_json::from_str(strip_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(strip_json["filmstrip_count"].as_u64().unwrap() >= 4);
+
+    let wf_res = call_tool(
+        &session,
+        "build_multires_waveform_and_filmstrip",
+        &json!({
+            "action": "build_waveform_pyramid",
+            "duration_sec": 1.0,
+            "viewport_px": 256
+        }),
+    )
+    .unwrap();
+    let wf_json: Value =
+        serde_json::from_str(wf_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(
+        wf_json["waveform_pyramid"]["mip_levels"]
+            .as_array()
+            .unwrap()
+            .len(),
+        4
+    );
+
+    // 4. #80 mix_spatial_atmos_and_export_adm_bwf (add_object + binaural_preview + export_adm_bwf)
+    let obj_res = call_tool(
+        &session,
+        "mix_spatial_atmos_and_export_adm_bwf",
+        &json!({
+            "action": "add_object",
+            "bed_layout": "7.1.4",
+            "object_name": "Jet Overhead",
+            "trajectory": "fly_overhead",
+            "cycle_sec": 3.0,
+            "elevation": 0.85
+        }),
+    )
+    .unwrap();
+    let obj_json: Value =
+        serde_json::from_str(obj_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(obj_json["bed_channels"], 12);
+    assert!(obj_json["total_adm_channels"].as_u64().unwrap() >= 15);
+
+    let bin_res = call_tool(
+        &session,
+        "mix_spatial_atmos_and_export_adm_bwf",
+        &json!({
+            "action": "binaural_preview",
+            "duration_sec": 0.25
+        }),
+    )
+    .unwrap();
+    let bin_json: Value =
+        serde_json::from_str(bin_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(bin_json["peak_linear"].as_f64().unwrap() > 0.01);
+
+    let adm_path = tmp_dir.join("master_atmos_adm.wav");
+    let adm_res = call_tool(
+        &session,
+        "mix_spatial_atmos_and_export_adm_bwf",
+        &json!({
+            "action": "export_adm_bwf",
+            "duration_sec": 0.2,
+            "output_path": adm_path.display().to_string()
+        }),
+    )
+    .unwrap();
+    let adm_json: Value =
+        serde_json::from_str(adm_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(adm_json["summary"]["valid_riff_wave"], true);
+    assert_eq!(adm_json["summary"]["has_bext"], true);
+    assert_eq!(adm_json["summary"]["has_axml"], true);
+    assert_eq!(adm_json["summary"]["has_chna"], true);
+    assert!(adm_path.exists());
+
+    let _ = std::fs::remove_dir_all(&tmp_dir);
 }

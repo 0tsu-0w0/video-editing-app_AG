@@ -1,5 +1,25 @@
 # Changelog
 
+## [15.0.0] - 2026-12-07
+
+Hyper-Real GPU Engine, 3D Gaussian Splatting & Spatial Atmos Audio マイルストーン **v15.0（#77〜#80）** を実装し、**ロードマップ累計 80/92 項目達成・全 124 MCP ツール / 15 ドメイン・全 13 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。また `docs/future_features.md` を **v15.0〜v18.0（#77〜#92）** へ拡張しました。
+
+### #77 リアルタイム GPU プレビュー直結 ＆ スワップチェーン最適化
+* `ve-core` / `ve-render`: `v150_hyperreal` / `v150_render` モジュール — DirectZeroCopy / TripleBufferedF16 / CpuFallback 切替・Mailbox 低遅延 VSync・HDR10 PQ パススルー対応 `GpuSurfacePresentConfig`（`Project::gpu_surface` / `EditCommand::SetGpuSurfacePresent`）、PCIe/DMA 転送削減率理論算出 `compute_surface_dma_savings`、第 13 本目の組み込み WGSL Compute シェーダー `GPU_SURFACE_PRESENT_V150_WGSL`（Rgba16Float Linear → sRGB/PQ10 ODT＋ペーシングバー・全 13 本 Naga 静的検証済）、決定論 CPU リファレンス `apply_gpu_surface_present_cpu`、および 4K/8K フレームペーシング実測 `benchmark_gpu_surface_present` を実装
+* `ve-app` / `ve-mcp`: Deliver Hub 内「⚡ GPU プレビュー直結スワップチェーン最適化 (#77)」タブ、MCP `configure_gpu_surface_present` ツールを追加
+
+### #78 マルチスレッド非同期フィルムストリップサムネイル ＆ ズーム連動マルチ解像度波形ピラミッド
+* `ve-core` / `ve-render`: `MediaThumbnailWaveformConfig`（`Project::media_pyramid` / `EditCommand::SetMediaPyramidConfig`）、1× / 4× / 16× / 64× の 4 段階ミップを親集約で構築しズーム倍率に応じて $O(1)$ 選択する `MultiResWaveformPyramid` / `build_multires_waveform_pyramid` / `query_for_zoom`、および `std::thread::scope` 並列ワーカーでタイムラインサムネイル＋SHA-256 コンテンツハッシュ＆平均 RGB を非同期生成する `generate_filmstrip_thumbnails_parallel` を実装
+* `ve-app` / `ve-mcp`: Edit Hub 内「🎞 非同期フィルムストリップ＆4 段階マルチ解像度波形ピラミッド (#78)」タブ、MCP `build_multires_waveform_and_filmstrip` ツールを追加
+
+### #79 3D ガウシアンスプラッティング（3DGS `.ply`）＆ 簡易 NeRF ボリューム合成
+* `ve-core` / `ve-render`: `ItemKind::GaussianSplat3D` / `GaussianSplat3DConfig`（`EditCommand::SetGaussianSplat3D`）、ASCII ＆ `binary_little_endian` 両対応 3DGS `.ply` パーサ＆ASCII エンコーダ `parse_3dgs_ply` / `encode_3dgs_ply_ascii`、4 種プロシージャルビルトインシーン（`StudioTurntableGem` / `NeonCyberStreet` / `FloatingBotanicals` / `NeuralCloudNerf`）、EWA 楕円体 2D 共分散射影＋深度ソート α 合成＋SH-L1 ビュー依存シェーディングおよび簡易 NeRF 放射輝度場ボリュームレイマーチング `render_gaussian_splat_3d_item` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌌 3D ガウシアンスプラッティング＆簡易 NeRF 合成 (#79)」タブ、MCP `compose_gaussian_splat_3d_or_nerf` ツールを追加
+
+### #80 Dolby Atmos 互換 ADM BWF ＆ 3D オブジェクト空間音響ミキサー
+* `ve-core` / `ve-audio`: `SpatialAtmosConfig` / `AtmosBedLayout`（7.1.4 / 5.1.2 / 5.1 / BinauralMonitor）・最大 16 移動 3D オーディオオブジェクト軌道評価 `evaluate_atmos_object_position`（`Scene::spatial_atmos` / `EditCommand::SetSpatialAtmos`）、ITU-R BS.2076 準拠 `generate_adm_xml`・RIFF/WAVE `bext`/`axml`/`chna` チャンク付きマルチチャンネル書き出し `encode_adm_bwf_wav` ＆ 検証 `inspect_adm_bwf_wav`、VBAP 空間ベッド＋オブジェクト合成 `render_atmos_multichannel_adm_pcm` / `export_atmos_adm_bwf_file`、およびリアルタイム・バイノーラル HRTF（ITD/ILD）ヘッドホン試聴 `render_atmos_binaural_preview_stereo` を実装
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎧 Dolby Atmos 互換 ADM BWF＆3D 空間音響ミキサー (#80)」タブ（トップダウン X-Y 3D オブジェクトレーダー付）、MCP `mix_spatial_atmos_and_export_adm_bwf` ツール（第 15 ドメイン `v150_hyperreal_spatial`・**全 124 MCP ツール / 15 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v150_gpu_surface_filmstrip_3dgs_and_atmos` を追加
+
 ## [14.0.0] - 2026-12-06
 
 Open Ecosystem, Autonomous Production Studio & Enterprise Scale マイルストーン **v14.0（#73〜#76）** を実装し、**ロードマップ全 76 項目 100% 達成・全 120 MCP ツール / 14 ドメイン・全 12 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

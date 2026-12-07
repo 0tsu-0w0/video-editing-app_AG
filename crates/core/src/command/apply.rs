@@ -291,6 +291,7 @@ pub(super) fn apply_command(
                 visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig::default(),
                 fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
                 photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
+                spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1632,6 +1633,50 @@ pub(super) fn apply_command(
             next.focus_ring_scale = next.focus_ring_scale.clamp(1.0, 3.0);
             next.ui_text_scale = next.ui_text_scale.clamp(0.85, 2.0);
             project.accessibility = next;
+            Ok(())
+        }
+        EditCommand::SetGpuSurfacePresent { gpu_surface } => {
+            let mut next = gpu_surface.clone();
+            next.target_present_hz = next.target_present_hz.clamp(24, 240);
+            next.max_frames_in_flight = next.max_frames_in_flight.clamp(1, 4);
+            project.gpu_surface = next;
+            Ok(())
+        }
+        EditCommand::SetMediaPyramidConfig { media_pyramid } => {
+            let mut next = media_pyramid.clone();
+            next.thumb_width = next.thumb_width.clamp(32, 320);
+            next.thumb_height = next.thumb_height.clamp(18, 180);
+            next.thumbs_per_clip = next.thumbs_per_clip.clamp(1, 64);
+            next.worker_threads = next.worker_threads.clamp(1, 16);
+            next.base_samples_per_bin = next.base_samples_per_bin.clamp(16, 4096);
+            project.media_pyramid = next;
+            Ok(())
+        }
+        EditCommand::SetGaussianSplat3D { item_id, config } => {
+            let item = find_item_mut(project, *item_id)?;
+            let mut next = (**config).clone();
+            next.width = next.width.clamp(32.0, 4096.0);
+            next.height = next.height.clamp(32.0, 4096.0);
+            next.splat_count = next.splat_count.clamp(16, 4096);
+            next.splat_scale = next.splat_scale.clamp(0.1, 4.0);
+            next.camera_distance = next.camera_distance.clamp(1.2, 20.0);
+            next.nerf_raymarch_steps = next.nerf_raymarch_steps.clamp(8, 64);
+            item.kind = ItemKind::GaussianSplat3D {
+                config: Box::new(next),
+            };
+            Ok(())
+        }
+        EditCommand::SetSpatialAtmos { spatial_atmos } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = spatial_atmos.clone();
+            next.sample_rate = next.sample_rate.clamp(16_000, 192_000);
+            next.master_lufs_target = next.master_lufs_target.clamp(-36.0, -6.0);
+            if next.objects.len() > 16 {
+                next.objects.truncate(16);
+            }
+            scene.spatial_atmos = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

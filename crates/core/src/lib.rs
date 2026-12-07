@@ -49,6 +49,7 @@ pub mod timeline_ops;
 pub mod v120_studio;
 pub mod v130_cinema3d;
 pub mod v140_ecosystem;
+pub mod v150_hyperreal;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -307,6 +308,17 @@ pub use v140_ecosystem::{
     export_screen_reader_manifest, format_rgba_hex, learn_editing_style_from_projects,
     legacy_schema_fixture_json, preview_brand_system_diff, sync_brand_system_to_workspace_dir,
     verify_all_schema_migrations, wcag_contrast_ratio, wcag_relative_luminance,
+};
+pub use v150_hyperreal::{
+    AdmBwfInspectSummary, AtmosAudioObject, AtmosBedLayout, AtmosObjectKeyframe,
+    AtmosTrajectoryPreset, FilmstripJobPlan, FilmstripThumbSlot, FramePacingTelemetry,
+    GaussianRenderMode, GaussianSplat3DConfig, GaussianSplatPoint, GaussianSplatPreset,
+    GpuSurfacePresentConfig, GpuSurfacePresentMode, MediaThumbnailWaveformConfig,
+    MultiResWaveformPyramid, SpatialAtmosConfig, SurfaceColorFormat, WaveformMipLevel,
+    WaveformPeakBin, build_multires_waveform_pyramid, compute_surface_dma_savings,
+    encode_3dgs_ply_ascii, encode_adm_bwf_wav, evaluate_atmos_object_position, generate_adm_xml,
+    generate_procedural_3dgs_splats, inspect_adm_bwf_wav, parse_3dgs_ply, plan_filmstrip_jobs,
+    resolve_gaussian_splats,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{
