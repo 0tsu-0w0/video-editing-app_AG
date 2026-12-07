@@ -612,6 +612,22 @@ pub enum EditCommand {
     SetSpatialAtmos {
         spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig,
     },
+    /// v16.0 #81: アクティブシーンのローカル AI インペインティング＆ロトマット 2.0 設定を更新する
+    SetInpaintRoto2 {
+        vfx_inpaint_roto2: crate::v160_cinema_vfx::AiInpaintRoto2Config,
+    },
+    /// v16.0 #82: アクティブシーンのマルチレイヤー Deep Compositing 設定を更新する
+    SetDeepCompositing {
+        deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig,
+    },
+    /// v16.0 #83: アクティブシーンの 6DoF SLAM カメラトラッキング＆AR オクルージョン設定を更新する
+    SetSlam6Dof {
+        slam_ar: crate::v160_cinema_vfx::Slam6DofConfig,
+    },
+    /// v16.0 #84: アクティブシーンの Camera RAW / CinemaDNG デベイヤ＆ログ現像設定を更新する
+    SetCameraRawDevelop {
+        camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -736,6 +752,10 @@ impl EditCommand {
             Self::SetMediaPyramidConfig { .. } => "set_media_pyramid_config",
             Self::SetGaussianSplat3D { .. } => "set_gaussian_splat_3d",
             Self::SetSpatialAtmos { .. } => "set_spatial_atmos",
+            Self::SetInpaintRoto2 { .. } => "set_inpaint_roto2",
+            Self::SetDeepCompositing { .. } => "set_deep_compositing",
+            Self::SetSlam6Dof { .. } => "set_slam_6dof",
+            Self::SetCameraRawDevelop { .. } => "set_camera_raw_develop",
             Self::Batch { .. } => "batch_execute",
         }
     }

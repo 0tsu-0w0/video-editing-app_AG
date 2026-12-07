@@ -1,8 +1,8 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-07  
-> **v0.1〜v15.0 全 80/92 項目 実装済み（全 124 MCP ツール / 15 ドメイン・全 13 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）＋ v16.0〜v18.0（#81〜#92）ロードマップ拡張済み**: コアエンジン・AE 融合・音声 AI / 立ち絵 / 3D・PSD / WGSL / プラグイン・実メディア描画＆非同期書き出し・AviUtl2 実用機能群・無音自動カット・`wgpu` GPU オフロード・プレビュー直接操作ギズモ・RAM 先読みプレビュー・縦動画リフレーム・BGM 自動ダッキング＆オーディオリアクティブ・台本一括生成・SRT / ASS / `.exo` / OTIO 互換・レンダーキュー・自由ベジェマスク＆自動モーショントラッカー・Pure-Rust WASM サンドボックスプラグイン・AI ハイライト自動ショート生成・プリセット管理・テキストベース編集＆フィラー自動除去・BGM ビート自動検出＆スナップ・`.cube` 3D LUT＆3-Way カラーホイール＆リアルタイムビデオスコープ・Pure-Rust エクスプレッションエンジン・モーショングラフィックス＆プロジェクトテンプレート（`.mogrt` 相当）・決定論的 2D/3D パーティクル＆自由ベジェベクターシェイプ＆3D ライト＆シャッター角モーションブラー・マルチカメラ編集＆音声相互相関自動同期・HW デコード＆並列書き出し＆`wgpu` コンピュートコンポジタ＆SSD 永続フレームキャッシュ・プロ NLE トリム＆トラックミキサー＆マイク録音＆スペクトル NR/ディエッサー/ボーカル分離・納品検証＆ZIP アーカイブ＆HDR10 PQ 10-bit・カスタムキーバインド/多言語/テーマ/SHA-256 公式拡張レジストリ/マルチ OS 配布＆ゴールデン視覚回帰テスト・第 3 ワークスペース「ノード合成空間」＆ローカル AI ビジョン＆AI 編集ディレクター＆Git-Friendly 3-Way マージ/レビュー・RGB トーンカーブ/HSL 二次補正/自動カラーマッチ・自動 2D 手ぶれ補正＆4 点コーナーピン・3D バイノーラル音響＆マルチバンドコンプ＆4× True-Peak リミッター・キネティック字幕＆多言語 CSV 切替・フル GPU コンピュート WGSL パイプライン＆4K ベンチ・3D メッシュ/glTF 2.0 PBR シーン合成＆3D カメラトラッカー・完全オフライン多言語 AI 吹替 WAV 合成＆音素リップシンク・Lamport/Vector-Clock CRDT ＆ ローカル LAN TCP リアルタイム同時共同編集・ACEScg / OpenColorIO v2 プロカラー管理＆カメラ Log IDT・決定論的 2D リジッドボディ物理演算＆自動キーフレームベイク・6 種プロシージャル背景＆48kHz Foley/SFX シンセ・放送 QC 監査（ITU-R BS.1770/BT.1702）＆高 CTR サムネイル抽出＆HTML5 レビュープレイヤー・2D スケルトンボーン＆2-Bone IK パペットリギング・オフライン自動 BGM コンポーザー（6 ジャンル＆小節マーカー）・解析積分スピードランプ＆自動シーンカット検出・35mm ハレーション/アナモルフィックフレア/グレイン/SMPTE バーンイン＆CMX 3600 EDL / FCPXML v1.10 書き出し・データ駆動モーショングラフィックス＆インフォグラフィックチャート（CSV/JSON 4 種）・非破壊 VFX ペイント/クローンスタンプ/ワイヤー消しインペインティング/秘匿ぼかし・マルチトラックポッドキャスト話者ダイアリゼーション＆-16 LUFS 自動レベラー・マルチプラットフォーム 1 クリック納品バンドルパッケージャー・役割別 6 スタジオ Hub 統合＆`Ctrl+K` ファジー検索コマンドパレット・内蔵 MCP ドメイン別モジュール分割（全 **124 MCP ツール / 15 ドメイン**）・GPU-Resident 4K/8K 合成フレームプール＆WGSL 高速パス・10,000+ クリップ区間木 $O(\log N)$ 検索＆プロキシ⇔原本 SMPTE TC 自動コンフォーム＆A/B スプリット比較ビュー・4 点平面ホモグラフィトラッカー＆Sobel エッジ吸着キーフレームロトブラシ・SVG `<path>` インポート＆等弧長パスモーフィング＆Text-on-Path＆4×4 双三次グリッドワープ/輝度変位・シネマ光学 VFX（擬似深度 Rack Focus ボケ・ゴッドレイ・Brown-Conrady レンズ補正＆物理色収差）・オーディオ修復（50/60Hz 縦続ノッチ・MAD デクリック・適応 De-Reverb）＆ADR 3-2-1 カウント収録＆5.1ch/FOA Ambisonics バス・2 バスライブスイッチャー＆RTMP/SRT/スティンガー/`.veproj` 同時生成・VTuber 2D 三角メッシュ変形＆Verlet 物理揺れ＆UDP OSC/VMC 顔トラッキング・OSC/MIDI-over-UDP/Stream Deck RFC 6455 WebSocket ハードウェア連携・ローカル スマート DAM（代表色/BPM/LUFS 索引・16D 類似検索・スマートビン・SHA-256 一括自動再リンク）・360° 全天球動画（OverCapture / Tiny Planet / 水平ロック）＆ステレオスコピック空間 3D 編集・決定論 2D Navier-Stokes 流体（煙・炎・インク・プラズマ）＆PBD クロス物理＋3D PCF シャドウマップ＆Equirectangular HDRI IBL・Pure-Rust `.bvh`＆動画シルエットモーションキャプチャ→2D/3D 足接地ロックリターゲット・LAN 分散レンダーファーム（RFC 2104 HMAC-SHA256）＆自律 AI シネマプロデューサー・v11.0 完全ゼロコピー GPU レンダリンググラフ＆EMA 適応解像度 8K 再生＆FastBin SHA-256 省メモリ＆リアルタイムプロファイラ HUD・v12.0 HDR マスタリング（PQ/HLG/Dolby XML）・Power Window/6×6 カラーワーパー/2383 フィルム・プロ DAW 8-Band FFT EQ/Phase Vocoder/STEM+AAF・縦書きルビ/幾何学リピーター/3D ベベル・v13.0 スケルタル 3D キャラクター＆glTF/VRM 4-Bone LBS スキニング/モーフ表情制御＆BVH/VMC リターゲット・3D ボリューメトリック VFX＆ノードベース・ビジュアル WGSL シェーダーエディタ・Voronoi 破砕＆流体連成物理・OpenEXR 2.0 16-bit Multi-Channel＆3D リライティング・v14.0 ブランドデザインシステム/シリーズ管理・編集スタイル学習＆タイムライン DSL＆SSIM 視覚検証・WASM v2 エコシステム・エンタープライズ互換回帰 CI ＆ WCAG 2.1 AAA / 色覚多様性シミュレーション・**v15.0 リアルタイム GPU プレビュー直結スワップチェーン最適化（第 13 本目 WGSL シェーダー `GPU_SURFACE_PRESENT_V150_WGSL`・DMA リードバック 100% 削減・ペーシング計測）・マルチスレッド非同期フィルムストリップ（`std::thread::scope`）＆ズーム連動 4 段階マルチ解像度波形ピラミッド（1×/4×/16×/64×）・3D ガウシアンスプラッティング（3DGS `.ply` ASCII/Binary 入出力・EWA 楕円体ガウス α 深度ソート）＆簡易 NeRF ボリュームレイマーチ合成・Dolby Atmos 互換 ADM BWF（`bext`/`axml`/`chna` チャンク付き 7.1.4・5.1.2・5.1 WAV）＆最大 16 移動 3D オーディオオブジェクト空間ミキサー／バイノーラル HRTF モニタ（#77〜#80・全 124 MCP ツール / 15 ドメイン）**。  
-> **v0.8〜v15.0 全 80 項目が完全実装済み**、**v16.0〜v18.0（#81〜#92）** を次期マイルストーンとして計画中です。
+> **v0.1〜v16.0 全 84/92 項目 実装済み（全 128 MCP ツール / 16 ドメイン・全 14 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v0.1〜v15.0 の全機能（コアエンジン・AviUtl2/AE 融合・3 空間 UI×6 スタジオ Hub＆`Ctrl+K`・GPU ゼロコピー＆直結スワップチェーン・並列フィルムストリップ＆4 段階波形ピラミッド・3DGS `.ply`/NeRF・Dolby Atmos ADM BWF・HDR10/HLG・プロ DAW・縦書きルビ・glTF/VRM スキニング・Voronoi 破砕・OpenEXR 16-bit・ブランドシステム・スウォーム学習・WASM v2・エンタープライズ回帰 CI＆WCAG AAA）に加え、**v16.0「Cinema VFX Studio Pro」（#81〜#84）— ローカル AI インペインティング（動画オブジェクト除去）＆トリマップ対応ロトマット 2.0・マルチレイヤー Deep Compositing（体積重なり厳密分割＆`.vedeep` 入出力）・6DoF SLAM カメラトラッキング＆地面平面/AR 深度オクルージョン合成・Camera RAW / CinemaDNG / ARRIRAW 互換 5×5 Malvar-He-Cutler デベイヤ（第 14 本目 WGSL シェーダー `RAW_DEBAYER_V160_WGSL`＆ACEScg ログ現像）** を完全実装しました。  
+> **v0.8〜v16.0 全 84 項目が完全実装済み**、**v17.0〜v18.0（#85〜#92）** を次期マイルストーンとして計画中です。
 
 ## 全体マイルストーン俯瞰
 
@@ -27,7 +27,7 @@ flowchart LR
   V130["✅ v13.0 次世代3Dシネマ＆ボリューメトリックVFX\nglTF/VRMスキニング・WGSLビジュアルシェーダー(11 WGSL)\nVoronoi破壊/流体連成・EXR16bit＆Z深度再照明(112 MCP)"]
   V140["✅ v14.0 オープン制作OS＆スウォームAI\nブランドデザインシステム・スタイル学習120 MCP(14ドメイン)\nWASMプラグインv2・長期互換CI＆WCAG AAA(12 WGSL)"]
   V150["✅ v15.0 Hyper-Real GPU・3DGS・Atmos\nGPU直結スワップチェーン(13 WGSL)・並列フィルムストリップ/波形ピラミッド\n3DGS(.ply)/NeRF合成・Dolby Atmos ADM BWF(124 MCP)"]
-  V160["🗺 v16.0 Cinema VFX Studio Pro\nローカルAIインペインティング＆ロト2.0・Deep合成\n6DoF SLAMカメラ追跡・RAW/DNGデベイヤ"]
+  V160["✅ v16.0 Cinema VFX Studio Pro\nローカルAIインペインティング＆ロト2.0・Deep合成(.vedeep)\n6DoF SLAMカメラ追跡・RAW/DNGデベイヤ(14 WGSL / 128 MCP)"]
   V170["🗺 v17.0 Pro Broadcast & Cloud-Free Mesh\nNDI/ST2110互換LANバス・ライブ多言語字幕\nP2P E2EE素材同期＆音声通話・カラーパネル連携"]
   V180["🗺 v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界生成\nSMPTE DCP/IMFマスタリング・耐量子署名アーカイブ"]
 
@@ -59,7 +59,7 @@ flowchart LR
 | **v13.0** | Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation（glTF/VRM LBS スキニング＆モーフ・3D ボリューメトリック＆ビジュアル WGSL・Voronoi 破砕＆流体連成・OpenEXR 16-bit＆3D リライティング＆112 MCP） | **#69〜#72** | ✅ 完了 |
 | **v14.0** | Open Ecosystem, Autonomous Production Studio & Enterprise Scale（ブランドデザインシステム＆シリーズ同期・スタイル学習＆DSL/SSIM 視覚検証＆120 MCP・WASM v2 パッケージ管理・全互換回帰 CI＆WCAG AAA/CVD＆12 WGSL） | **#73〜#76** | ✅ 完了 |
 | **v15.0** | Hyper-Real GPU Engine, 3D Gaussian Splatting & Spatial Atmos Audio（GPU プレビュー直結スワップチェーン＆13 WGSL・並列フィルムストリップ＆4 段階波形ピラミッド・3DGS `.ply`/NeRF 合成・Dolby Atmos ADM BWF＆3D 空間音響＆124 MCP） | **#77〜#80** | ✅ 完了 |
-| **v16.0** | Cinema VFX Studio Pro（ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM カメラ追跡＆AR オクルージョン・Camera RAW/DNG/ARRIRAW 互換デベイヤ） | **#81〜#84** | 🗺 計画中 |
+| **v16.0** | Cinema VFX Studio Pro（ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM カメラ追跡＆AR オクルージョン・Camera RAW/DNG/ARRIRAW デベイヤ＆14 WGSL＆128 MCP） | **#81〜#84** | ✅ 完了 |
 | **v17.0** | Pro Broadcast, Live Motion & Cloud-Free Mesh（NDI/SMPTE ST 2110 互換 LAN 低遅延バス・ライブ字幕翻訳＆多言語焼込配信・P2P E2EE 素材同期＆カーソル通話・Euphonix/Tangent ハードウェアカラーパネル） | **#85〜#88** | 🗺 計画中 |
 | **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/群衆生成・SMPTE DCP/IMF マスタリング・耐量子署名＆自己修復パリティアーカイブ） | **#89〜#92** | 🗺 計画中 |
 
@@ -580,19 +580,27 @@ flowchart LR
 
 ---
 
-## 🗺 v16.0（計画中）：Cinema VFX Studio Pro（#81〜#84）
+## ✅ v16.0（実装済み）：Cinema VFX Studio Pro（#81〜#84）
 
-### 81. ローカル AI インペインティング（動画オブジェクト除去）＆ ロトマット 2.0 🗺 計画中
-- 時空間パッチマッチ／オプティカルフロー補完による完全オフライン動画オブジェクト自動消去と、トリマップ／アルファマット境界最適化による髪の毛・半透明エッジ対応ロトブラシ 2.0。
+### 81. ~~ローカル AI インペインティング（動画オブジェクト除去）＆ ロトマット 2.0~~ ✅ 実装済み（v16.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `v160_cinema_vfx` / `v160_render` モジュール — 複数楕円ソフトマスク領域 `InpaintRegion2D` と 3 種手法（`SpatioTemporalPatchMatch` / `EdgeGuidedDiffusion` / `BackgroundCleanPlate`）による周囲非マスク境界 8 方向パッチ補完、およびトリマップ＋色距離＋局所勾配ブーストによる髪の毛・半透明境界最適化＆スピル抑制 `RotoMatte2Config` / `apply_inpaint_and_roto_matte_2_pass`（`Scene::vfx_inpaint_roto2` / `EditCommand::SetInpaintRoto2`）を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🪄 ローカル AI インペインティング＆ロトマット 2.0 (#81)」タブ、MCP `apply_ai_inpaint_and_roto_matte_2` ツール。
 
-### 82. マルチレイヤー Deep Compositing（深度サンプル合成）🗺 計画中
-- 1 ピクセルあたり複数深度サンプル `(z_front, z_back, rgba)` を保持する Deep 画像パイプラインと、3DGS・ボリューメトリック霧・半透明パーティクルのホールドアウト不要な厳密深度マージ。
+### 82. ~~マルチレイヤー Deep Compositing（深度サンプル合成）~~ ✅ 実装済み（v16.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `DeepSample` / `DeepImage` / `DeepCompositingConfig`（`Scene::deep_compositing` / `EditCommand::SetDeepCompositing`）、OpenEXR Deep 準拠の Beer-Lambert 指数減衰整合体積分割 `split_overlapping_deep_sample`・`merge_deep_images`・`flatten_deep_pixel`、Pure-Rust コンパクトバイナリ `.vedeep` 入出力 `encode_deep_image_bytes` / `decode_deep_image_bytes`、および Deep ボリューメトリック霧合成＆深度サンプル数ヒートマップ `apply_deep_compositing_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🧊 マルチレイヤー Deep Compositing (#82)」タブ、MCP `compose_deep_depth_layers` ツール。
 
-### 83. 6DoF SLAM カメラトラッキング ＆ AR オクルージョン合成 🗺 計画中
-- 特徴点対応＋PnP／バンドル調整による 6DoF カメラ軌跡復元、疎点群＆地面平面検出、および深度ベース AR オクルージョンマスクによる実写への 3D/3DGS オブジェクト接地合成。
+### 83. ~~6DoF SLAM カメラトラッキング ＆ AR オクルージョン合成~~ ✅ 実装済み（v16.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: ピンホールカメラ内部モデル `SlamCameraModel`・6DoF 軌跡＆疎 3D 点群＆地面平面フィッティング `solve_slam_6dof_trajectory`・`evaluate_slam_pose_at_time`・1-Undo 軌跡ベイク `build_slam_camera_bake_command`（`Scene::slam_ar` / `EditCommand::SetSlam6Dof`）、および実写前景による AR 深度オクルージョン＋地面グリッド＋疎点群オーバーレイ `apply_slam_ar_occlusion_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「📍 6DoF SLAM カメラトラッキング＆AR オクルージョン合成 (#83)」タブ、MCP `solve_6dof_slam_and_ar_occlusion` ツール。
 
-### 84. Camera RAW / CinemaDNG / ARRIRAW 互換デベイヤ ＆ ログパイプライン 🗺 計画中
-- Bayer RGGB 12/14/16-bit センサーデータからの AHD/Malvar-He-Cutler デベイヤ、カメラホワイトバランス／ISO 露出／ハイライト復元を ACEScg リニア空間へ直接入力する非破壊 RAW 現像パネル。
+### 84. ~~Camera RAW / CinemaDNG / ARRIRAW 互換デベイヤ ＆ ログパイプライン~~ ✅ 実装済み（v16.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: Bayer 4 配列（RGGB/BGGR/GRBG/GBRG）＆ 4 種カメラプロファイル（`CinemaDng16` / `ArriRawLogC4` / `RedRawIpp2` / `SonyVeniceXocn`）対応 `CameraRawDevelopConfig`（`Scene::camera_raw` / `EditCommand::SetCameraRawDevelop`）、5×5 勾配補正リニアデベイヤ `debayer_bayer_malvar_he_cutler`、Little-Endian TIFF/IFD（Tag 33421/33422 CFA）CinemaDNG 互換入出力 `encode_cinema_dng_raw` / `parse_cinema_dng_raw`、第 14 本目の組み込み WGSL Compute シェーダー `RAW_DEBAYER_V160_WGSL`（全 14 本 Naga 静的検証済）、および非破壊現像パス `develop_raw_bayer_frame_to_linear` / `apply_camera_raw_develop_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「📷 Camera RAW / CinemaDNG / ARRIRAW デベイヤ＆ログ現像 (#84)」タブ、MCP `develop_camera_raw_and_debayer` ツール（第 16 ドメイン `v160_cinema_vfx_pro`・**全 128 MCP ツール / 16 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v160_inpaint_deep_slam_and_camera_raw`。
 
 ---
 

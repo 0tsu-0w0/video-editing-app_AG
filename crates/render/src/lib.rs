@@ -23,6 +23,7 @@ pub mod v120_render;
 pub mod v130_render;
 pub mod v140_render;
 pub mod v150_render;
+pub mod v160_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -122,6 +123,11 @@ pub use v140_render::{
 pub use v150_render::{
     GPU_SURFACE_PRESENT_V150_WGSL, apply_gpu_surface_present_cpu, benchmark_gpu_surface_present,
     generate_filmstrip_thumbnails_parallel, render_gaussian_splat_3d_item,
+};
+pub use v160_render::{
+    RAW_DEBAYER_V160_WGSL, apply_camera_raw_develop_pass, apply_deep_compositing_pass,
+    apply_inpaint_and_roto_matte_2_pass, apply_slam_ar_occlusion_pass,
+    develop_raw_bayer_frame_to_linear,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

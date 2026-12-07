@@ -1,5 +1,25 @@
 # Changelog
 
+## [16.0.0] - 2026-12-07
+
+Cinema VFX Studio Pro マイルストーン **v16.0（#81〜#84）** を実装し、**ロードマップ累計 84/92 項目達成・全 128 MCP ツール / 16 ドメイン・全 14 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #81 ローカル AI インペインティング（動画オブジェクト除去）＆ ロトマット 2.0
+* `ve-core` / `ve-render`: `v160_cinema_vfx` / `v160_render` モジュール — 複数ソフト楕円マスク領域 `InpaintRegion2D` と 3 種手法（`SpatioTemporalPatchMatch` / `EdgeGuidedDiffusion` / `BackgroundCleanPlate`）による周囲 8 方向非マスクパッチ補完、およびトリマップ＋色距離＋髪の毛高周波エッジ最適化＆スピル抑制 `RotoMatte2Config` / `apply_inpaint_and_roto_matte_2_pass`（`Scene::vfx_inpaint_roto2` / `EditCommand::SetInpaintRoto2`）を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🪄 ローカル AI インペインティング＆ロトマット 2.0 (#81)」タブ、MCP `apply_ai_inpaint_and_roto_matte_2` ツールを追加
+
+### #82 マルチレイヤー Deep Compositing（深度サンプル合成）
+* `ve-core` / `ve-render`: `DeepSample` / `DeepImage` / `DeepCompositingConfig`（`Scene::deep_compositing` / `EditCommand::SetDeepCompositing`）、OpenEXR Deep 準拠の Beer-Lambert 体積重なり厳密分割 `split_overlapping_deep_sample`・`merge_deep_images`・`flatten_deep_pixel`、Pure-Rust コンパクトバイナリ `.vedeep` 入出力 `encode_deep_image_bytes` / `decode_deep_image_bytes`、および Deep ボリューメトリック霧合成＆深度サンプル数ヒートマップ `apply_deep_compositing_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🧊 マルチレイヤー Deep Compositing (#82)」タブ、MCP `compose_deep_depth_layers` ツールを追加
+
+### #83 6DoF SLAM カメラトラッキング ＆ AR オクルージョン合成
+* `ve-core` / `ve-render`: ピンホール内部モデル `SlamCameraModel`・6DoF 軌跡＆疎 3D 点群＆地面平面フィッティング `solve_slam_6dof_trajectory`・`evaluate_slam_pose_at_time`・1-Undo 軌跡ベイク `build_slam_camera_bake_command`（`Scene::slam_ar` / `EditCommand::SetSlam6Dof`）、および実写前景による AR 深度オクルージョン＋地面グリッド＋疎点群オーバーレイ `apply_slam_ar_occlusion_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「📍 6DoF SLAM カメラトラッキング＆AR オクルージョン合成 (#83)」タブ、MCP `solve_6dof_slam_and_ar_occlusion` ツールを追加
+
+### #84 Camera RAW / CinemaDNG / ARRIRAW 互換デベイヤ ＆ ログパイプライン
+* `ve-core` / `ve-render`: Bayer 4 配列（RGGB/BGGR/GRBG/GBRG）＆ 4 種カメラプロファイル（`CinemaDng16` / `ArriRawLogC4` / `RedRawIpp2` / `SonyVeniceXocn`）対応 `CameraRawDevelopConfig`（`Scene::camera_raw` / `EditCommand::SetCameraRawDevelop`）、5×5 勾配補正リニアデベイヤ `debayer_bayer_malvar_he_cutler`、Little-Endian TIFF/IFD（Tag 33421/33422 CFA）CinemaDNG 互換入出力 `encode_cinema_dng_raw` / `parse_cinema_dng_raw`、第 14 本目の組み込み WGSL Compute シェーダー `RAW_DEBAYER_V160_WGSL`（全 14 本 Naga 静的検証済）、および非破壊現像パス `develop_raw_bayer_frame_to_linear` / `apply_camera_raw_develop_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「📷 Camera RAW / CinemaDNG / ARRIRAW デベイヤ＆ログ現像 (#84)」タブ、MCP `develop_camera_raw_and_debayer` ツール（第 16 ドメイン `v160_cinema_vfx_pro`・**全 128 MCP ツール / 16 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v160_inpaint_deep_slam_and_camera_raw` を追加
+
 ## [15.0.0] - 2026-12-07
 
 Hyper-Real GPU Engine, 3D Gaussian Splatting & Spatial Atmos Audio マイルストーン **v15.0（#77〜#80）** を実装し、**ロードマップ累計 80/92 項目達成・全 124 MCP ツール / 15 ドメイン・全 13 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。また `docs/future_features.md` を **v15.0〜v18.0（#77〜#92）** へ拡張しました。

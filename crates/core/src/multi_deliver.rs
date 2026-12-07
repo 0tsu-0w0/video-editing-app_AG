@@ -246,6 +246,10 @@ pub fn build_reformatted_scene_command(
         fluid_coupling: src.fluid_coupling.clone(),
         photo_relight: src.photo_relight.clone(),
         spatial_atmos: src.spatial_atmos.clone(),
+        vfx_inpaint_roto2: src.vfx_inpaint_roto2.clone(),
+        deep_compositing: src.deep_compositing.clone(),
+        slam_ar: src.slam_ar.clone(),
+        camera_raw: src.camera_raw.clone(),
         layers: new_layers,
     };
 
