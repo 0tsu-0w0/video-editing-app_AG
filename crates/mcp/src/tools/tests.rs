@@ -606,7 +606,7 @@ fn v09_mcp_tools_expressions_templates_and_fx() {
 
     // Verify exact MCP tool count = 58 (v2.0)
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -801,7 +801,7 @@ fn v10_mcp_tools_multicam_nle_delivery_and_ecosystem() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1078,7 +1078,7 @@ fn v20_mcp_tools_node_graph_ai_vision_director_and_collab() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1294,7 +1294,7 @@ fn v21_mcp_tools_color_vfx_spatial_and_kinetic() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
 }
 
 #[test]
@@ -1487,7 +1487,7 @@ fn v30_mcp_tools_gpu_3d_dubbing_and_crdt() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1695,7 +1695,7 @@ fn v40_mcp_tools_aces_physics_generative_and_qc() {
     assert!(html_body.contains("data:image/png;base64,"));
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1916,7 +1916,7 @@ fn v50_mcp_tools_rig2d_bgm_speed_ramp_and_finishing() {
     assert!(xml_path.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2096,7 +2096,7 @@ fn v60_mcp_tools_dataviz_vfxpaint_podcast_and_packager() {
     assert!(bundle_dir.join("subtitles/shorts_reels_9x16.srt").exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2183,8 +2183,8 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     .unwrap();
     let cat_json: Value =
         serde_json::from_str(cat_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(cat_json["domain_count"], 13);
-    assert_eq!(cat_json["total_tools"], 112);
+    assert_eq!(cat_json["domain_count"], 14);
+    assert_eq!(cat_json["total_tools"], 120);
 
     let verify_res = call_tool(
         &session,
@@ -2195,7 +2195,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     let verify_json: Value =
         serde_json::from_str(verify_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(verify_json["valid"], true);
-    assert_eq!(verify_json["unique_tool_count"], 112);
+    assert_eq!(verify_json["unique_tool_count"], 120);
 
     // 3. #47 gpu_v70_frame_pool: status, benchmark (custom lightweight), run_fast_blend_aces
     let gpu_st_res = call_tool(
@@ -2312,7 +2312,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     assert!(!ab_png["content"][0]["data"].as_str().unwrap().is_empty());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
 }
 
 #[test]
@@ -2639,7 +2639,7 @@ fn v80_mcp_tools_planar_roto_svg_morph_optical_and_audio_restoration() {
     assert!(wav_foa.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2893,7 +2893,7 @@ fn v90_mcp_tools_live_switcher_vtuber_hardware_and_smart_dam() {
     assert_eq!(relink_json["applied"], true);
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -3074,9 +3074,9 @@ fn v100_mcp_tools_spatial_fluids_mocap_farm_and_cinema_os_100_tools() {
     .unwrap();
     let sum_json: Value =
         serde_json::from_str(sum_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(sum_json["mcp_domains"], 13);
-    assert_eq!(sum_json["mcp_total_tools"], 112);
-    assert_eq!(sum_json["roadmap_completed"], "72/76");
+    assert_eq!(sum_json["mcp_domains"], 14);
+    assert_eq!(sum_json["mcp_total_tools"], 120);
+    assert_eq!(sum_json["roadmap_completed"], "76/76");
 }
 
 #[test]
@@ -3085,12 +3085,12 @@ fn v100_mcp_all_100_tools_schema_audit_and_error_resilience() {
     let arr = defs
         .as_array()
         .expect("tool_definitions must be JSON array");
-    assert_eq!(arr.len(), 112, "must expose exactly 112 MCP tools");
+    assert_eq!(arr.len(), 120, "must expose exactly 120 MCP tools");
 
     let catalog = tool_domain_catalog();
-    assert_eq!(catalog.len(), 13, "must have exactly 13 domains");
+    assert_eq!(catalog.len(), 14, "must have exactly 14 domains");
     let catalog_sum: usize = catalog.iter().map(|d| d.tool_count).sum();
-    assert_eq!(catalog_sum, 112);
+    assert_eq!(catalog_sum, 120);
 
     let mut seen = std::collections::BTreeSet::new();
     for def in arr {
@@ -3189,7 +3189,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let gpu_json: Value =
         serde_json::from_str(gpu_cfg["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 11);
+    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 12);
     assert_eq!(gpu_json["all_wgsl_shaders_valid"], true);
     assert_eq!(gpu_json["execution_plan"]["requires_8k_tiling"], true);
 
@@ -3201,7 +3201,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let bench_json: Value =
         serde_json::from_str(gpu_bench["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 11);
+    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 12);
     assert_eq!(bench_json["benchmark"]["intermediate_cpu_readbacks"], 0);
 
     // 2. #62 manage_adaptive_playback_and_prerender (configure + simulate_adaptive)
@@ -3630,7 +3630,7 @@ fn v130_mcp_all_four_cinema3d_vfx_tools_work_end_to_end() {
     let comp_json: Value =
         serde_json::from_str(comp_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(comp_json["naga_valid"], true);
-    assert_eq!(comp_json["builtin_wgsl_count"], 11);
+    assert_eq!(comp_json["builtin_wgsl_count"], 12);
     assert_eq!(comp_json["all_builtin_valid"], true);
 
     let save_res = call_tool(
@@ -3756,9 +3756,230 @@ fn v130_mcp_all_four_cinema3d_vfx_tools_work_end_to_end() {
         serde_json::from_str(ng_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert!(ng_json["node_count"].as_u64().unwrap() >= 3);
 
-    // 合計 112 ツール / 13 ドメイン確認
+    // 合計 120 ツール / 14 ドメイン確認
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 112);
+    assert_eq!(defs.as_array().unwrap().len(), 120);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
+}
+
+#[test]
+fn v140_mcp_all_eight_ecosystem_swarm_wasm_enterprise_tools_work_end_to_end() {
+    let proj = Project::new("McpV140", ProjectSettings::default());
+    let session = Arc::new(Mutex::new(EditorSession::new(proj)));
+    {
+        let mut g = session.lock().unwrap();
+        let sc = g.project.active_scene_mut().unwrap();
+        sc.width = 240;
+        sc.height = 136;
+        let mut t1 = TimelineItem::new(
+            "OpeningCaption",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(2.5),
+            ItemKind::Text {
+                content: "重要な v14.0 発表".into(),
+                font_family: "sans-serif".into(),
+                font_size: 28.0,
+                color: RgbaColor {
+                    r: 0.30,
+                    g: 0.30,
+                    b: 0.32,
+                    a: 1.0,
+                },
+                animator: ve_core::TextAnimator::default(),
+            },
+        );
+        t1.text_style.box_enabled = true;
+        t1.text_style.box_color = RgbaColor {
+            r: 0.18,
+            g: 0.18,
+            b: 0.20,
+            a: 1.0,
+        };
+        let t2 = TimelineItem::new(
+            "EndingCaption",
+            RationalTime::from_seconds(3.5),
+            RationalTime::from_seconds(3.0),
+            ItemKind::Text {
+                content: "ご視聴ありがとう".into(),
+                font_family: "sans-serif".into(),
+                font_size: 28.0,
+                color: RgbaColor::WHITE,
+                animator: ve_core::TextAnimator::default(),
+            },
+        );
+        sc.layers[0].items.push(t1);
+        sc.layers[0].items.push(t2);
+    }
+
+    // 1. #73 manage_brand_design_system (preview_diff + apply)
+    let diff_res = call_tool(
+        &session,
+        "manage_brand_design_system",
+        &json!({ "action": "preview_diff", "preset": "corporate_clean", "brand_name": "Studio Corp" }),
+    )
+    .unwrap();
+    let diff_json: Value =
+        serde_json::from_str(diff_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert!(diff_json["diff_count"].as_u64().unwrap() >= 2);
+
+    let apply_res = call_tool(
+        &session,
+        "manage_brand_design_system",
+        &json!({ "action": "apply", "preset": "corporate_clean", "brand_name": "Studio Corp" }),
+    )
+    .unwrap();
+    let apply_json: Value =
+        serde_json::from_str(apply_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(apply_json["applied"], true);
+
+    // 2. #73 manage_series_workspace
+    let reg_res = call_tool(
+        &session,
+        "manage_series_workspace",
+        &json!({
+            "action": "register_episode",
+            "series_name": "Rust Cinema Series",
+            "episode_id": "EP01",
+            "title": "第1話 導入",
+            "project_path": "ep01.veproj"
+        }),
+    )
+    .unwrap();
+    let reg_json: Value =
+        serde_json::from_str(reg_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(reg_json["episode_count"], 1);
+
+    let audit_series = call_tool(
+        &session,
+        "manage_series_workspace",
+        &json!({ "action": "audit_consistency" }),
+    )
+    .unwrap();
+    let audit_s_json: Value =
+        serde_json::from_str(audit_series["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(audit_s_json["report"]["synced_episodes"], 1);
+
+    // 3. #74 learn_editing_style_profile
+    let style_res = call_tool(
+        &session,
+        "learn_editing_style_profile",
+        &json!({ "action": "learn", "profile_name": "CreatorA" }),
+    )
+    .unwrap();
+    let style_json: Value =
+        serde_json::from_str(style_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(style_json["learned"], true);
+    assert_eq!(style_json["style_profile"]["total_clips_sampled"], 2);
+
+    // 4. #74 query_timeline_dsl
+    let dsl_res = call_tool(
+        &session,
+        "query_timeline_dsl",
+        &json!({ "query": "kind:text text~\"重要\" gap>0.5" }),
+    )
+    .unwrap();
+    let dsl_json: Value =
+        serde_json::from_str(dsl_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(dsl_json["result"]["matched_count"], 1);
+    assert_eq!(
+        dsl_json["result"]["detected_gaps_sec"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+
+    // 5. #74 run_visual_diff_verify_loop
+    let vdiff_res = call_tool(
+        &session,
+        "run_visual_diff_verify_loop",
+        &json!({ "time_a_sec": 0.5, "time_b_sec": 0.5, "min_ssim": 0.99, "reject_black_frame": false }),
+    )
+    .unwrap();
+    let vdiff_json: Value =
+        serde_json::from_str(vdiff_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(vdiff_json["report"]["passed"], true);
+    assert_eq!(vdiff_json["report"]["ssim"], 1.0);
+
+    // 6. #75 manage_wasm_ecosystem_v2
+    let cat_v2 = call_tool(
+        &session,
+        "manage_wasm_ecosystem_v2",
+        &json!({ "action": "list_catalog" }),
+    )
+    .unwrap();
+    let cat_v2_json: Value =
+        serde_json::from_str(cat_v2["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(cat_v2_json["package_count"], 4);
+
+    let dsp_v2 = call_tool(
+        &session,
+        "manage_wasm_ecosystem_v2",
+        &json!({ "action": "test_audio_dsp_wasm", "gain": 2.0, "limit": 0.5 }),
+    )
+    .unwrap();
+    let dsp_v2_json: Value =
+        serde_json::from_str(dsp_v2["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(dsp_v2_json["sandbox_executed"], true);
+
+    let tr_v2 = call_tool(
+        &session,
+        "manage_wasm_ecosystem_v2",
+        &json!({ "action": "test_transition_wasm", "progress": 0.5 }),
+    )
+    .unwrap();
+    let tr_v2_json: Value =
+        serde_json::from_str(tr_v2["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(tr_v2_json["sandbox_executed"], true);
+
+    let inst_v2 = call_tool(
+        &session,
+        "manage_wasm_ecosystem_v2",
+        &json!({ "action": "install_package", "package_id": "org.ve.wasm.transition-dissolve" }),
+    )
+    .unwrap();
+    let inst_v2_json: Value =
+        serde_json::from_str(inst_v2["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(inst_v2_json["sha256_verified"], true);
+
+    // 7. #76 configure_accessibility_wcag_aaa
+    let wcag_fix = call_tool(
+        &session,
+        "configure_accessibility_wcag_aaa",
+        &json!({ "action": "autofix" }),
+    )
+    .unwrap();
+    let wcag_fix_json: Value =
+        serde_json::from_str(wcag_fix["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(wcag_fix_json["after_compliant"], true);
+
+    let aria_res = call_tool(
+        &session,
+        "configure_accessibility_wcag_aaa",
+        &json!({ "action": "export_aria_manifest" }),
+    )
+    .unwrap();
+    let aria_json: Value =
+        serde_json::from_str(aria_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(aria_json["standard"], "WCAG 2.1 AAA / WAI-ARIA 1.2");
+
+    // 8. #76 run_enterprise_migration_and_regression_gate
+    let gate_res = call_tool(
+        &session,
+        "run_enterprise_migration_and_regression_gate",
+        &json!({ "sample_time_sec": 0.5, "require_wcag_aaa": true }),
+    )
+    .unwrap();
+    let gate_json: Value =
+        serde_json::from_str(gate_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(gate_json["version"], "14.0.0");
+    assert_eq!(gate_json["roadmap_completed"], "76/76");
+    assert_eq!(gate_json["builtin_wgsl_shader_count"], 12);
+    assert_eq!(gate_json["all_wgsl_valid"], true);
+    assert_eq!(gate_json["regression_report"]["all_gates_passed"], true);
+
+    let defs = tool_definitions();
+    assert_eq!(defs.as_array().unwrap().len(), 120);
+    assert_eq!(tool_domain_catalog().len(), 14);
 }

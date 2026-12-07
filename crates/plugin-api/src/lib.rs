@@ -1,6 +1,14 @@
 pub mod builtin;
+pub mod ecosystem_v2;
 pub mod wasm_runtime;
 
+pub use ecosystem_v2::{
+    DeclarativeUiControl, DeclarativeUiSchema, InstalledPackageV2, OfflinePackageManagerV2,
+    PackageDependency, PluginPackageManifestV2, ResolvedPackagePlan, SemVer, WasmAudioDspPlugin,
+    WasmTransitionPlugin, build_sample_wasm_audio_gain_clip,
+    build_sample_wasm_transition_crossfade, generate_v2_plugin_lower_third_items,
+    resolve_package_dependencies,
+};
 pub use wasm_runtime::{
     WasmEffectPlugin, WasmError, WasmInstance, WasmModule, WasmPluginManager, WasmPluginStatus,
     WasmVal, build_sample_wasm_grayscale, build_sample_wasm_invert, build_sample_wasm_warm_tint,
@@ -32,6 +40,9 @@ pub enum PluginCapability {
     VideoEffect,
     TimelineGenerator,
     CustomWgslShader,
+    AudioDsp,
+    VideoTransition,
+    DeclarativeUi,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

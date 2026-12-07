@@ -1615,6 +1615,25 @@ pub(super) fn apply_command(
             scene.photo_relight = next;
             Ok(())
         }
+        EditCommand::SetBrandDesignSystem { brand_system } => {
+            let mut next = brand_system.clone();
+            next.tokens.caption_font_size = next.tokens.caption_font_size.clamp(12.0, 200.0);
+            next.tokens.caption_outline_px = next.tokens.caption_outline_px.clamp(0.0, 24.0);
+            next.tokens.target_lufs = next.tokens.target_lufs.clamp(-36.0, -6.0);
+            project.brand_system = next;
+            Ok(())
+        }
+        EditCommand::SetEditingStyleProfile { profile } => {
+            project.style_profile = profile.clone();
+            Ok(())
+        }
+        EditCommand::SetAccessibilityConfig { accessibility } => {
+            let mut next = accessibility.clone();
+            next.focus_ring_scale = next.focus_ring_scale.clamp(1.0, 3.0);
+            next.ui_text_scale = next.ui_text_scale.clamp(0.85, 2.0);
+            project.accessibility = next;
+            Ok(())
+        }
         EditCommand::Batch { commands, .. } => {
             for cmd in commands {
                 apply_command(project, cmd)?;

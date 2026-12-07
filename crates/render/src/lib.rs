@@ -21,6 +21,7 @@ pub mod v09_fx;
 pub mod v100_render;
 pub mod v120_render;
 pub mod v130_render;
+pub mod v140_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -112,6 +113,12 @@ pub use v130_render::{
     compile_and_validate_visual_shader_graph, render_exr_channel_image,
     render_skinned_character_3d, render_voronoi_fracture_item,
 };
+pub use v140_render::{
+    ACCESSIBILITY_CVD_V140_WGSL, apply_cvd_simulation_pass, compute_image_psnr_db,
+    compute_image_ssim, compute_mean_luminance, compute_sobel_edge_change_ratio,
+    evaluate_visual_diff, run_enterprise_regression_suite,
+};
+pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{
     CameraMotionSample, StabilizeConfig, analyze_camera_shake, apply_corner_pin,
     build_stabilize_commands, compute_shake_compensation, estimate_global_frame_motion, invert_3x3,

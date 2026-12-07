@@ -48,6 +48,7 @@ pub mod timeline_index;
 pub mod timeline_ops;
 pub mod v120_studio;
 pub mod v130_cinema3d;
+pub mod v140_ecosystem;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -293,6 +294,19 @@ pub use v130_cinema3d::{
     evaluate_skinned_mesh_lbs, generate_voronoi_cells_2d, parse_gltf_or_vrm_skinned,
     resolve_skinned_mesh_data, retarget_bvh_and_vmc_to_skinned_3d,
     simulate_voronoi_fracture_at_time,
+};
+pub use v140_ecosystem::{
+    AccessibilityConfig, BrandDesignSystem, BrandDiffEntry, BrandPreset, BrandSyncReport,
+    BrandTokenSet, ColorVisionDeficiency, EditingStyleProfile, EnterpriseRegressionReport,
+    EnterpriseRegressionThresholds, SchemaMigrationResult, SchemaMigrationSuiteReport,
+    SeriesConsistencyReport, SeriesEpisodeLink, TimelineQueryMatch, TimelineQueryResult,
+    VisualDiffCriteria, VisualDiffVerifyReport, WcagAuditReport, WcagContrastLevel, WcagItemAudit,
+    apply_cvd_matrix_linear_rgb, audit_scene_wcag_aaa, audit_series_workspace_consistency,
+    build_apply_brand_system_command, build_apply_style_profile_commands,
+    build_wcag_aaa_autofix_commands, clamp_sample_time, evaluate_timeline_query_dsl,
+    export_screen_reader_manifest, format_rgba_hex, learn_editing_style_from_projects,
+    legacy_schema_fixture_json, preview_brand_system_diff, sync_brand_system_to_workspace_dir,
+    verify_all_schema_migrations, wcag_contrast_ratio, wcag_relative_luminance,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

@@ -1,5 +1,25 @@
 # Changelog
 
+## [14.0.0] - 2026-12-06
+
+Open Ecosystem, Autonomous Production Studio & Enterprise Scale マイルストーン **v14.0（#73〜#76）** を実装し、**ロードマップ全 76 項目 100% 達成・全 120 MCP ツール / 14 ドメイン・全 12 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #73 マルチプロジェクト・シリーズ制作管理 ＆ ブランドデザインシステム（共有トークン ＆ 一括切替）
+* `ve-core`: `v140_ecosystem` モジュール — 4 種ビルトインブランドプリセット（`CyberTech` / `EditorialCinema` / `PopCreator` / `CorporateClean`）対応 `BrandTokenSet` / `BrandDesignSystem`（SHA-256 指紋付）、非破壊差分プレビュー `preview_brand_system_diff`、1-Undo 一括反映 `build_apply_brand_system_command`、複数 `.veproj` ディレクトリ一括同期 `sync_brand_system_to_workspace_dir`、シリーズエピソード整合性監査 `audit_series_workspace_consistency`（`Project::brand_system` / `EditCommand::SetBrandDesignSystem`）を実装
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「🏷 #73 ブランドデザインシステム＆シリーズ管理」タブ、MCP `manage_brand_design_system` ＆ `manage_series_workspace` ツールを追加
+
+### #74 エージェント・スウォーム編集スタジオ（編集スタイルローカル学習・タイムライン DSL・視覚差分検証ループ・全 120 MCP ツール）
+* `ve-core` / `ve-render`: 過去 `.veproj` 群から平均カット尺・標準偏差・ギャップ・テロップ密度・8 ビン色相ヒストグラム・テンポ類型を完全オフライン学習する `EditingStyleProfile` / `learn_editing_style_from_projects`（`Project::style_profile` / `EditCommand::SetEditingStyleProfile`）、構造化タイムラインクエリ DSL `evaluate_timeline_query_dsl`、および 8×8 ブロック RGB 3 チャンネル平均 SSIM・PSNR (dB)・Sobel エッジ変化率による自律視覚差分検証 `evaluate_visual_diff` を実装
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「🧠 #74 スウォーム AI 編集スタイル学習＆DSL/SSIM 視覚検証」タブ、MCP `learn_editing_style_profile` / `query_timeline_dsl` / `run_visual_diff_verify_loop` ツール（第 14 ドメイン `v140_ecosystem_enterprise`・**全 120 MCP ツール / 14 ドメイン**）を追加
+
+### #75 プラグインエコシステム v2（WASM コンポーネント拡張・カスタム UI/ジェネレータ/音声 DSP ＆ パッケージ管理）
+* `ve-plugin-api`: `ecosystem_v2` モジュール — 宣言的インスペクタ UI スキーマ `DeclarativeUiSchema` / `DeclarativeUiControl`、サンドボックス WebAssembly 1.0 音声ブロック DSP ABI `WasmAudioDspPlugin`（`process_audio_block`）＆サンプルバイナリ `build_sample_wasm_audio_gain_clip`、映像トランジション ABI `WasmTransitionPlugin`（`process_transition`）＆サンプルバイナリ `build_sample_wasm_transition_crossfade`、ジェネレータ `generate_v2_plugin_lower_third_items`、SemVer 依存グラフ解決 `resolve_package_dependencies`、および SHA-256 署名検証＋ロックファイル出力付き `OfflinePackageManagerV2`（公式 4 パッケージビルトイン）を実装
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🧩 #75 プラグインエコシステム v2」タブ（宣言的 UI ライブ自動生成＋サンドボックス検証ボタン付）、MCP `manage_wasm_ecosystem_v2` ツールを追加
+
+### #76 エンタープライズ品質 ＆ 長期運用基盤（全バージョンマイグレーション保証・SSIM/LUFS 回帰 CI・アクセシビリティ WCAG AAA）
+* `ve-core` / `ve-render` / `.github/workflows/ci.yml`: `v0.1`〜`v14.0` 全 11 代表バージョン互換検証 `verify_all_schema_migrations`、決定論 SSIM/PSNR・フレーム描画時間・推定メモリ・LUFS・WCAG AAA を一括判定する `run_enterprise_regression_suite` ＆専用 CI ゲート `enterprise_v140_regression_gate`（Ubuntu / Windows 両ジョブへ統合）、WCAG 2.1 AAA コントラスト監査 `audit_scene_wcag_aaa` ＆ 1-Undo 自動修正 `build_wcag_aaa_autofix_commands`、Viénot/Brettel 色覚多様性シミュレーション（P/D/T/A 型）＆コントラスト警告ヒートマップ `apply_cvd_simulation_pass`（第 12 本目 WGSL シェーダー `ACCESSIBILITY_CVD_V140_WGSL`・Naga 検証済）、および WAI-ARIA スクリーンリーダーマニフェスト出力 `export_screen_reader_manifest` を実装
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🏛 #76 エンタープライズ品質保証＆WCAG AAA」タブ、MCP `run_enterprise_migration_and_regression_gate` / `configure_accessibility_wcag_aaa` ツール、およびゴールデン視覚回帰テスト `golden_v140_brand_cvd_wcag_and_wasm_v2` を追加
+
 ## [13.0.0] - 2026-12-06
 
 Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation マイルストーン **v13.0（#69〜#72）** を実装し、ロードマップ累計 **72 項目達成・全 112 MCP ツール / 13 ドメイン・全 11 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
