@@ -374,6 +374,7 @@ pub fn build_shorts_clip_scene_command(
         visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig::default(),
         fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
         photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
+        spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig::default(),
         layers: new_layers,
     };
 

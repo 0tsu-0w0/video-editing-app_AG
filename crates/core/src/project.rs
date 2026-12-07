@@ -1074,6 +1074,10 @@ pub enum ItemKind {
     VoronoiFracture {
         config: Box<crate::v130_cinema3d::VoronoiFractureConfig>,
     },
+    /// v15.0 #79: 3D ガウシアンスプラッティング（3DGS `.ply`）＆ 簡易 NeRF ボリューム合成
+    GaussianSplat3D {
+        config: Box<crate::v150_hyperreal::GaussianSplat3DConfig>,
+    },
     Precomp {
         scene_id: SceneId,
     },
@@ -1986,6 +1990,9 @@ pub struct Scene {
     /// v13.0 #72: 深度/法線マップ駆動 3D リライティング ＆ OpenEXR 16-bit Multi-Channel 合成設定
     #[serde(default)]
     pub photo_relight: crate::v130_cinema3d::PhotoRelightConfig,
+    /// v15.0 #80: Dolby Atmos 互換 ADM BWF ＆ 3D オブジェクト空間音響設定
+    #[serde(default)]
+    pub spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2023,6 +2030,7 @@ impl Scene {
             visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig::default(),
             fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
             photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
+            spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),
@@ -2158,6 +2166,12 @@ pub struct Project {
     /// v14.0 #76: WCAG 2.1 AAA アクセシビリティ＆色覚多様性プレビュー設定
     #[serde(default)]
     pub accessibility: crate::v140_ecosystem::AccessibilityConfig,
+    /// v15.0 #77: リアルタイム GPU プレビュー直結 ＆ スワップチェーン最適化設定
+    #[serde(default)]
+    pub gpu_surface: crate::v150_hyperreal::GpuSurfacePresentConfig,
+    /// v15.0 #78: マルチスレッド非同期フィルムストリップ ＆ マルチ解像度波形ピラミッド設定
+    #[serde(default)]
+    pub media_pyramid: crate::v150_hyperreal::MediaThumbnailWaveformConfig,
 }
 
 impl Project {
@@ -2184,6 +2198,8 @@ impl Project {
             brand_system: crate::v140_ecosystem::BrandDesignSystem::default(),
             style_profile: crate::v140_ecosystem::EditingStyleProfile::default(),
             accessibility: crate::v140_ecosystem::AccessibilityConfig::default(),
+            gpu_surface: crate::v150_hyperreal::GpuSurfacePresentConfig::default(),
+            media_pyramid: crate::v150_hyperreal::MediaThumbnailWaveformConfig::default(),
         }
     }
 

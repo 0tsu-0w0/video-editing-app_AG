@@ -472,6 +472,10 @@ pub fn plan_smart_prerender_schedule(
                         score += 4.2;
                         push_unique(&mut reasons, "Voronoi Fracture");
                     }
+                    ItemKind::GaussianSplat3D { .. } => {
+                        score += 5.2;
+                        push_unique(&mut reasons, "3D Gaussian Splat / NeRF");
+                    }
                     ItemKind::Mesh3D { .. } => {
                         score += if scene.lighting_3d_adv.shadow_map_enabled
                             || scene.lighting_3d_adv.hdri_ibl_enabled
@@ -1196,6 +1200,7 @@ pub fn diagnose_timeline_bottlenecks(
                     | ItemKind::Mesh3D { .. }
                     | ItemKind::SkinnedCharacter3D { .. }
                     | ItemKind::VoronoiFracture { .. }
+                    | ItemKind::GaussianSplat3D { .. }
             ) {
                 recs.push(BottleneckRecommendation {
                     severity: BottleneckSeverity::Info,

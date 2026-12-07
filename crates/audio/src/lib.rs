@@ -1,3 +1,4 @@
+pub mod atmos_mixer;
 pub mod beats;
 pub mod bgm_composer;
 pub mod clock;
@@ -14,6 +15,10 @@ pub mod restoration;
 pub mod spatial_master;
 pub mod waveform;
 
+pub use atmos_mixer::{
+    export_atmos_adm_bwf_file, render_atmos_binaural_preview_stereo,
+    render_atmos_multichannel_adm_pcm,
+};
 pub use beats::{
     BeatAnalysisResult, BeatDetectionConfig, BeatPoint, detect_audio_beats,
     detect_beats_from_waveform,

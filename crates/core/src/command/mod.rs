@@ -595,6 +595,23 @@ pub enum EditCommand {
     SetAccessibilityConfig {
         accessibility: crate::v140_ecosystem::AccessibilityConfig,
     },
+    /// v15.0 #77: プロジェクトのリアルタイム GPU プレビュー直結＆スワップチェーン設定を更新する
+    SetGpuSurfacePresent {
+        gpu_surface: crate::v150_hyperreal::GpuSurfacePresentConfig,
+    },
+    /// v15.0 #78: プロジェクトの非同期フィルムストリップ＆マルチ解像度波形ピラミッド設定を更新する
+    SetMediaPyramidConfig {
+        media_pyramid: crate::v150_hyperreal::MediaThumbnailWaveformConfig,
+    },
+    /// v15.0 #79: 3D ガウシアンスプラッティング（3DGS `.ply`）＆ 簡易 NeRF アイテム設定を更新する
+    SetGaussianSplat3D {
+        item_id: ItemId,
+        config: Box<crate::v150_hyperreal::GaussianSplat3DConfig>,
+    },
+    /// v15.0 #80: アクティブシーンの Dolby Atmos 互換 ADM BWF ＆ 3D 空間音響設定を更新する
+    SetSpatialAtmos {
+        spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -715,6 +732,10 @@ impl EditCommand {
             Self::SetBrandDesignSystem { .. } => "set_brand_design_system",
             Self::SetEditingStyleProfile { .. } => "set_editing_style_profile",
             Self::SetAccessibilityConfig { .. } => "set_accessibility_config",
+            Self::SetGpuSurfacePresent { .. } => "set_gpu_surface_present",
+            Self::SetMediaPyramidConfig { .. } => "set_media_pyramid_config",
+            Self::SetGaussianSplat3D { .. } => "set_gaussian_splat_3d",
+            Self::SetSpatialAtmos { .. } => "set_spatial_atmos",
             Self::Batch { .. } => "batch_execute",
         }
     }

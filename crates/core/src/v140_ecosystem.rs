@@ -988,6 +988,7 @@ fn item_kind_tag(kind: &ItemKind) -> &'static str {
         ItemKind::ClothSim { .. } => "cloth",
         ItemKind::SkinnedCharacter3D { .. } => "skinned3d",
         ItemKind::VoronoiFracture { .. } => "voronoi",
+        ItemKind::GaussianSplat3D { .. } => "gaussian3d",
     }
 }
 

@@ -977,9 +977,9 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
         "Profiler HUD overlay must visibly render onto frame when enabled"
     );
 
-    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 12 本 WGSL Naga 検証）
+    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 13 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 12);
+    assert_eq!(stats.validated_shader_count, 13);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 12);
+    assert_eq!(checks.len(), 13);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 12);
+    assert_eq!(checks.len(), 13);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1330,8 +1330,87 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
     let ssim_diff = ve_render::compute_image_ssim(&f_normal, &f_cvd_1);
     assert!(ssim_diff <= 1.0 && ssim_diff.is_finite());
 
-    // 全 12 本 WGSL Naga 静的検証
+    // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 12);
+    assert_eq!(checks.len(), 13);
     assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
+    let mut proj = Project::new(
+        "GoldenV150",
+        ProjectSettings {
+            width: 320,
+            height: 180,
+            ..ProjectSettings::default()
+        },
+    );
+    let scene_id = proj.active_scene_id;
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        let mut gs = TimelineItem::new(
+            "3DGS Gem",
+            RationalTime::from_seconds(0.0),
+            RationalTime::from_seconds(4.0),
+            ItemKind::GaussianSplat3D {
+                config: Box::new(ve_core::GaussianSplat3DConfig::from_preset(
+                    ve_core::GaussianSplatPreset::StudioTurntableGem,
+                )),
+            },
+        );
+        gs.transform.x = 0.0;
+        gs.transform.y = 0.0;
+        scene.layers[0].items.push(gs);
+    }
+
+    let t = RationalTime::from_seconds(0.6);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let f1 = g1
+        .render_project_scene_scaled(&proj, scene_id, t, 240, 136, false)
+        .unwrap();
+    let f2 = g2
+        .render_project_scene_scaled(&proj, scene_id, t, 240, 136, false)
+        .unwrap();
+    assert_eq!(f1.to_rgba8_srgb(), f2.to_rgba8_srgb());
+    let visible = f1.pixels.iter().filter(|p| p.a > 0.15).count();
+    assert!(
+        visible > 200,
+        "3DGS scene must draw visible pixels: {visible}"
+    );
+
+    // GPU Surface Present 決定論出力 & 13 本 WGSL 検証
+    let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
+    assert_eq!(tel.validated_wgsl_count, 13);
+    assert_eq!(tel.dma_bytes_saved_pct, 100.0);
+
+    // 並列フィルムストリップ生成
+    let slots =
+        ve_render::generate_filmstrip_thumbnails_parallel(&proj, scene_id, &proj.media_pyramid);
+    assert_eq!(slots.len(), proj.media_pyramid.thumbs_per_clip);
+
+    // Dolby Atmos ADM BWF 往復検証
+    let atmos = ve_core::SpatialAtmosConfig {
+        enabled: true,
+        ..Default::default()
+    };
+    let frames = 9_600usize; // 0.2s @ 48kHz
+    let tracks: Vec<Vec<f32>> = atmos
+        .objects
+        .iter()
+        .enumerate()
+        .map(|(i, _)| {
+            let hz = 220.0 + i as f32 * 110.0;
+            (0..frames)
+                .map(|n| (2.0 * std::f32::consts::PI * hz * n as f32 / 48_000.0).sin() * 0.4)
+                .collect()
+        })
+        .collect();
+    let stereo = ve_audio::render_atmos_binaural_preview_stereo(&atmos, &tracks);
+    assert!(stereo.iter().any(|s| s.abs() > 0.005));
+    let (chs, pcm) = ve_audio::render_atmos_multichannel_adm_pcm(&atmos, &tracks);
+    let wav = ve_core::encode_adm_bwf_wav(&atmos, chs, &pcm).unwrap();
+    let summary = ve_core::inspect_adm_bwf_wav(&wav).unwrap();
+    assert!(summary.valid_riff_wave && summary.has_bext && summary.has_axml && summary.has_chna);
 }
