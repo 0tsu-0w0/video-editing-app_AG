@@ -1,4 +1,4 @@
-//! v7.0 #46 / v8.0 #49〜#52 / v9.0 #53〜#56 / v10.0 #57〜#60 / v11.0 #61〜#64 / v12.0 #65〜#68: ドメイン別に分割整理された内蔵 MCP ツール群（全 108 ツール / 12 ドメイン）
+//! v7.0 #46 / v8.0 #49〜#52 / v9.0 #53〜#56 / v10.0 #57〜#60 / v11.0 #61〜#64 / v12.0 #65〜#68 / v13.0 #69〜#72: ドメイン別に分割整理された内蔵 MCP ツール群（全 112 ツール / 13 ドメイン）
 //!
 //! - `edit_nle`: タイムライン基本操作・マルチカム・テキスト編集・キネティック字幕・スピードランプ＆カット検出
 //! - `vfx_motion`: エフェクト・マスク・エクスプレッション・テンプレート・ノード合成・3D/glTF・物理・2D IK・チャート・VFX ペイント
@@ -12,6 +12,7 @@
 //! - `v100_spatial_cinema_os`: 360° 全天球＆空間 3D・2D 流体/クロス物理＆3D シャドウ/HDRI IBL・BVH/シルエットモキャップ・LAN レンダーファーム＆自律 AI プロデューサー
 //! - `v110_performance_gpu`: 完全ゼロコピー GPU レンダリンググラフ・適応解像度 8K＆スマート事前レンダリング・FastBin 省メモリ監査・リアルタイムプロファイラ HUD＆ボトルネック診断
 //! - `v120_hdr_daw_typography`: HDR マスタリング＆Dolby XML・Power Window/カラーワーパー/フィルムプリント・プロ DAW 8-Band EQ/Phase Vocoder/STEM・縦書きルビ/幾何学リピーター/3D ベベル
+//! - `v130_cinema3d_vfx`: 3D スキニング/VRM 表情・3D ボリューメトリック/ビジュアル WGSL エディタ・Voronoi 破砕/流体連成・OpenEXR 16-bit マルチチャンネル＆3D リライティング
 
 mod ai_collab;
 mod audio_voice;
@@ -21,6 +22,7 @@ mod edit_nle;
 mod v100_spatial_cinema_os;
 mod v110_performance_gpu;
 mod v120_hdr_daw_typography;
+mod v130_cinema3d_vfx;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -189,6 +191,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v120_hdr_daw_typography::DOMAIN_LABEL,
             v120_hdr_daw_typography::definitions(),
         ),
+        (
+            v130_cinema3d_vfx::DOMAIN_ID,
+            v130_cinema3d_vfx::DOMAIN_LABEL,
+            v130_cinema3d_vfx::definitions(),
+        ),
     ];
 
     groups
@@ -205,9 +212,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 108 ツール / 12 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 112 ツール / 13 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(108);
+    let mut tools = Vec::with_capacity(112);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -220,6 +227,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v100_spatial_cinema_os::definitions());
     tools.extend(v110_performance_gpu::definitions());
     tools.extend(v120_hdr_daw_typography::definitions());
+    tools.extend(v130_cinema3d_vfx::definitions());
     Value::Array(tools)
 }
 
@@ -268,6 +276,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v120_hdr_daw_typography::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v130_cinema3d_vfx::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

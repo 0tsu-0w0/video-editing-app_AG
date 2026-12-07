@@ -623,6 +623,8 @@ pub(super) fn clip_color_for_kind(kind: &ItemKind) -> Color32 {
         ItemKind::VtuberAvatar { .. } => Color32::from_rgb(242, 108, 178),
         ItemKind::FluidSim { .. } => Color32::from_rgb(248, 132, 46),
         ItemKind::ClothSim { .. } => Color32::from_rgb(198, 78, 118),
+        ItemKind::SkinnedCharacter3D { .. } => Color32::from_rgb(92, 168, 248),
+        ItemKind::VoronoiFracture { .. } => Color32::from_rgb(238, 112, 62),
         ItemKind::Mesh3D { .. } => Color32::from_rgb(68, 146, 238),
         ItemKind::GenerativeBg { .. } => Color32::from_rgb(48, 186, 152),
         ItemKind::RiggedPuppet { .. } => Color32::from_rgb(232, 92, 148),

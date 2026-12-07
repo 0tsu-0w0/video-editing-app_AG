@@ -102,6 +102,23 @@ pub enum CompositeNodeKind {
         fog_color: RgbaColor,
         strength: f32,
     },
+    /// v13.0 #72: OpenEXR 16-bit マルチチャンネル抽出ノード（Beauty / Z-Depth / Normal / Alpha）
+    ExrChannelExtract {
+        #[serde(default)]
+        exr_path: Option<String>,
+        #[serde(default)]
+        channel: crate::v130_cinema3d::ExrChannelKind,
+    },
+    /// v13.0 #72: 深度/法線マップ駆動 3D リライティング＆深度ボケノード
+    Relight3D {
+        light_x: f32,
+        light_y: f32,
+        light_z: f32,
+        intensity: f32,
+        color: RgbaColor,
+        depth_focus_z: f32,
+        bokeh_strength: f32,
+    },
     /// 最終シーン出力ノード
     Output,
 }
@@ -109,12 +126,15 @@ pub enum CompositeNodeKind {
 impl CompositeNodeKind {
     pub fn input_ports(&self) -> &'static [&'static str] {
         match self {
-            Self::LayerInput { .. } | Self::SolidColor { .. } => &[],
+            Self::LayerInput { .. } | Self::SolidColor { .. } | Self::ExrChannelExtract { .. } => {
+                &[]
+            }
             Self::Effect { .. }
             | Self::ChannelSplit { .. }
             | Self::Transform { .. }
             | Self::ColorCorrect { .. }
             | Self::DepthFog { .. }
+            | Self::Relight3D { .. }
             | Self::Output => &["in"],
             Self::ChannelMerge => &["r", "g", "b", "a"],
             Self::Merge { .. } => &["bg", "fg", "mask"],
@@ -131,12 +151,16 @@ impl CompositeNodeKind {
 
     pub fn category_name(&self) -> &'static str {
         match self {
-            Self::LayerInput { .. } | Self::SolidColor { .. } => "Input",
+            Self::LayerInput { .. } | Self::SolidColor { .. } | Self::ExrChannelExtract { .. } => {
+                "Input"
+            }
             Self::Effect { .. } | Self::ColorCorrect { .. } => "Effect",
             Self::ChannelSplit { .. } | Self::ChannelMerge | Self::MaskCombine { .. } => {
                 "Channel/Mask"
             }
-            Self::Transform { .. } | Self::DepthFog { .. } => "Transform/3D",
+            Self::Transform { .. } | Self::DepthFog { .. } | Self::Relight3D { .. } => {
+                "Transform/3D"
+            }
             Self::Merge { .. } => "Merge",
             Self::Output => "Output",
         }
@@ -638,7 +662,9 @@ pub fn sync_node_graph_to_scene_layers(
             | CompositeNodeKind::ChannelMerge
             | CompositeNodeKind::SolidColor { .. }
             | CompositeNodeKind::ColorCorrect { .. }
-            | CompositeNodeKind::DepthFog { .. } => {
+            | CompositeNodeKind::DepthFog { .. }
+            | CompositeNodeKind::ExrChannelExtract { .. }
+            | CompositeNodeKind::Relight3D { .. } => {
                 summary.preserved_advanced_nodes += 1;
             }
             CompositeNodeKind::Output => {}

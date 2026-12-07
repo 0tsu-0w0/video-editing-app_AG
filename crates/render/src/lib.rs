@@ -20,6 +20,7 @@ pub mod text;
 pub mod v09_fx;
 pub mod v100_render;
 pub mod v120_render;
+pub mod v130_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -104,6 +105,12 @@ pub use v100_render::{
 pub use v120_render::{
     HDR_COLOR_WARPER_WGSL, HdrNitWaveformScope, apply_hdr_mastering_pass, apply_pro_colorist_pass,
     compute_hdr_nit_waveform, render_vector_shape_with_repeater, render_vertical_ruby_text,
+};
+pub use v130_render::{
+    VOLUMETRIC_RELIGHT_V130_WGSL, apply_photo_relight_pass, apply_relight_3d_node,
+    apply_visual_shader_graph_pass, apply_volumetric_vfx_pass,
+    compile_and_validate_visual_shader_graph, render_exr_channel_image,
+    render_skinned_character_3d, render_voronoi_fracture_item,
 };
 pub use vfx_track::{
     CameraMotionSample, StabilizeConfig, analyze_camera_shake, apply_corner_pin,

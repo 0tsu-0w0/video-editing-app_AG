@@ -17,6 +17,7 @@ mod v100_panels;
 mod v10_panels;
 mod v110_panels;
 mod v120_panels;
+mod v130_panels;
 mod v20_panels;
 mod v21_panels;
 mod v30_panels;
@@ -60,6 +61,7 @@ use v90_panels::V90PanelsState;
 use v100_panels::V100PanelsState;
 use v110_panels::V110PanelsState;
 use v120_panels::V120PanelsState;
+use v130_panels::V130PanelsState;
 use ve_audio::{AudioEngineState, AudioGraph, WaveformPeaks};
 use ve_core::{
     AbCompareConfig, AbCompareMode, AbReferenceSource, AssetResolution, BlendMode, CommandBus,
@@ -170,6 +172,7 @@ struct EditorApp {
     v100_panels: V100PanelsState,
     v110_panels: V110PanelsState,
     v120_panels: V120PanelsState,
+    v130_panels: V130PanelsState,
     user_settings: EditorUserSettings,
     hw_decode: HwDecodeBackend,
     visuals_dirty: bool,
@@ -408,6 +411,7 @@ impl EditorApp {
             v100_panels: V100PanelsState::default(),
             v110_panels: V110PanelsState::default(),
             v120_panels: V120PanelsState::default(),
+            v130_panels: V130PanelsState::default(),
             user_settings: EditorUserSettings::default(),
             hw_decode: HwDecodeBackend::Auto,
             visuals_dirty: true,
@@ -2714,6 +2718,7 @@ impl eframe::App for EditorApp {
             &mut self.v100_panels,
             &mut self.v110_panels,
             &mut self.v120_panels,
+            &mut self.v130_panels,
             &mut hub_outcome,
         );
         self.v70_hub.show_command_palette_modal(

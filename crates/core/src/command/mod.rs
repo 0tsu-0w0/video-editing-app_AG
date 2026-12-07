@@ -557,6 +557,32 @@ pub enum EditCommand {
         item_id: ItemId,
         shape_repeater: crate::v120_studio::ShapeRepeaterConfig,
     },
+    /// v13.0 #69: スケルタル 3D キャラクター（glTF / VRM スキニング LBS ＋ 表情モーフ）設定を更新する
+    SetSkinnedCharacter3D {
+        item_id: ItemId,
+        config: Box<crate::v130_cinema3d::SkinnedCharacter3DConfig>,
+    },
+    /// v13.0 #70: アクティブシーンの 3D ボリューメトリック VFX（霧・雲・レーザー）設定を更新する
+    SetVolumetricVfx {
+        volumetric_vfx: crate::v130_cinema3d::VolumetricVfxConfig,
+    },
+    /// v13.0 #70: アクティブシーンのビジュアル WGSL シェーダーグラフ設定を更新する
+    SetVisualShaderGraph {
+        visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig,
+    },
+    /// v13.0 #71: Voronoi 破砕（3D/2D 破壊シミュレーション）設定を更新する
+    SetVoronoiFracture {
+        item_id: ItemId,
+        config: Box<crate::v130_cinema3d::VoronoiFractureConfig>,
+    },
+    /// v13.0 #71: アクティブシーンの流体-剛体・クロス連成物理設定を更新する
+    SetFluidCoupling {
+        fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig,
+    },
+    /// v13.0 #72: アクティブシーンの深度/法線マップ駆動 3D リライティング＆OpenEXR 設定を更新する
+    SetPhotoRelight {
+        photo_relight: crate::v130_cinema3d::PhotoRelightConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -668,6 +694,12 @@ impl EditCommand {
             Self::SetProDaw { .. } => "set_pro_daw",
             Self::SetVerticalTypography { .. } => "set_vertical_typography",
             Self::SetShapeRepeater { .. } => "set_shape_repeater",
+            Self::SetSkinnedCharacter3D { .. } => "set_skinned_character_3d",
+            Self::SetVolumetricVfx { .. } => "set_volumetric_vfx",
+            Self::SetVisualShaderGraph { .. } => "set_visual_shader_graph",
+            Self::SetVoronoiFracture { .. } => "set_voronoi_fracture",
+            Self::SetFluidCoupling { .. } => "set_fluid_coupling",
+            Self::SetPhotoRelight { .. } => "set_photo_relight",
             Self::Batch { .. } => "batch_execute",
         }
     }

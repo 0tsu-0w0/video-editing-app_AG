@@ -47,6 +47,7 @@ pub mod time;
 pub mod timeline_index;
 pub mod timeline_ops;
 pub mod v120_studio;
+pub mod v130_cinema3d;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -278,6 +279,20 @@ pub use v120_studio::{
     is_kinsoku_line_start_prohibited, layout_vertical_ruby_columns, linear_nits_to_pq_st2084,
     linear_to_hlg_arib_b67, needs_vertical_glyph_rotation, parse_ruby_markup,
     pq_st2084_to_linear_nits, tonemap_hdr_nits_to_target,
+};
+pub use v130_cinema3d::{
+    ExrChannelKind, ExrCompressionMode, ExrMultiChannelFrame, FluidCouplingConfig,
+    FractureShardState, MorphTarget3D, PhotoRelightConfig, RelightLight3D,
+    STANDARD_SKINNED_BONE_NAMES, ShaderGraphLink, ShaderGraphNode, ShaderGraphPreset,
+    ShaderNodeKind, SkinnedBone3D, SkinnedCharPosePreset, SkinnedCharPreset,
+    SkinnedCharacter3DConfig, SkinnedMesh3DData, SkinnedVertex3D, VisualShaderGraphConfig,
+    VolumetricPreset, VolumetricVfxConfig, VoronoiCell2D, VoronoiFractureConfig,
+    VoronoiFracturePreset, build_fracture_bake_keyframes_command, build_humanoid_skinned_mesh,
+    compile_visual_shader_graph_to_wgsl, couple_cloth_config_with_fluid,
+    decode_openexr_half_multichannel, encode_openexr_half_multichannel, encode_skinned_mesh_to_glb,
+    evaluate_skinned_mesh_lbs, generate_voronoi_cells_2d, parse_gltf_or_vrm_skinned,
+    resolve_skinned_mesh_data, retarget_bvh_and_vmc_to_skinned_3d,
+    simulate_voronoi_fracture_at_time,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

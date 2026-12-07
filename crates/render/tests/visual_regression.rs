@@ -977,9 +977,9 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
         "Profiler HUD overlay must visibly render onto frame when enabled"
     );
 
-    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 10 本 WGSL Naga 検証）
+    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 11 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 10);
+    assert_eq!(stats.validated_shader_count, 11);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1119,8 +1119,125 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
         rep1.pass_breakdown
     );
 
-    // 全 10 本 WGSL シェーダー Naga 静的検証（v12.0 HDR_COLOR_WARPER_WGSL を含む）
+    // 全 11 本 WGSL シェーダー Naga 静的検証（v12.0 HDR_COLOR_WARPER_WGSL / v13.0 VOLUMETRIC_RELIGHT_V130_WGSL を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 10);
+    assert_eq!(checks.len(), 11);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
+    let mut proj = Project::new("GoldenV130", ProjectSettings::default());
+    let scene_id = proj.active_scene_id;
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.width = 240;
+        scene.height = 136;
+
+        // #69 スケルタル 3D キャラクター（LBS + VRM 表情モーフ）
+        let mut char_cfg = ve_core::SkinnedCharacter3DConfig {
+            preset: ve_core::SkinnedCharPreset::StylizedVtuberVrm,
+            pose_preset: ve_core::SkinnedCharPosePreset::WaveGreeting,
+            width: 110.0,
+            height: 110.0,
+            ..ve_core::SkinnedCharacter3DConfig::default()
+        };
+        char_cfg.morph_weights.insert("Joy".into(), 0.9);
+        let mut char_item = TimelineItem::new(
+            "SkinnedHeroV13",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::SkinnedCharacter3D {
+                config: Box::new(char_cfg),
+            },
+        );
+        char_item.transform.x = 76.0;
+        char_item.transform.y = 68.0;
+        scene.layers[0].items.push(char_item);
+
+        // #71 Voronoi 破砕＋流体連成
+        let mut fluid_item = TimelineItem::new(
+            "FluidDriver",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::FluidSim {
+                config: Box::new(ve_core::FluidSimConfig {
+                    width: 80.0,
+                    height: 80.0,
+                    ..ve_core::FluidSimConfig::default()
+                }),
+            },
+        );
+        fluid_item.transform.x = 172.0;
+        fluid_item.transform.y = 68.0;
+        scene.layers[1].items.push(fluid_item);
+
+        let mut frac_cfg = ve_core::VoronoiFractureConfig::from_preset(
+            ve_core::VoronoiFracturePreset::TitleExplosion,
+        );
+        frac_cfg.width = 110.0;
+        frac_cfg.height = 84.0;
+        let mut frac_item = TimelineItem::new(
+            "VoronoiBlast",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::VoronoiFracture {
+                config: Box::new(frac_cfg),
+            },
+        );
+        frac_item.transform.x = 168.0;
+        frac_item.transform.y = 68.0;
+        scene.layers[2].items.push(frac_item);
+
+        scene.fluid_coupling.enabled = true;
+        // #70 ボリューメトリック VFX + ビジュアル WGSL シェーダーグラフ
+        scene.volumetric_vfx =
+            ve_core::VolumetricVfxConfig::from_preset(ve_core::VolumetricPreset::CinemaGodFog);
+        scene.visual_shader_graph = ve_core::VisualShaderGraphConfig::from_preset(
+            ve_core::ShaderGraphPreset::EnergyShieldHex,
+        );
+        scene.visual_shader_graph.blend_opacity = 0.35;
+        // #72 深度/法線マップ駆動 3D リライティング
+        scene.photo_relight = ve_core::PhotoRelightConfig {
+            enabled: true,
+            depth_bokeh_strength: 0.25,
+            ..ve_core::PhotoRelightConfig::default()
+        };
+    }
+
+    let t = RationalTime::from_seconds(0.75);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let (f1, rep1) = g1
+        .render_project_scene_profiled(&proj, scene_id, t, 240, 136, false, 1)
+        .unwrap();
+    let (f2, _rep2) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 240, 136, false, 1)
+        .unwrap();
+    assert_eq!(
+        f1.to_rgba8_srgb(),
+        f2.to_rgba8_srgb(),
+        "v13.0 skinned 3D + volumetric + shader graph + voronoi + relight must be bit-for-bit deterministic"
+    );
+    for expected_pass in ["VolumetricVFX", "VisualShaderGraph", "PhotoRelight3D"] {
+        assert!(
+            rep1.pass_breakdown
+                .iter()
+                .any(|p| p.pass_name == expected_pass),
+            "expected {expected_pass} pass timing in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    // OpenEXR 16-bit Multi-Channel RLE 往復＋ノード合成評価の検証
+    let exr = ve_core::ExrMultiChannelFrame::synthetic_studio_sphere(48, 32);
+    let encoded = ve_core::encode_openexr_half_multichannel(&exr).unwrap();
+    let decoded = ve_core::decode_openexr_half_multichannel(&encoded).unwrap();
+    assert_eq!(decoded.width, 48);
+    assert_eq!(decoded.height, 32);
+
+    // 全 11 本組み込み WGSL シェーダー Naga 検証
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 11);
     assert!(checks.iter().all(|c| c.valid));
 }

@@ -350,6 +350,29 @@ impl V20PanelsState {
                     },
                 );
             }
+            if ui.small_button("+ EXR MultiCh").clicked() {
+                push_node(
+                    "EXR Multi-Channel",
+                    CompositeNodeKind::ExrChannelExtract {
+                        exr_path: None,
+                        channel: ve_core::ExrChannelKind::BeautyRgba,
+                    },
+                );
+            }
+            if ui.small_button("+ Relight3D").clicked() {
+                push_node(
+                    "3D Relight",
+                    CompositeNodeKind::Relight3D {
+                        light_x: 0.30,
+                        light_y: 0.28,
+                        light_z: 0.65,
+                        intensity: 1.35,
+                        color: RgbaColor::WHITE,
+                        depth_focus_z: 1.6,
+                        bokeh_strength: 0.25,
+                    },
+                );
+            }
             if needs_output && ui.small_button("+ Output").clicked() {
                 push_node("MediaOut", CompositeNodeKind::Output);
             }
@@ -813,6 +836,43 @@ impl V20PanelsState {
                                     .changed();
                                 changed |= ui
                                     .add(egui::Slider::new(strength, 0.0..=1.0).text("Fog"))
+                                    .changed();
+                            }
+                            CompositeNodeKind::ExrChannelExtract { channel, .. } => {
+                                ui.label("EXR 抽出チャンネル:");
+                                for &ch in ve_core::ExrChannelKind::ALL {
+                                    if ui.selectable_label(*channel == ch, ch.label()).clicked() {
+                                        *channel = ch;
+                                        changed = true;
+                                    }
+                                }
+                            }
+                            CompositeNodeKind::Relight3D {
+                                light_x,
+                                light_y,
+                                light_z,
+                                intensity,
+                                depth_focus_z,
+                                bokeh_strength,
+                                ..
+                            } => {
+                                changed |= ui
+                                    .add(egui::Slider::new(light_x, 0.0..=1.0).text("Light X"))
+                                    .changed();
+                                changed |= ui
+                                    .add(egui::Slider::new(light_y, 0.0..=1.0).text("Light Y"))
+                                    .changed();
+                                changed |= ui
+                                    .add(egui::Slider::new(light_z, 0.08..=2.0).text("Light Z"))
+                                    .changed();
+                                changed |= ui
+                                    .add(egui::Slider::new(intensity, 0.0..=3.5).text("Intensity"))
+                                    .changed();
+                                changed |= ui
+                                    .add(egui::Slider::new(depth_focus_z, 0.2..=6.0).text("Focus Z"))
+                                    .changed();
+                                changed |= ui
+                                    .add(egui::Slider::new(bokeh_strength, 0.0..=1.2).text("Z-Bokeh"))
                                     .changed();
                             }
                             CompositeNodeKind::Output => {
@@ -1851,18 +1911,18 @@ fn node_category_color(kind: &CompositeNodeKind, bypassed: bool) -> Color32 {
         return Color32::from_rgb(76, 80, 88);
     }
     match kind {
-        CompositeNodeKind::LayerInput { .. } | CompositeNodeKind::SolidColor { .. } => {
-            Color32::from_rgb(42, 108, 178)
-        }
+        CompositeNodeKind::LayerInput { .. }
+        | CompositeNodeKind::SolidColor { .. }
+        | CompositeNodeKind::ExrChannelExtract { .. } => Color32::from_rgb(42, 108, 178),
         CompositeNodeKind::Effect { .. } | CompositeNodeKind::ColorCorrect { .. } => {
             Color32::from_rgb(120, 68, 178)
         }
         CompositeNodeKind::ChannelSplit { .. }
         | CompositeNodeKind::ChannelMerge
         | CompositeNodeKind::MaskCombine { .. } => Color32::from_rgb(36, 138, 146),
-        CompositeNodeKind::Transform { .. } | CompositeNodeKind::DepthFog { .. } => {
-            Color32::from_rgb(66, 94, 172)
-        }
+        CompositeNodeKind::Transform { .. }
+        | CompositeNodeKind::DepthFog { .. }
+        | CompositeNodeKind::Relight3D { .. } => Color32::from_rgb(66, 94, 172),
         CompositeNodeKind::Merge { .. } => Color32::from_rgb(184, 118, 34),
         CompositeNodeKind::Output => Color32::from_rgb(38, 146, 88),
     }

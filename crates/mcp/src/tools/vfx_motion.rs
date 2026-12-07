@@ -2063,6 +2063,19 @@ fn call_inner(
                                 1.0,
                             ) as f32,
                         },
+                        "exr_channel" => CompositeNodeKind::ExrChannelExtract {
+                            exr_path: None,
+                            channel: ve_core::ExrChannelKind::BeautyRgba,
+                        },
+                        "relight_3d" => CompositeNodeKind::Relight3D {
+                            light_x: 0.3,
+                            light_y: 0.25,
+                            light_z: 0.65,
+                            intensity: 1.35,
+                            color: RgbaColor::WHITE,
+                            depth_focus_z: 1.6,
+                            bokeh_strength: 0.25,
+                        },
                         "output" => CompositeNodeKind::Output,
                         other => return Err(format!("unknown node_type: {other}")),
                     };
