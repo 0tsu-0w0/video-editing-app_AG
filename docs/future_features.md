@@ -1,8 +1,8 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-06  
-> **v0.1〜v13.0 全 72 項目完全達成済み（全 112 MCP ツール / 13 ドメイン・全 11 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）＋ v10.1 最適化＆軽量化ハードニング完了**: コアエンジン・AE 融合・音声 AI / 立ち絵 / 3D・PSD / WGSL / プラグイン・実メディア描画＆非同期書き出し・AviUtl2 実用機能群・無音自動カット・`wgpu` GPU オフロード・プレビュー直接操作ギズモ・RAM 先読みプレビュー・縦動画リフレーム・BGM 自動ダッキング＆オーディオリアクティブ・台本一括生成・SRT / ASS / `.exo` / OTIO 互換・レンダーキュー・自由ベジェマスク＆自動モーショントラッカー・Pure-Rust WASM サンドボックスプラグイン・AI ハイライト自動ショート生成・プリセット管理・テキストベース編集＆フィラー自動除去・BGM ビート自動検出＆スナップ・`.cube` 3D LUT＆3-Way カラーホイール＆リアルタイムビデオスコープ・Pure-Rust エクスプレッションエンジン・モーショングラフィックス＆プロジェクトテンプレート（`.mogrt` 相当）・決定論的 2D/3D パーティクル＆自由ベジェベクターシェイプ＆3D ライト＆シャッター角モーションブラー・マルチカメラ編集＆音声相互相関自動同期・HW デコード＆並列書き出し＆`wgpu` コンピュートコンポジタ＆SSD 永続フレームキャッシュ・プロ NLE トリム＆トラックミキサー＆マイク録音＆スペクトル NR/ディエッサー/ボーカル分離・納品検証＆ZIP アーカイブ＆HDR10 PQ 10-bit・カスタムキーバインド/多言語/テーマ/SHA-256 公式拡張レジストリ/マルチ OS 配布＆ゴールデン視覚回帰テスト・第 3 ワークスペース「ノード合成空間」＆ローカル AI ビジョン＆AI 編集ディレクター＆Git-Friendly 3-Way マージ/レビュー・RGB トーンカーブ/HSL 二次補正/自動カラーマッチ・自動 2D 手ぶれ補正＆4 点コーナーピン・3D バイノーラル音響＆マルチバンドコンプ＆4× True-Peak リミッター・キネティック字幕＆多言語 CSV 切替・フル GPU コンピュート WGSL パイプライン＆4K ベンチ・3D メッシュ/glTF 2.0 PBR シーン合成＆3D カメラトラッカー・完全オフライン多言語 AI 吹替 WAV 合成＆音素リップシンク・Lamport/Vector-Clock CRDT ＆ ローカル LAN TCP リアルタイム同時共同編集・ACEScg / OpenColorIO v2 プロカラー管理＆カメラ Log IDT・決定論的 2D リジッドボディ物理演算＆自動キーフレームベイク・6 種プロシージャル背景＆48kHz Foley/SFX シンセ・放送 QC 監査（ITU-R BS.1770/BT.1702）＆高 CTR サムネイル抽出＆HTML5 レビュープレイヤー・2D スケルトンボーン＆2-Bone IK パペットリギング・オフライン自動 BGM コンポーザー（6 ジャンル＆小節マーカー）・解析積分スピードランプ＆自動シーンカット検出・35mm ハレーション/アナモルフィックフレア/グレイン/SMPTE バーンイン＆CMX 3600 EDL / FCPXML v1.10 書き出し・データ駆動モーショングラフィックス＆インフォグラフィックチャート（CSV/JSON 4 種）・非破壊 VFX ペイント/クローンスタンプ/ワイヤー消しインペインティング/秘匿ぼかし・マルチトラックポッドキャスト話者ダイアリゼーション＆-16 LUFS 自動レベラー・マルチプラットフォーム 1 クリック納品バンドルパッケージャー・役割別 6 スタジオ Hub 統合＆`Ctrl+K` ファジー検索コマンドパレット・内蔵 MCP ドメイン別モジュール分割（全 **112 MCP ツール / 13 ドメイン**）・GPU-Resident 4K/8K 合成フレームプール＆WGSL 高速パス・10,000+ クリップ区間木 $O(\log N)$ 検索＆プロキシ⇔原本 SMPTE TC 自動コンフォーム＆A/B スプリット比較ビュー・4 点平面ホモグラフィトラッカー＆Sobel エッジ吸着キーフレームロトブラシ・SVG `<path>` インポート＆等弧長パスモーフィング＆Text-on-Path＆4×4 双三次グリッドワープ/輝度変位・シネマ光学 VFX（擬似深度 Rack Focus ボケ・ゴッドレイ・Brown-Conrady レンズ補正＆物理色収差）・オーディオ修復（50/60Hz 縦続ノッチ・MAD デクリック・適応 De-Reverb）＆ADR 3-2-1 カウント収録＆5.1ch/FOA Ambisonics バス・2 バスライブスイッチャー＆RTMP/SRT/スティンガー/`.veproj` 同時生成・VTuber 2D 三角メッシュ変形＆Verlet 物理揺れ＆UDP OSC/VMC 顔トラッキング・OSC/MIDI-over-UDP/Stream Deck RFC 6455 WebSocket ハードウェア連携・ローカル スマート DAM（代表色/BPM/LUFS 索引・16D 類似検索・スマートビン・SHA-256 一括自動再リンク）・360° 全天球動画（OverCapture / Tiny Planet / 水平ロック）＆ステレオスコピック空間 3D 編集・決定論 2D Navier-Stokes 流体（煙・炎・インク・プラズマ）＆PBD クロス物理＋3D PCF シャドウマップ＆Equirectangular HDRI IBL・Pure-Rust `.bvh`＆動画シルエットモーションキャプチャ→2D/3D 足接地ロックリターゲット・LAN 分散レンダーファーム（RFC 2104 HMAC-SHA256）＆自律 AI シネマプロデューサー・v11.0 完全ゼロコピー GPU レンダリンググラフ＆EMA 適応解像度 8K 再生＆FastBin SHA-256 省メモリ＆リアルタイムプロファイラ HUD・v12.0 HDR マスタリング（PQ/HLG/Dolby XML）・Power Window/6×6 カラーワーパー/2383 フィルム・プロ DAW 8-Band FFT EQ/Phase Vocoder/STEM+AAF・縦書きルビ/幾何学リピーター/3D ベベル・**v13.0 スケルタル 3D キャラクター＆glTF/VRM 4-Bone LBS スキニング/モーフ表情制御＆BVH/VMC リターゲット・3D ボリューメトリック VFX（霧/積雲/レーザー）＆ノードベース・ビジュアル WGSL シェーダーエディタ（AST→WGSL 自動生成＋Naga 検証＋第 11 WGSL シェーダー `VOLUMETRIC_RELIGHT_V130_WGSL`）・Sutherland-Hodgman 凸多角形 Voronoi 破砕＆#58 流体-剛体/クロス連成物理・Pure-Rust OpenEXR 2.0 互換 16-bit Half-Float Multi-Channel（無圧縮/RLE）入出力＆深度/法線マップ駆動 3D リライティング＆ノード合成拡張**。  
-> 以下に **v0.8〜v13.0（✅ 全 72 項目完全実装済み）** および、次期世代の **v14.0（🗺 #73〜#76 ロードマップ）** を整理しています。
+> **v0.1〜v14.0 全 76 項目 100% 完全達成済み（全 120 MCP ツール / 14 ドメイン・全 12 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）＋ v10.1 最適化＆軽量化ハードニング完了**: コアエンジン・AE 融合・音声 AI / 立ち絵 / 3D・PSD / WGSL / プラグイン・実メディア描画＆非同期書き出し・AviUtl2 実用機能群・無音自動カット・`wgpu` GPU オフロード・プレビュー直接操作ギズモ・RAM 先読みプレビュー・縦動画リフレーム・BGM 自動ダッキング＆オーディオリアクティブ・台本一括生成・SRT / ASS / `.exo` / OTIO 互換・レンダーキュー・自由ベジェマスク＆自動モーショントラッカー・Pure-Rust WASM サンドボックスプラグイン・AI ハイライト自動ショート生成・プリセット管理・テキストベース編集＆フィラー自動除去・BGM ビート自動検出＆スナップ・`.cube` 3D LUT＆3-Way カラーホイール＆リアルタイムビデオスコープ・Pure-Rust エクスプレッションエンジン・モーショングラフィックス＆プロジェクトテンプレート（`.mogrt` 相当）・決定論的 2D/3D パーティクル＆自由ベジェベクターシェイプ＆3D ライト＆シャッター角モーションブラー・マルチカメラ編集＆音声相互相関自動同期・HW デコード＆並列書き出し＆`wgpu` コンピュートコンポジタ＆SSD 永続フレームキャッシュ・プロ NLE トリム＆トラックミキサー＆マイク録音＆スペクトル NR/ディエッサー/ボーカル分離・納品検証＆ZIP アーカイブ＆HDR10 PQ 10-bit・カスタムキーバインド/多言語/テーマ/SHA-256 公式拡張レジストリ/マルチ OS 配布＆ゴールデン視覚回帰テスト・第 3 ワークスペース「ノード合成空間」＆ローカル AI ビジョン＆AI 編集ディレクター＆Git-Friendly 3-Way マージ/レビュー・RGB トーンカーブ/HSL 二次補正/自動カラーマッチ・自動 2D 手ぶれ補正＆4 点コーナーピン・3D バイノーラル音響＆マルチバンドコンプ＆4× True-Peak リミッター・キネティック字幕＆多言語 CSV 切替・フル GPU コンピュート WGSL パイプライン＆4K ベンチ・3D メッシュ/glTF 2.0 PBR シーン合成＆3D カメラトラッカー・完全オフライン多言語 AI 吹替 WAV 合成＆音素リップシンク・Lamport/Vector-Clock CRDT ＆ ローカル LAN TCP リアルタイム同時共同編集・ACEScg / OpenColorIO v2 プロカラー管理＆カメラ Log IDT・決定論的 2D リジッドボディ物理演算＆自動キーフレームベイク・6 種プロシージャル背景＆48kHz Foley/SFX シンセ・放送 QC 監査（ITU-R BS.1770/BT.1702）＆高 CTR サムネイル抽出＆HTML5 レビュープレイヤー・2D スケルトンボーン＆2-Bone IK パペットリギング・オフライン自動 BGM コンポーザー（6 ジャンル＆小節マーカー）・解析積分スピードランプ＆自動シーンカット検出・35mm ハレーション/アナモルフィックフレア/グレイン/SMPTE バーンイン＆CMX 3600 EDL / FCPXML v1.10 書き出し・データ駆動モーショングラフィックス＆インフォグラフィックチャート（CSV/JSON 4 種）・非破壊 VFX ペイント/クローンスタンプ/ワイヤー消しインペインティング/秘匿ぼかし・マルチトラックポッドキャスト話者ダイアリゼーション＆-16 LUFS 自動レベラー・マルチプラットフォーム 1 クリック納品バンドルパッケージャー・役割別 6 スタジオ Hub 統合＆`Ctrl+K` ファジー検索コマンドパレット・内蔵 MCP ドメイン別モジュール分割（全 **120 MCP ツール / 14 ドメイン**）・GPU-Resident 4K/8K 合成フレームプール＆WGSL 高速パス・10,000+ クリップ区間木 $O(\log N)$ 検索＆プロキシ⇔原本 SMPTE TC 自動コンフォーム＆A/B スプリット比較ビュー・4 点平面ホモグラフィトラッカー＆Sobel エッジ吸着キーフレームロトブラシ・SVG `<path>` インポート＆等弧長パスモーフィング＆Text-on-Path＆4×4 双三次グリッドワープ/輝度変位・シネマ光学 VFX（擬似深度 Rack Focus ボケ・ゴッドレイ・Brown-Conrady レンズ補正＆物理色収差）・オーディオ修復（50/60Hz 縦続ノッチ・MAD デクリック・適応 De-Reverb）＆ADR 3-2-1 カウント収録＆5.1ch/FOA Ambisonics バス・2 バスライブスイッチャー＆RTMP/SRT/スティンガー/`.veproj` 同時生成・VTuber 2D 三角メッシュ変形＆Verlet 物理揺れ＆UDP OSC/VMC 顔トラッキング・OSC/MIDI-over-UDP/Stream Deck RFC 6455 WebSocket ハードウェア連携・ローカル スマート DAM（代表色/BPM/LUFS 索引・16D 類似検索・スマートビン・SHA-256 一括自動再リンク）・360° 全天球動画（OverCapture / Tiny Planet / 水平ロック）＆ステレオスコピック空間 3D 編集・決定論 2D Navier-Stokes 流体（煙・炎・インク・プラズマ）＆PBD クロス物理＋3D PCF シャドウマップ＆Equirectangular HDRI IBL・Pure-Rust `.bvh`＆動画シルエットモーションキャプチャ→2D/3D 足接地ロックリターゲット・LAN 分散レンダーファーム（RFC 2104 HMAC-SHA256）＆自律 AI シネマプロデューサー・v11.0 完全ゼロコピー GPU レンダリンググラフ＆EMA 適応解像度 8K 再生＆FastBin SHA-256 省メモリ＆リアルタイムプロファイラ HUD・v12.0 HDR マスタリング（PQ/HLG/Dolby XML）・Power Window/6×6 カラーワーパー/2383 フィルム・プロ DAW 8-Band FFT EQ/Phase Vocoder/STEM+AAF・縦書きルビ/幾何学リピーター/3D ベベル・v13.0 スケルタル 3D キャラクター＆glTF/VRM 4-Bone LBS スキニング/モーフ表情制御＆BVH/VMC リターゲット・3D ボリューメトリック VFX＆ノードベース・ビジュアル WGSL シェーダーエディタ・Voronoi 破砕＆流体連成物理・OpenEXR 2.0 16-bit Multi-Channel＆3D リライティング・**v14.0 マルチプロジェクト・シリーズ管理＆ブランドデザインシステム（共有トークン差分プレビュー/1-Undo 一括適用/フォルダ同期）・スウォーム AI 編集スタイルローカル学習＆タイムラインクエリ DSL＆SSIM/PSNR/Sobel 視覚差分検証ループ（全 120 MCP ツール / 14 ドメイン）・プラグインエコシステム v2（WASM 音声 DSP/トランジション/ジェネレータ/宣言的 UI スキーマ＆SemVer 依存解決＋SHA-256 オフラインパッケージ管理）・エンタープライズ品質＆長期運用基盤（v0.1〜v14.0 全スキーマ互換テスト・SSIM/LUFS/性能回帰 CI ゲート・WCAG 2.1 AAA 監査/自動修正・Viénot/Brettel 色覚多様性シミュレーション＋第 12 WGSL シェーダー `ACCESSIBILITY_CVD_V140_WGSL`＆WAI-ARIA マニフェスト）**。  
+> **v0.8〜v14.0 全 76 項目が完全実装済み**です。
 
 ## 全体マイルストーン俯瞰
 
@@ -25,7 +25,7 @@ flowchart LR
   V110["✅ v11.0 ゼロコピーGPU＆8K即時エンジン\nVRAM常駐GPUグラフ(9 WGSL)・適応プロキシ先読み\nFastBin/SHA-256軽量化・プロファイラHUD(104 MCP)"]
   V120["✅ v12.0 シネマHDR＆DAW＆日本語組版2.0\nHLG/PQ 4000nit(10 WGSL)・パワーウィンドウ/カラーワーパー\nPhase Vocoder DAW・縦書き/ルビ＆3Dベベル(108 MCP)"]
   V130["✅ v13.0 次世代3Dシネマ＆ボリューメトリックVFX\nglTF/VRMスキニング・WGSLビジュアルシェーダー(11 WGSL)\nVoronoi破壊/流体連成・EXR16bit＆Z深度再照明(112 MCP)"]
-  V140["🗺 v14.0 オープン制作OS＆スウォームAI\nブランドデザインシステム・スタイル学習120+MCP\nWASMプラグインv2・長期互換CI＆WCAG AAA"]
+  V140["✅ v14.0 オープン制作OS＆スウォームAI\nブランドデザインシステム・スタイル学習120 MCP(14ドメイン)\nWASMプラグインv2・長期互換CI＆WCAG AAA(12 WGSL)"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140
 ```
@@ -53,7 +53,7 @@ flowchart LR
 | **v11.0** | Zero-Copy GPU Engine, Real-Time 8K & Native Studio Performance（ゼロコピー GPU グラフ・適応 8K＆スマート先読み・FastBin SHA-256 省メモリ・プロファイラ HUD＆104 MCP） | **#61〜#64** | ✅ 完了 |
 | **v12.0** | Cinema Color Science, HDR Mastering, Pro DAW & Typography 2.0（PQ/HLG 4000nit＆Dolby XML・Power Window/6×6 カラーワーパー/2383 フィルム・8-Band EQ/Phase Vocoder/STEM+AAF・縦書きルビ/リピーター/3D ベベル＆108 MCP） | **#65〜#68** | ✅ 完了 |
 | **v13.0** | Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation（glTF/VRM LBS スキニング＆モーフ・3D ボリューメトリック＆ビジュアル WGSL・Voronoi 破砕＆流体連成・OpenEXR 16-bit＆3D リライティング＆112 MCP） | **#69〜#72** | ✅ 完了 |
-| **v14.0** | Open Ecosystem, Autonomous Production Studio & Enterprise Scale | **#73〜#76** | 🗺 計画中 |
+| **v14.0** | Open Ecosystem, Autonomous Production Studio & Enterprise Scale（ブランドデザインシステム＆シリーズ同期・スタイル学習＆DSL/SSIM 視覚検証＆120 MCP・WASM v2 パッケージ管理・全互換回帰 CI＆WCAG AAA/CVD＆12 WGSL） | **#73〜#76** | ✅ 完了 |
 
 ---
 
@@ -514,27 +514,33 @@ flowchart LR
 
 ---
 
-## 🗺 v14.0（次期ロードマップ・Open Ecosystem, Autonomous Production Studio & Enterprise Scale）：ブランドシステム・スタイル学習 AI・WASM v2・長期運用
+## ✅ v14.0（実装済み・Open Ecosystem, Autonomous Production Studio & Enterprise Scale）：ブランドシステム・スタイル学習 120 MCP・WASM v2・長期運用 ＆ WCAG AAA
 
-### 73. マルチプロジェクト・シリーズ制作管理 ＆ ブランドデザインシステム（共有トークン ＆ 一括切替）
+> Pure Rust・ゼロ `unsafe`・新規外部クレート追加ゼロ・完全オフライン完結・MIT OR Apache-2.0 を堅持して最終 4 項目（#73〜#76）を実装完了し、**ロードマップ全 76 項目 100% 達成**。
+
+### 73. ~~マルチプロジェクト・シリーズ制作管理 ＆ ブランドデザインシステム（共有トークン ＆ 一括切替）~~ ✅ 実装済み（v14.0）
 - **目的**: YouTube チャンネル・番組・企業動画シリーズなど数十本のプロジェクト間で、ブランドカラー・フォント・テロップ枠・OP/ED テンプレート・効果音ライブラリを一元管理し、ブランド刷新を全案件へ自動反映できるようにする。
-- **実装方針**:
-  - `ve-core` / `ve-app`: ローカルディレクトリ型ワークスペース `BrandDesignSystem`（セマンティックデザイントークン `brand.primary` / `brand.caption_font` 等＋プロジェクト間リンク＋差分一括適用プレビュー）、MCP `manage_brand_design_system` ツール。
+- **実装内容**:
+  - `ve-core`: `v140_ecosystem` モジュール — 4 種ビルトインプリセット（`CyberTech` / `EditorialCinema` / `PopCreator` / `CorporateClean`）付きセマンティックトークン `BrandTokenSet` / `BrandDesignSystem`（SHA-256 トークン指紋付）、非破壊差分プレビュー `preview_brand_system_diff`、1-Undo 一括反映 `build_apply_brand_system_command`、複数 `.veproj` フォルダ一括同期 `sync_brand_system_to_workspace_dir`、およびシリーズ整合性監査 `audit_series_workspace_consistency`（`Project::brand_system` / `EditCommand::SetBrandDesignSystem`）。
+  - `ve-app` / `ve-mcp`: AI & Collab Hub 内「🏷 #73 マルチプロジェクト・シリーズ管理＆ブランドデザインシステム」タブ、MCP `manage_brand_design_system` ＆ `manage_series_workspace` ツール。
 
-### 74. エージェント・スウォーム編集スタジオ（MCP vNext：編集スタイルローカル学習・視覚差分検証ループ・全 120+ MCP ツール）
+### 74. ~~エージェント・スウォーム編集スタジオ（MCP vNext：編集スタイルローカル学習・視覚差分検証ループ・全 120 MCP ツール）~~ ✅ 実装済み（v14.0）
 - **目的**: AI アシスタントが「クリエイター本人の編集クセ（平均カット尺・間の取り方・テロップ頻度・好み配色）」をローカル統計から学習し、視覚差分検証を回しながら自律的に仕上げ精度を高められるようにする。
-- **実装方針**:
-  - `ve-core` / `ve-mcp`: 過去 `.veproj` 群からカットテンポ・無音マージン・色ヒストグラム・テロップスタイルを完全オフライン抽出する `EditingStyleProfile`、自然言語タイムラインクエリ DSL、および SSIM/エッジ変化量に基づく自律視覚リトライ検証ループ（**全 120+ MCP ツール / 14 ドメイン**）。
+- **実装内容**:
+  - `ve-core` / `ve-render`: 過去 `.veproj` 群から平均カット尺・標準偏差・ギャップ・テロップ密度・8 ビン色相ヒストグラム・テンポ類型を完全オフライン学習する `EditingStyleProfile` / `learn_editing_style_from_projects`（`Project::style_profile` / `EditCommand::SetEditingStyleProfile`）、構造化タイムラインクエリ DSL `evaluate_timeline_query_dsl`（`kind:` / `layer:` / `dur>` / `t>=` / `text~` / `has:` / `gap>`）、および 8×8 ブロック RGB 3 チャンネル平均 SSIM・PSNR (dB)・Sobel エッジ変化率による自律視覚差分検証 `evaluate_visual_diff`。
+  - `ve-app` / `ve-mcp`: AI & Collab Hub 内「🧠 #74 スウォーム AI 編集スタイル学習＆DSL/SSIM 視覚検証」タブ、MCP `learn_editing_style_profile` / `query_timeline_dsl` / `run_visual_diff_verify_loop` ツール（第 14 ドメイン `v140_ecosystem_enterprise`・**全 120 MCP ツール / 14 ドメイン**）。
 
-### 75. プラグインエコシステム v2（WASM コンポーネント拡張・カスタム UI/ジェネレータ/音声 DSP プラグイン ＆ パッケージ管理）
+### 75. ~~プラグインエコシステム v2（WASM コンポーネント拡張・カスタム UI/ジェネレータ/音声 DSP プラグイン ＆ パッケージ管理）~~ ✅ 実装済み（v14.0）
 - **目的**: #9 WASM サンドボックスを映像フィルタだけでなく、プロシージャルジェネレータ・トランジション・オーディオ DSP・宣言的インスペクタ UI パネル定義まで拡張し、安全で活発な OSS プラグインコミュニティ基盤を確立する。
-- **実装方針**:
-  - `ve-plugin-api` / `ve-app` / `ve-mcp`: 宣言的パラメータ UI スキーマ（スライダー/カラー/カーブ/ドロップダウン自動生成）・音声ブロック処理 ABI・トランジション ABI、および SHA-256 署名＋セマンティックバージョン依存解決付きオフラインパッケージマネージャ UI/MCP `manage_wasm_ecosystem_v2`。
+- **実装内容**:
+  - `ve-plugin-api`: `ecosystem_v2` モジュール — 宣言的 UI スキーマ `DeclarativeUiSchema` / `DeclarativeUiControl`（Slider / ColorRgba / CurvePoints / Dropdown / Toggle / TextInput）、サンドボックス WASM 1.0 音声ブロック DSP ABI `WasmAudioDspPlugin`（`process_audio_block`）＆サンプルバイナリ `build_sample_wasm_audio_gain_clip`、映像トランジション ABI `WasmTransitionPlugin`（`process_transition`）＆サンプルバイナリ `build_sample_wasm_transition_crossfade`、ジェネレータ `generate_v2_plugin_lower_third_items`、SemVer 依存グラフ解決 `resolve_package_dependencies`、および SHA-256 署名検証＋ロックファイル出力付き `OfflinePackageManagerV2`（公式 4 パッケージビルトイン）。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🧩 #75 プラグインエコシステム v2」タブ（宣言的 UI 自動プレビュー＋サンドボックス実機検証ボタン付）、MCP `manage_wasm_ecosystem_v2` ツール。
 
-### 76. エンタープライズ品質 ＆ 長期運用基盤（全バージョンマイグレーション保証・自動 SSIM/LUFS 性能回帰 CI・アクセシビリティ WCAG AAA）
+### 76. ~~エンタープライズ品質 ＆ 長期運用基盤（全バージョンマイグレーション保証・自動 SSIM/LUFS 性能回帰 CI・アクセシビリティ WCAG AAA）~~ ✅ 実装済み（v14.0）
 - **目的**: 何年も前に作成したプロジェクト資産が将来のバージョンでも確実に開き・同じ見た目/音で書き出せる長期信頼性と、誰でも快適に操作できるアクセシビリティを保証する。
-- **実装方針**:
-  - `ve-core` / `ve-render` / `.github/workflows/`: v0.1〜v14.0 全スキーマフィクスチャの自動マイグレーション互換テスト、フレーム SSIM/PSNR・音声 LUFS・フレーム描画時間・ピークメモリ使用量の自動回帰ゲート、およびフルキーボードナビゲーション・高コントラスト/色覚多様性シミュレーション（Protanopia/Deuteranopia/Tritanopia プレビュー確認）・スクリーンリーダー対応メタデータ。
+- **実装内容**:
+  - `ve-core` / `ve-render` / `.github/workflows/ci.yml`: `v0.1`〜`v14.0` 全 11 代表バージョン `.veproj` 互換テスト `verify_all_schema_migrations`、決定論 SSIM/PSNR・描画時間・推定メモリ・LUFS・WCAG AAA を一括判定する回帰スイート `run_enterprise_regression_suite` ＆専用 CI ゲート `enterprise_v140_regression_gate`（Ubuntu / Windows 両ジョブへ統合）、WCAG 2.1 AAA (7:1 / 4.5:1) コントラスト監査 `audit_scene_wcag_aaa` ＆ 1-Undo 自動修正 `build_wcag_aaa_autofix_commands`、Viénot/Brettel 色覚多様性シミュレーション（P/D/T/A 型）＆コントラスト警告ヒートマップ `apply_cvd_simulation_pass`（第 12 本目 WGSL シェーダー `ACCESSIBILITY_CVD_V140_WGSL`・Naga 検証済）、および WAI-ARIA スクリーンリーダーマニフェスト出力 `export_screen_reader_manifest`。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🏛 #76 エンタープライズ品質保証＆アクセシビリティ WCAG AAA」タブ、MCP `run_enterprise_migration_and_regression_gate` / `configure_accessibility_wcag_aaa` ツール、およびゴールデン視覚回帰テスト `golden_v140_brand_cvd_wcag_and_wasm_v2`。
 
 ---
 

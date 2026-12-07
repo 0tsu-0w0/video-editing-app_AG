@@ -583,6 +583,18 @@ pub enum EditCommand {
     SetPhotoRelight {
         photo_relight: crate::v130_cinema3d::PhotoRelightConfig,
     },
+    /// v14.0 #73: プロジェクトのブランドデザインシステム＆シリーズ管理設定を更新する
+    SetBrandDesignSystem {
+        brand_system: crate::v140_ecosystem::BrandDesignSystem,
+    },
+    /// v14.0 #74: プロジェクトの学習済み編集スタイルプロファイルを更新する
+    SetEditingStyleProfile {
+        profile: crate::v140_ecosystem::EditingStyleProfile,
+    },
+    /// v14.0 #76: プロジェクトの WCAG AAA アクセシビリティ＆色覚多様性設定を更新する
+    SetAccessibilityConfig {
+        accessibility: crate::v140_ecosystem::AccessibilityConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -700,6 +712,9 @@ impl EditCommand {
             Self::SetVoronoiFracture { .. } => "set_voronoi_fracture",
             Self::SetFluidCoupling { .. } => "set_fluid_coupling",
             Self::SetPhotoRelight { .. } => "set_photo_relight",
+            Self::SetBrandDesignSystem { .. } => "set_brand_design_system",
+            Self::SetEditingStyleProfile { .. } => "set_editing_style_profile",
+            Self::SetAccessibilityConfig { .. } => "set_accessibility_config",
             Self::Batch { .. } => "batch_execute",
         }
     }

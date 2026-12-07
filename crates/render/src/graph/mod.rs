@@ -914,9 +914,29 @@ impl RenderGraph {
                 &scene.spatial_video,
                 time.as_seconds() as f32,
             );
-            if let (Some(passes), Some(t0)) = (profile_passes, t0) {
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
                 passes.push(ve_core::PassTimingSample {
                     pass_name: "Spatial360".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
+        if depth == 0
+            && let Some(proj) = project
+            && (proj.accessibility.cvd_simulation != ve_core::ColorVisionDeficiency::Normal
+                || proj.accessibility.contrast_heatmap_overlay)
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v140_render::apply_cvd_simulation_pass(
+                &mut canvas,
+                proj.accessibility.cvd_simulation,
+                proj.accessibility.contrast_heatmap_overlay,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes, t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "AccessibilityCvd".into(),
                     duration_us: t0.elapsed().as_micros() as u64,
                 });
             }

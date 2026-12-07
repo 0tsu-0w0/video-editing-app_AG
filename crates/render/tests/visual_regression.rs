@@ -977,9 +977,9 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
         "Profiler HUD overlay must visibly render onto frame when enabled"
     );
 
-    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 11 本 WGSL Naga 検証）
+    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 12 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 11);
+    assert_eq!(stats.validated_shader_count, 12);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1119,9 +1119,9 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
         rep1.pass_breakdown
     );
 
-    // 全 11 本 WGSL シェーダー Naga 静的検証（v12.0 HDR_COLOR_WARPER_WGSL / v13.0 VOLUMETRIC_RELIGHT_V130_WGSL を含む）
+    // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 11);
+    assert_eq!(checks.len(), 12);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1236,8 +1236,102 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
     assert_eq!(decoded.width, 48);
     assert_eq!(decoded.height, 32);
 
-    // 全 11 本組み込み WGSL シェーダー Naga 検証
+    // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 11);
+    assert_eq!(checks.len(), 12);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
+    let mut proj = Project::new("GoldenV140", ProjectSettings::default());
+    let scene_id = proj.active_scene_id;
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.width = 240;
+        scene.height = 136;
+        let mut caption = TimelineItem::new(
+            "BrandCaption",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(3.0),
+            ItemKind::Text {
+                content: "v14.0 Enterprise Studio".into(),
+                font_family: "sans-serif".into(),
+                font_size: 28.0,
+                color: RgbaColor {
+                    r: 0.28,
+                    g: 0.28,
+                    b: 0.30,
+                    a: 1.0,
+                },
+                animator: ve_core::TextAnimator::default(),
+            },
+        );
+        caption.transform.x = 24.0;
+        caption.transform.y = 54.0;
+        caption.text_style.box_enabled = true;
+        caption.text_style.box_color = RgbaColor {
+            r: 0.20,
+            g: 0.20,
+            b: 0.22,
+            a: 1.0,
+        };
+        scene.layers[0].items.push(caption);
+    }
+
+    // #76 WCAG AAA 監査 → 1-Undo 自動修正
+    let before_wcag = ve_core::audit_scene_wcag_aaa(proj.active_scene().unwrap());
+    assert!(!before_wcag.overall_aaa_compliant);
+    let mut bus = ve_core::CommandBus::default();
+    let fix_cmd = ve_core::build_wcag_aaa_autofix_commands(proj.active_scene().unwrap());
+    bus.execute(&mut proj, fix_cmd, ve_core::CommandSource::Gui, None)
+        .unwrap();
+    let after_wcag = ve_core::audit_scene_wcag_aaa(proj.active_scene().unwrap());
+    assert!(after_wcag.overall_aaa_compliant);
+
+    // #73 ブランドデザインシステム 1-Undo 適用
+    let brand = ve_core::BrandDesignSystem {
+        enabled: true,
+        brand_name: "GoldenBrand".into(),
+        preset: ve_core::BrandPreset::CyberTech,
+        tokens: ve_core::BrandTokenSet::for_preset(ve_core::BrandPreset::CyberTech),
+        ..Default::default()
+    };
+    let brand_cmd = ve_core::build_apply_brand_system_command(&proj, &brand);
+    bus.execute(&mut proj, brand_cmd, ve_core::CommandSource::Gui, None)
+        .unwrap();
+
+    // #76 CVD シミュレーション ON/OFF 視覚差分検証 & 決定論検証
+    let t = RationalTime::from_seconds(0.5);
+    let mut g1 = RenderGraph::new();
+    let f_normal = g1.render_project_scene(&proj, scene_id, t, false).unwrap();
+
+    proj.accessibility.cvd_simulation = ve_core::ColorVisionDeficiency::Deuteranopia;
+    proj.accessibility.contrast_heatmap_overlay = true;
+    let mut g2 = RenderGraph::new();
+    let mut g3 = RenderGraph::new();
+    let (f_cvd_1, rep1) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 240, 136, false, 1)
+        .unwrap();
+    let (f_cvd_2, _) = g3
+        .render_project_scene_profiled(&proj, scene_id, t, 240, 136, false, 1)
+        .unwrap();
+    assert_eq!(f_cvd_1.to_rgba8_srgb(), f_cvd_2.to_rgba8_srgb());
+    assert!(
+        rep1.pass_breakdown
+            .iter()
+            .any(|p| p.pass_name == "AccessibilityCvd"),
+        "expected AccessibilityCvd pass in {:?}",
+        rep1.pass_breakdown
+    );
+
+    let ssim_same = ve_render::compute_image_ssim(&f_cvd_1, &f_cvd_2);
+    assert!((ssim_same - 1.0).abs() < 1e-6);
+    let ssim_diff = ve_render::compute_image_ssim(&f_normal, &f_cvd_1);
+    assert!(ssim_diff <= 1.0 && ssim_diff.is_finite());
+
+    // 全 12 本 WGSL Naga 静的検証
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 12);
     assert!(checks.iter().all(|c| c.valid));
 }

@@ -2149,6 +2149,15 @@ pub struct Project {
     /// v11.0 #64: リアルタイム・パフォーマンスプロファイラ HUD 設定
     #[serde(default)]
     pub profiler_hud: crate::perf_engine::ProfilerHudConfig,
+    /// v14.0 #73: マルチプロジェクト・シリーズ制作＆ブランドデザインシステム設定
+    #[serde(default)]
+    pub brand_system: crate::v140_ecosystem::BrandDesignSystem,
+    /// v14.0 #74: ローカル統計学習済みクリエイター編集スタイルプロファイル
+    #[serde(default)]
+    pub style_profile: crate::v140_ecosystem::EditingStyleProfile,
+    /// v14.0 #76: WCAG 2.1 AAA アクセシビリティ＆色覚多様性プレビュー設定
+    #[serde(default)]
+    pub accessibility: crate::v140_ecosystem::AccessibilityConfig,
 }
 
 impl Project {
@@ -2172,6 +2181,9 @@ impl Project {
             render_farm: crate::cinema_os::RenderFarmConfig::default(),
             adaptive_playback: crate::perf_engine::AdaptivePlaybackConfig::default(),
             profiler_hud: crate::perf_engine::ProfilerHudConfig::default(),
+            brand_system: crate::v140_ecosystem::BrandDesignSystem::default(),
+            style_profile: crate::v140_ecosystem::EditingStyleProfile::default(),
+            accessibility: crate::v140_ecosystem::AccessibilityConfig::default(),
         }
     }
 
