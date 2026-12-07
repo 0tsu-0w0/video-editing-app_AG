@@ -241,6 +241,10 @@ pub fn build_reformatted_scene_command(
         hdr_mastering: src.hdr_mastering.clone(),
         pro_colorist: src.pro_colorist.clone(),
         pro_daw: src.pro_daw.clone(),
+        volumetric_vfx: src.volumetric_vfx.clone(),
+        visual_shader_graph: src.visual_shader_graph.clone(),
+        fluid_coupling: src.fluid_coupling.clone(),
+        photo_relight: src.photo_relight.clone(),
         layers: new_layers,
     };
 

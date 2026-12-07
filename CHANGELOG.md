@@ -1,5 +1,25 @@
 # Changelog
 
+## [13.0.0] - 2026-12-06
+
+Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation マイルストーン **v13.0（#69〜#72）** を実装し、ロードマップ累計 **72 項目達成・全 112 MCP ツール / 13 ドメイン・全 11 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #69 スケルタル 3D キャラクターアニメーション ＆ glTF / VRM スキニング再生（LBS ＋ モーフターゲット表情制御）
+* `ve-core` / `ve-render`: `v130_cinema3d` / `v130_render` モジュール — 標準 12 ボーンヒューマノイド＋6 種 VRM 互換表情モーフターゲット生成器 `build_humanoid_skinned_mesh`、glTF 2.0 / `.glb` / `.vrm` の `skins`・`JOINTS_0`・`WEIGHTS_0`・`targets` パーサ `parse_gltf_or_vrm_skinned`＆GLB エンコーダ `encode_skinned_mesh_to_glb`、階層 FK ＆ 4-Bone Linear Blend Skinning (LBS)＋表情モーフ評価器 `evaluate_skinned_mesh_lbs`、#59 BVH ＆ #54 VMC 自動リターゲット `retarget_bvh_and_vmc_to_skinned_3d`、および PCF シャドウマップ＆HDRI IBL 対応 PBR 描画 `render_skinned_character_3d`（`ItemKind::SkinnedCharacter3D` / `EditCommand::SetSkinnedCharacter3D`）を実装
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🦴 #69 スケルタル 3D キャラクター」タブ、MCP `animate_skinned_3d_character` ツールを追加
+
+### #70 3D ボリューメトリック VFX ＆ ノードベース・ビジュアル WGSL シェーダーエディタ
+* `ve-core` / `ve-render`: Henyey-Greenstein 前方散乱付きレイマーチング霧・積雲・3D レーザー光カーテン・ミスティックオーラ `VolumetricVfxConfig` / `apply_volumetric_vfx_pass`（`Scene::volumetric_vfx` / `EditCommand::SetVolumetricVfx`）、5 種プリセット（水彩・CRT 走査線・エネルギーシールド六角グリッド・ボリューメトリック霧・クロマティックグリッチ）＆任意 DAG を Naga 検証対応 WGSL Compute へ自動コンパイルする `compile_visual_shader_graph_to_wgsl` / `compile_and_validate_visual_shader_graph`＆決定論 CPU ライブ評価 `apply_visual_shader_graph_pass`（`Scene::visual_shader_graph` / `EditCommand::SetVisualShaderGraph`）、および第 11 本目の組み込み WGSL シェーダー `VOLUMETRIC_RELIGHT_V130_WGSL`（全 11 本 Naga 一括静的検証済）を実装
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌫 #70 3D ボリューメトリック＆ビジュアル WGSL エディタ」タブ（ミニノード図・生成 WGSL プレビュー・`shaders/*.wgsl` ホットリロード保存付）、MCP `build_visual_wgsl_shader_graph` ツールを追加
+
+### #71 Voronoi 破砕（3D/2D 破壊シミュレーション）＆ 流体-剛体・クロス連成物理エンジン
+* `ve-core` / `ve-render`: Sutherland-Hodgman 半平面クリッピングによる厳密 2D Voronoi 凸多角形分割 `generate_voronoi_cells_2d`、決定論 60Hz 剛体飛散＆床バウンス＆#58 Navier-Stokes 速度場 `(u, v)` 外力連成 `simulate_voronoi_fracture_at_time`、#58 流体→PBD クロス連成 `couple_cloth_config_with_fluid`、1-Undo 衝撃揺れキーフレームベイク `build_fracture_bake_keyframes_command`、および疑似 3D 押し出し厚み＋破断面ヒートグロー描画 `render_voronoi_fracture_item`（`ItemKind::VoronoiFracture` / `EditCommand::SetVoronoiFracture` / `Scene::fluid_coupling` / `EditCommand::SetFluidCoupling`）を実装
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「💥 #71 Voronoi 破砕＆流体連成物理」タブ、MCP `simulate_voronoi_fracture_and_coupled_physics` ツールを追加
+
+### #72 フォトリアル・カメラ合成（深度/法線マップ駆動 3D リライティング ＆ OpenEXR 16-bit Multi-Channel 入出力）
+* `ve-core` / `ve-render`: Pure-Rust IEEE-754 binary16 自前エンコード/デコード＋Predictor/Reorder/PackBits RLE 圧縮対応の OpenEXR 2.0 互換 16-bit Half-Float マルチチャンネル（`A/B/G/N.x/N.y/N.z/R/Z`）入出力 `encode_openexr_half_multichannel` / `decode_openexr_half_multichannel`、マルチライト Blinn-Phong 3D ポストリライティング＋Z-Depth 深度ボケ＆深度フォグ `apply_photo_relight_pass`（`Scene::photo_relight` / `EditCommand::SetPhotoRelight`）、およびノード合成空間への `CompositeNodeKind::ExrChannelExtract` / `CompositeNodeKind::Relight3D` ノード統合を実装
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「💡 #72 OpenEXR 16-bit＆3D リライティング」タブ＆ノード合成空間 EXR/Relight3D ノード追加/インスペクタ、MCP `composite_exr_multichannel_and_relight` ツール（第 13 ドメイン `v130_cinema3d_vfx`・**全 112 MCP ツール / 13 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight` を追加
+
 ## [12.0.0] - 2026-12-05
 
 Cinema Color Science, HDR Mastering, Pro DAW & Typography 2.0 マイルストーン **v12.0（#65〜#68）** を実装し、ロードマップ累計 **68 項目達成・全 108 MCP ツール / 12 ドメイン・全 10 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

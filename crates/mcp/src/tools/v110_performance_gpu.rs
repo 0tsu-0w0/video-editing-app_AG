@@ -24,7 +24,7 @@ pub(crate) fn definitions() -> Vec<Value> {
     vec![
         json!({
             "name": "configure_gpu_render_graph",
-            "description": "v11.0 #61: 完全ゼロコピー GPU レンダリンググラフ（VRAM 常駐 Ping-Pong 連結 WGSL・8K タイリング）の設定・DAG 実行計画・全 10 シェーダー Naga 検証＆ベンチマークを実行する",
+            "description": "v11.0 #61: 完全ゼロコピー GPU レンダリンググラフ（VRAM 常駐 Ping-Pong 連結 WGSL・8K タイリング）の設定・DAG 実行計画・全 11 シェーダー Naga 検証＆ベンチマークを実行する",
             "inputSchema": {
                 "type": "object",
                 "properties": {

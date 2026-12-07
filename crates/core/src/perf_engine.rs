@@ -464,6 +464,14 @@ pub fn plan_smart_prerender_schedule(
                         score += 4.5;
                         push_unique(&mut reasons, "PBD Cloth Sim");
                     }
+                    ItemKind::SkinnedCharacter3D { .. } => {
+                        score += 5.0;
+                        push_unique(&mut reasons, "Skinned 3D LBS");
+                    }
+                    ItemKind::VoronoiFracture { .. } => {
+                        score += 4.2;
+                        push_unique(&mut reasons, "Voronoi Fracture");
+                    }
                     ItemKind::Mesh3D { .. } => {
                         score += if scene.lighting_3d_adv.shadow_map_enabled
                             || scene.lighting_3d_adv.hdri_ibl_enabled
@@ -1183,7 +1191,11 @@ pub fn diagnose_timeline_bottlenecks(
             }
             if matches!(
                 item.kind,
-                ItemKind::FluidSim { .. } | ItemKind::ClothSim { .. } | ItemKind::Mesh3D { .. }
+                ItemKind::FluidSim { .. }
+                    | ItemKind::ClothSim { .. }
+                    | ItemKind::Mesh3D { .. }
+                    | ItemKind::SkinnedCharacter3D { .. }
+                    | ItemKind::VoronoiFracture { .. }
             ) {
                 recs.push(BottleneckRecommendation {
                     severity: BottleneckSeverity::Info,

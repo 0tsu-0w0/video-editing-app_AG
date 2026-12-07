@@ -287,6 +287,10 @@ pub(super) fn apply_command(
                 hdr_mastering: crate::v120_studio::HdrMasteringConfig::default(),
                 pro_colorist: crate::v120_studio::ProColoristConfig::default(),
                 pro_daw: crate::v120_studio::ProDawConfig::default(),
+                volumetric_vfx: crate::v130_cinema3d::VolumetricVfxConfig::default(),
+                visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig::default(),
+                fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
+                photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1519,6 +1523,96 @@ pub(super) fn apply_command(
             next.opacity_decay = next.opacity_decay.clamp(0.4, 1.0);
             next.delay_sec_per_copy = next.delay_sec_per_copy.clamp(0.0, 2.0);
             item.shape_repeater = next;
+            Ok(())
+        }
+        EditCommand::SetSkinnedCharacter3D { item_id, config } => {
+            let item = find_item_mut(project, *item_id)?;
+            let mut next = (**config).clone();
+            next.motion_speed = next.motion_speed.clamp(0.1, 4.0);
+            next.metallic = next.metallic.clamp(0.0, 1.0);
+            next.roughness = next.roughness.clamp(0.05, 1.0);
+            next.width = next.width.clamp(32.0, 2048.0);
+            next.height = next.height.clamp(32.0, 2048.0);
+            for w in next.morph_weights.values_mut() {
+                *w = w.clamp(0.0, 1.0);
+            }
+            item.kind = ItemKind::SkinnedCharacter3D {
+                config: Box::new(next),
+            };
+            Ok(())
+        }
+        EditCommand::SetVolumetricVfx { volumetric_vfx } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = volumetric_vfx.clone();
+            next.density = next.density.clamp(0.0, 2.0);
+            next.scattering_g = next.scattering_g.clamp(-0.85, 0.88);
+            next.ray_steps = next.ray_steps.clamp(4, 32);
+            next.laser_count = next.laser_count.clamp(1, 16);
+            next.noise_scale = next.noise_scale.clamp(0.5, 20.0);
+            next.intensity = next.intensity.clamp(0.0, 2.5);
+            scene.volumetric_vfx = next;
+            Ok(())
+        }
+        EditCommand::SetVisualShaderGraph {
+            visual_shader_graph,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = visual_shader_graph.clone();
+            next.blend_opacity = next.blend_opacity.clamp(0.0, 1.0);
+            scene.visual_shader_graph = next;
+            Ok(())
+        }
+        EditCommand::SetVoronoiFracture { item_id, config } => {
+            let item = find_item_mut(project, *item_id)?;
+            let mut next = (**config).clone();
+            next.cell_count = next.cell_count.clamp(4, 64);
+            next.impact_center[0] = next.impact_center[0].clamp(0.05, 0.95);
+            next.impact_center[1] = next.impact_center[1].clamp(0.05, 0.95);
+            next.blast_force = next.blast_force.clamp(0.0, 2000.0);
+            next.gravity_px_s2 = next.gravity_px_s2.clamp(-1000.0, 3000.0);
+            next.drag = next.drag.clamp(0.0, 0.95);
+            next.extrude_3d_depth = next.extrude_3d_depth.clamp(0.0, 48.0);
+            next.restitution = next.restitution.clamp(0.0, 0.95);
+            next.width = next.width.clamp(32.0, 4096.0);
+            next.height = next.height.clamp(32.0, 4096.0);
+            next.fluid_coupling_strength = next.fluid_coupling_strength.clamp(0.0, 2.5);
+            item.kind = ItemKind::VoronoiFracture {
+                config: Box::new(next),
+            };
+            Ok(())
+        }
+        EditCommand::SetFluidCoupling { fluid_coupling } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = fluid_coupling.clone();
+            next.wind_drag_gain = next.wind_drag_gain.clamp(0.0, 4.0);
+            next.turbulence_lift = next.turbulence_lift.clamp(0.0, 2.5);
+            scene.fluid_coupling = next;
+            Ok(())
+        }
+        EditCommand::SetPhotoRelight { photo_relight } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = photo_relight.clone();
+            next.ambient_strength = next.ambient_strength.clamp(0.0, 2.0);
+            next.normal_strength = next.normal_strength.clamp(0.0, 3.0);
+            next.depth_focus_z = next.depth_focus_z.clamp(0.1, 10.0);
+            next.depth_bokeh_strength = next.depth_bokeh_strength.clamp(0.0, 1.5);
+            next.depth_fog_strength = next.depth_fog_strength.clamp(0.0, 1.0);
+            if next.lights.len() > 4 {
+                next.lights.truncate(4);
+            }
+            for l in &mut next.lights {
+                l.intensity = l.intensity.clamp(0.0, 5.0);
+                l.specular_power = l.specular_power.clamp(2.0, 128.0);
+            }
+            scene.photo_relight = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

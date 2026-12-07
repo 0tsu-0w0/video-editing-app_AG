@@ -1,8 +1,8 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
-> 更新日: 2026-12-05  
-> **v0.1〜v12.0 全 68 項目完全達成済み（全 108 MCP ツール / 12 ドメイン・全 10 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）＋ v10.1 最適化＆軽量化ハードニング完了**: コアエンジン・AE 融合・音声 AI / 立ち絵 / 3D・PSD / WGSL / プラグイン・実メディア描画＆非同期書き出し・AviUtl2 実用機能群・無音自動カット・`wgpu` GPU オフロード・プレビュー直接操作ギズモ・RAM 先読みプレビュー・縦動画リフレーム・BGM 自動ダッキング＆オーディオリアクティブ・台本一括生成・SRT / ASS / `.exo` / OTIO 互換・レンダーキュー・自由ベジェマスク＆自動モーショントラッカー・Pure-Rust WASM サンドボックスプラグイン・AI ハイライト自動ショート生成・プリセット管理・テキストベース編集＆フィラー自動除去・BGM ビート自動検出＆スナップ・`.cube` 3D LUT＆3-Way カラーホイール＆リアルタイムビデオスコープ・Pure-Rust エクスプレッションエンジン・モーショングラフィックス＆プロジェクトテンプレート（`.mogrt` 相当）・決定論的 2D/3D パーティクル＆自由ベジェベクターシェイプ＆3D ライト＆シャッター角モーションブラー・マルチカメラ編集＆音声相互相関自動同期・HW デコード＆並列書き出し＆`wgpu` コンピュートコンポジタ＆SSD 永続フレームキャッシュ・プロ NLE トリム＆トラックミキサー＆マイク録音＆スペクトル NR/ディエッサー/ボーカル分離・納品検証＆ZIP アーカイブ＆HDR10 PQ 10-bit・カスタムキーバインド/多言語/テーマ/SHA-256 公式拡張レジストリ/マルチ OS 配布＆ゴールデン視覚回帰テスト・第 3 ワークスペース「ノード合成空間」＆ローカル AI ビジョン＆AI 編集ディレクター＆Git-Friendly 3-Way マージ/レビュー・RGB トーンカーブ/HSL 二次補正/自動カラーマッチ・自動 2D 手ぶれ補正＆4 点コーナーピン・3D バイノーラル音響＆マルチバンドコンプ＆4× True-Peak リミッター・キネティック字幕＆多言語 CSV 切替・フル GPU コンピュート WGSL パイプライン＆4K ベンチ・3D メッシュ/glTF 2.0 PBR シーン合成＆3D カメラトラッカー・完全オフライン多言語 AI 吹替 WAV 合成＆音素リップシンク・Lamport/Vector-Clock CRDT ＆ ローカル LAN TCP リアルタイム同時共同編集・ACEScg / OpenColorIO v2 プロカラー管理＆カメラ Log IDT・決定論的 2D リジッドボディ物理演算＆自動キーフレームベイク・6 種プロシージャル背景＆48kHz Foley/SFX シンセ・放送 QC 監査（ITU-R BS.1770/BT.1702）＆高 CTR サムネイル抽出＆HTML5 レビュープレイヤー・2D スケルトンボーン＆2-Bone IK パペットリギング・オフライン自動 BGM コンポーザー（6 ジャンル＆小節マーカー）・解析積分スピードランプ＆自動シーンカット検出・35mm ハレーション/アナモルフィックフレア/グレイン/SMPTE バーンイン＆CMX 3600 EDL / FCPXML v1.10 書き出し・データ駆動モーショングラフィックス＆インフォグラフィックチャート（CSV/JSON 4 種）・非破壊 VFX ペイント/クローンスタンプ/ワイヤー消しインペインティング/秘匿ぼかし・マルチトラックポッドキャスト話者ダイアリゼーション＆-16 LUFS 自動レベラー・マルチプラットフォーム 1 クリック納品バンドルパッケージャー・役割別 6 スタジオ Hub 統合＆`Ctrl+K` ファジー検索コマンドパレット・内蔵 MCP ドメイン別モジュール分割（全 **108 MCP ツール / 12 ドメイン**）・GPU-Resident 4K/8K 合成フレームプール＆WGSL 高速パス・10,000+ クリップ区間木 $O(\log N)$ 検索＆プロキシ⇔原本 SMPTE TC 自動コンフォーム＆A/B スプリット比較ビュー・4 点平面ホモグラフィトラッカー＆Sobel エッジ吸着キーフレームロトブラシ・SVG `<path>` インポート＆等弧長パスモーフィング＆Text-on-Path＆4×4 双三次グリッドワープ/輝度変位・シネマ光学 VFX（擬似深度 Rack Focus ボケ・ゴッドレイ・Brown-Conrady レンズ補正＆物理色収差）・オーディオ修復（50/60Hz 縦続ノッチ・MAD デクリック・適応 De-Reverb）＆ADR 3-2-1 カウント収録＆5.1ch/FOA Ambisonics バス・2 バスライブスイッチャー＆RTMP/SRT/スティンガー/`.veproj` 同時生成・VTuber 2D 三角メッシュ変形＆Verlet 物理揺れ＆UDP OSC/VMC 顔トラッキング・OSC/MIDI-over-UDP/Stream Deck RFC 6455 WebSocket ハードウェア連携・ローカル スマート DAM（代表色/BPM/LUFS 索引・16D 類似検索・スマートビン・SHA-256 一括自動再リンク）・360° 全天球動画（OverCapture / Tiny Planet / 水平ロック）＆ステレオスコピック空間 3D 編集・決定論 2D Navier-Stokes 流体（煙・炎・インク・プラズマ）＆PBD クロス物理＋3D PCF シャドウマップ＆Equirectangular HDRI IBL・Pure-Rust `.bvh`＆動画シルエットモーションキャプチャ→2D/3D 足接地ロックリターゲット・LAN 分散レンダーファーム（RFC 2104 HMAC-SHA256）＆自律 AI シネマプロデューサー・v11.0 完全ゼロコピー GPU レンダリンググラフ＆EMA 適応解像度 8K 再生＆FastBin SHA-256 省メモリ＆リアルタイムプロファイラ HUD・**v12.0 HDR マスタリング（ST 2084 PQ 1000/4000nit・ARIB STD-B67 HLG・MaxCLL/MaxFALL・Nit Waveform・Dolby Vision CMv4.0 XML・第 10 WGSL シェーダー `HDR_COLOR_WARPER_WGSL`）・トラッキング連動パワーウィンドウ＆6×6 カラーワーパー＆Kodak 2383 / Fuji 3513 銀塩フィルムプリント・Pure-Rust Radix-2 FFT 8-Band パラメトリック EQ＆STFT Phase Vocoder＆サイドチェイン＆マルチトラック STEM WAV＋AAF マニフェスト・日本語縦書き組版（ルビ・縦中横・90° 約物回転・JIS 禁則）＆幾何学リピーター＆3D 面取りベベル押し出し文字**。  
-> 以下に **v0.8〜v12.0（✅ 全 68 項目完全実装済み）** および、次期世代の **v13.0〜v14.0（🗺 #69〜#76 ロードマップ）** を整理しています。
+> 更新日: 2026-12-06  
+> **v0.1〜v13.0 全 72 項目完全達成済み（全 112 MCP ツール / 13 ドメイン・全 11 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）＋ v10.1 最適化＆軽量化ハードニング完了**: コアエンジン・AE 融合・音声 AI / 立ち絵 / 3D・PSD / WGSL / プラグイン・実メディア描画＆非同期書き出し・AviUtl2 実用機能群・無音自動カット・`wgpu` GPU オフロード・プレビュー直接操作ギズモ・RAM 先読みプレビュー・縦動画リフレーム・BGM 自動ダッキング＆オーディオリアクティブ・台本一括生成・SRT / ASS / `.exo` / OTIO 互換・レンダーキュー・自由ベジェマスク＆自動モーショントラッカー・Pure-Rust WASM サンドボックスプラグイン・AI ハイライト自動ショート生成・プリセット管理・テキストベース編集＆フィラー自動除去・BGM ビート自動検出＆スナップ・`.cube` 3D LUT＆3-Way カラーホイール＆リアルタイムビデオスコープ・Pure-Rust エクスプレッションエンジン・モーショングラフィックス＆プロジェクトテンプレート（`.mogrt` 相当）・決定論的 2D/3D パーティクル＆自由ベジェベクターシェイプ＆3D ライト＆シャッター角モーションブラー・マルチカメラ編集＆音声相互相関自動同期・HW デコード＆並列書き出し＆`wgpu` コンピュートコンポジタ＆SSD 永続フレームキャッシュ・プロ NLE トリム＆トラックミキサー＆マイク録音＆スペクトル NR/ディエッサー/ボーカル分離・納品検証＆ZIP アーカイブ＆HDR10 PQ 10-bit・カスタムキーバインド/多言語/テーマ/SHA-256 公式拡張レジストリ/マルチ OS 配布＆ゴールデン視覚回帰テスト・第 3 ワークスペース「ノード合成空間」＆ローカル AI ビジョン＆AI 編集ディレクター＆Git-Friendly 3-Way マージ/レビュー・RGB トーンカーブ/HSL 二次補正/自動カラーマッチ・自動 2D 手ぶれ補正＆4 点コーナーピン・3D バイノーラル音響＆マルチバンドコンプ＆4× True-Peak リミッター・キネティック字幕＆多言語 CSV 切替・フル GPU コンピュート WGSL パイプライン＆4K ベンチ・3D メッシュ/glTF 2.0 PBR シーン合成＆3D カメラトラッカー・完全オフライン多言語 AI 吹替 WAV 合成＆音素リップシンク・Lamport/Vector-Clock CRDT ＆ ローカル LAN TCP リアルタイム同時共同編集・ACEScg / OpenColorIO v2 プロカラー管理＆カメラ Log IDT・決定論的 2D リジッドボディ物理演算＆自動キーフレームベイク・6 種プロシージャル背景＆48kHz Foley/SFX シンセ・放送 QC 監査（ITU-R BS.1770/BT.1702）＆高 CTR サムネイル抽出＆HTML5 レビュープレイヤー・2D スケルトンボーン＆2-Bone IK パペットリギング・オフライン自動 BGM コンポーザー（6 ジャンル＆小節マーカー）・解析積分スピードランプ＆自動シーンカット検出・35mm ハレーション/アナモルフィックフレア/グレイン/SMPTE バーンイン＆CMX 3600 EDL / FCPXML v1.10 書き出し・データ駆動モーショングラフィックス＆インフォグラフィックチャート（CSV/JSON 4 種）・非破壊 VFX ペイント/クローンスタンプ/ワイヤー消しインペインティング/秘匿ぼかし・マルチトラックポッドキャスト話者ダイアリゼーション＆-16 LUFS 自動レベラー・マルチプラットフォーム 1 クリック納品バンドルパッケージャー・役割別 6 スタジオ Hub 統合＆`Ctrl+K` ファジー検索コマンドパレット・内蔵 MCP ドメイン別モジュール分割（全 **112 MCP ツール / 13 ドメイン**）・GPU-Resident 4K/8K 合成フレームプール＆WGSL 高速パス・10,000+ クリップ区間木 $O(\log N)$ 検索＆プロキシ⇔原本 SMPTE TC 自動コンフォーム＆A/B スプリット比較ビュー・4 点平面ホモグラフィトラッカー＆Sobel エッジ吸着キーフレームロトブラシ・SVG `<path>` インポート＆等弧長パスモーフィング＆Text-on-Path＆4×4 双三次グリッドワープ/輝度変位・シネマ光学 VFX（擬似深度 Rack Focus ボケ・ゴッドレイ・Brown-Conrady レンズ補正＆物理色収差）・オーディオ修復（50/60Hz 縦続ノッチ・MAD デクリック・適応 De-Reverb）＆ADR 3-2-1 カウント収録＆5.1ch/FOA Ambisonics バス・2 バスライブスイッチャー＆RTMP/SRT/スティンガー/`.veproj` 同時生成・VTuber 2D 三角メッシュ変形＆Verlet 物理揺れ＆UDP OSC/VMC 顔トラッキング・OSC/MIDI-over-UDP/Stream Deck RFC 6455 WebSocket ハードウェア連携・ローカル スマート DAM（代表色/BPM/LUFS 索引・16D 類似検索・スマートビン・SHA-256 一括自動再リンク）・360° 全天球動画（OverCapture / Tiny Planet / 水平ロック）＆ステレオスコピック空間 3D 編集・決定論 2D Navier-Stokes 流体（煙・炎・インク・プラズマ）＆PBD クロス物理＋3D PCF シャドウマップ＆Equirectangular HDRI IBL・Pure-Rust `.bvh`＆動画シルエットモーションキャプチャ→2D/3D 足接地ロックリターゲット・LAN 分散レンダーファーム（RFC 2104 HMAC-SHA256）＆自律 AI シネマプロデューサー・v11.0 完全ゼロコピー GPU レンダリンググラフ＆EMA 適応解像度 8K 再生＆FastBin SHA-256 省メモリ＆リアルタイムプロファイラ HUD・v12.0 HDR マスタリング（PQ/HLG/Dolby XML）・Power Window/6×6 カラーワーパー/2383 フィルム・プロ DAW 8-Band FFT EQ/Phase Vocoder/STEM+AAF・縦書きルビ/幾何学リピーター/3D ベベル・**v13.0 スケルタル 3D キャラクター＆glTF/VRM 4-Bone LBS スキニング/モーフ表情制御＆BVH/VMC リターゲット・3D ボリューメトリック VFX（霧/積雲/レーザー）＆ノードベース・ビジュアル WGSL シェーダーエディタ（AST→WGSL 自動生成＋Naga 検証＋第 11 WGSL シェーダー `VOLUMETRIC_RELIGHT_V130_WGSL`）・Sutherland-Hodgman 凸多角形 Voronoi 破砕＆#58 流体-剛体/クロス連成物理・Pure-Rust OpenEXR 2.0 互換 16-bit Half-Float Multi-Channel（無圧縮/RLE）入出力＆深度/法線マップ駆動 3D リライティング＆ノード合成拡張**。  
+> 以下に **v0.8〜v13.0（✅ 全 72 項目完全実装済み）** および、次期世代の **v14.0（🗺 #73〜#76 ロードマップ）** を整理しています。
 
 ## 全体マイルストーン俯瞰
 
@@ -24,7 +24,7 @@ flowchart LR
   V100["✅ v10.0 空間映像＆流体＆自律AI\n360°全天球＆空間3D・2D流体/クロス＆HDRI\nBVHリターゲット・分散レンダー＆100 MCP"]
   V110["✅ v11.0 ゼロコピーGPU＆8K即時エンジン\nVRAM常駐GPUグラフ(9 WGSL)・適応プロキシ先読み\nFastBin/SHA-256軽量化・プロファイラHUD(104 MCP)"]
   V120["✅ v12.0 シネマHDR＆DAW＆日本語組版2.0\nHLG/PQ 4000nit(10 WGSL)・パワーウィンドウ/カラーワーパー\nPhase Vocoder DAW・縦書き/ルビ＆3Dベベル(108 MCP)"]
-  V130["🗺 v13.0 次世代3Dシネマ＆ボリューメトリックVFX\nglTF/VRMスキニング・WGSLビジュアルシェーダー\nVoronoi破壊/流体連成・EXR16bit＆Z深度再照明"]
+  V130["✅ v13.0 次世代3Dシネマ＆ボリューメトリックVFX\nglTF/VRMスキニング・WGSLビジュアルシェーダー(11 WGSL)\nVoronoi破壊/流体連成・EXR16bit＆Z深度再照明(112 MCP)"]
   V140["🗺 v14.0 オープン制作OS＆スウォームAI\nブランドデザインシステム・スタイル学習120+MCP\nWASMプラグインv2・長期互換CI＆WCAG AAA"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140
@@ -52,7 +52,7 @@ flowchart LR
 | **v10.1** | 最適化＆軽量化ハードニング（Undo `Arc` 50% 省メモリ・RAM プレビュー f16 50% 削減＆ゼロクローン再生・テキスト BBox LRU・LUT `Arc`・合成/ブラー/回転/スコープ高速化） | Performance & Memory | ✅ 完了 |
 | **v11.0** | Zero-Copy GPU Engine, Real-Time 8K & Native Studio Performance（ゼロコピー GPU グラフ・適応 8K＆スマート先読み・FastBin SHA-256 省メモリ・プロファイラ HUD＆104 MCP） | **#61〜#64** | ✅ 完了 |
 | **v12.0** | Cinema Color Science, HDR Mastering, Pro DAW & Typography 2.0（PQ/HLG 4000nit＆Dolby XML・Power Window/6×6 カラーワーパー/2383 フィルム・8-Band EQ/Phase Vocoder/STEM+AAF・縦書きルビ/リピーター/3D ベベル＆108 MCP） | **#65〜#68** | ✅ 完了 |
-| **v13.0** | Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation | **#69〜#72** | 🗺 計画中 |
+| **v13.0** | Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation（glTF/VRM LBS スキニング＆モーフ・3D ボリューメトリック＆ビジュアル WGSL・Voronoi 破砕＆流体連成・OpenEXR 16-bit＆3D リライティング＆112 MCP） | **#69〜#72** | ✅ 完了 |
 | **v14.0** | Open Ecosystem, Autonomous Production Studio & Enterprise Scale | **#73〜#76** | 🗺 計画中 |
 
 ---
@@ -484,31 +484,33 @@ flowchart LR
 
 ---
 
-## 🗺 v13.0（次期ロードマップ・Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation）：3D スキニング・ビジュアル WGSL エディタ・破壊物理・EXR 16-bit
+## ✅ v13.0（実装済み・Next-Gen 3D Cinema, Volumetric VFX & Procedural Simulation）：3D スキニング・ビジュアル WGSL エディタ・破壊物理・EXR 16-bit
 
-### 69. スケルタル 3D キャラクターアニメーション ＆ glTF / VRM スキニング再生（LBS ＋ モーフターゲット表情制御）
+> Pure Rust・ゼロ `unsafe`・新規外部クレート追加ゼロ・完全オフライン完結・MIT OR Apache-2.0 を堅持して全 4 項目（#69〜#72）を実装完了。
+
+### 69. ~~スケルタル 3D キャラクターアニメーション ＆ glTF / VRM スキニング再生（LBS ＋ モーフターゲット表情制御）~~ ✅ 実装済み（v13.0）
 - **目的**: #30 glTF 2.0・#54 VMC 顔トラッキング・#59 BVH モキャップを完全統合し、ボーンウェイト付き 3D キャラクター（glTF / VRM）をタイムライン上で直接アニメーション・リアルタイム駆動できるようにする。
-- **実装方針**:
-  - `ve-core` / `ve-render`: glTF 2.0 `skins` / `JOINTS_0` / `WEIGHTS_0` および `morph targets`（VRM BlendShape 互換）の Pure-Rust パーサと Linear Blend Skinning (LBS) 頂点変形器を `mesh3d_render` へ統合し、BVH/VMC からの自動全身＋表情リターゲットを実現。
-  - `ve-app` / `ve-mcp`: VFX & Motion Hub に 3D スキニングボーン＆表情スライダパネル追加、MCP `animate_skinned_3d_character` ツール。
+- **実装内容**:
+  - `ve-core` / `ve-render`: `v130_cinema3d` / `v130_render` モジュール — 標準 12 ボーンヒューマノイド＋6 種 VRM 表情モーフ生成器 `build_humanoid_skinned_mesh`、glTF 2.0 / `.glb` / `.vrm` の `skins` / `JOINTS_0` / `WEIGHTS_0` / `targets` パーサ `parse_gltf_or_vrm_skinned` ＆ GLB エンコーダ `encode_skinned_mesh_to_glb`、階層 FK＋4-Bone Linear Blend Skinning (LBS)＋表情モーフ評価器 `evaluate_skinned_mesh_lbs`、#59 BVH ＆ #54 VMC リターゲット `retarget_bvh_and_vmc_to_skinned_3d`、および PCF シャドウマップ＆HDRI IBL 対応 PBR 描画 `render_skinned_character_3d`（`ItemKind::SkinnedCharacter3D` / `EditCommand::SetSkinnedCharacter3D`）。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🦴 #69 スケルタル 3D キャラクター」タブ、MCP `animate_skinned_3d_character` ツール。
 
-### 70. 3D ボリューメトリック VFX ＆ ノードベース・ビジュアル WGSL シェーダーエディタ
+### 70. ~~3D ボリューメトリック VFX ＆ ノードベース・ビジュアル WGSL シェーダーエディタ~~ ✅ 実装済み（v13.0）
 - **目的**: コードを書かずにノード接続だけでオリジナル GPU シェーダー（水彩・CRT・エネルギーシールド・ボリューメトリック霧/雲/レーザー）を作成・即時プレビューできるようにする。
-- **実装方針**:
-  - `ve-core` / `ve-render`: シェーダーグラフ AST → WGSL ソース自動コード生成器＋`naga` リアルタイム静的検証＋`ShaderHotReloader` 自動同期、および 3D 深度バッファと連携するレイマーチング霧・雲・レーザー光プリセット群。
-  - `ve-app` / `ve-mcp`: ノード合成空間へ「ビジュアル WGSL シェーダーグラフ」サブモードを追加、MCP `build_visual_wgsl_shader_graph` ツール。
+- **実装内容**:
+  - `ve-core` / `ve-render`: Henyey-Greenstein 前方散乱付きレイマーチング霧・積雲・3D レーザー光カーテン・ミスティックオーラ `VolumetricVfxConfig` / `apply_volumetric_vfx_pass`（`Scene::volumetric_vfx` / `EditCommand::SetVolumetricVfx`）、5 プリセット＆任意 DAG → WGSL 自動コード生成器 `compile_visual_shader_graph_to_wgsl`＋`naga` 静的検証 `compile_and_validate_visual_shader_graph`＋決定論 CPU ライブ評価 `apply_visual_shader_graph_pass`（`Scene::visual_shader_graph` / `EditCommand::SetVisualShaderGraph`）、および第 11 本目の組み込み WGSL シェーダー `VOLUMETRIC_RELIGHT_V130_WGSL`（全 11 本 Naga 一括静的検証済）。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌫 #70 3D ボリューメトリック＆ビジュアル WGSL エディタ」タブ（ミニノード図・生成 WGSL プレビュー・`shaders/*.wgsl` ホットリロード保存付）、MCP `build_visual_wgsl_shader_graph` ツール。
 
-### 71. Voronoi 破砕（3D/2D 破壊シミュレーション）＆ 流体-剛体・クロス連成物理エンジン
+### 71. ~~Voronoi 破砕（3D/2D 破壊シミュレーション）＆ 流体-剛体・クロス連成物理エンジン~~ ✅ 実装済み（v13.0）
 - **目的**: タイトルやオブジェクトが衝撃で砕け散る演出や、2D 流体（炎・煙・爆風）の速度場がパーティクルやクロス布をリアルに吹き飛ばすプロシージャル VFX をシード決定論で実現する。
-- **実装方針**:
-  - `ve-core` / `ve-render`: 2D/3D Voronoi 分割メッシュ破砕ジェネレータ＋衝撃力による決定論的剛体飛散ソルバー、および #58 Navier-Stokes 速度場→PBD クロス＆パーティクルへの外力カップリング（1-Undo キーフレームベイク対応）。
-  - `ve-app` / `ve-mcp`: VFX & Motion Hub に破壊＆連成物理パネル追加、MCP `simulate_voronoi_fracture_and_coupled_physics` ツール。
+- **実装内容**:
+  - `ve-core` / `ve-render`: Sutherland-Hodgman 半平面クリップによる厳密凸多角形 Voronoi 分割 `generate_voronoi_cells_2d`、60Hz 決定論剛体飛散＆床バウンス＆#58 Navier-Stokes 速度場 `(u, v)` 外力連成 `simulate_voronoi_fracture_at_time`、流体→PBD クロス連成 `couple_cloth_config_with_fluid`、1-Undo 衝撃キーフレームベイク `build_fracture_bake_keyframes_command`、および疑似 3D 厚み＋破断面ヒートグロー描画 `render_voronoi_fracture_item`（`ItemKind::VoronoiFracture` / `EditCommand::SetVoronoiFracture` / `Scene::fluid_coupling` / `EditCommand::SetFluidCoupling`）。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「💥 #71 Voronoi 破砕＆流体連成物理」タブ、MCP `simulate_voronoi_fracture_and_coupled_physics` ツール。
 
-### 72. フォトリアル・カメラ合成（深度/法線マップ駆動 3D リライティング ＆ OpenEXR 互換 16-bit Multi-Channel 入出力）
+### 72. ~~フォトリアル・カメラ合成（深度/法線マップ駆動 3D リライティング ＆ OpenEXR 互換 16-bit Multi-Channel 入出力）~~ ✅ 実装済み（v13.0）
 - **目的**: 3D CG レンダリング素材（Blender 等からの Beauty / Z-Depth / Normal / Alpha 連番）を取り込み、2D 合成段階からライト角度や被写界深度・霧・影を再構成できるハイエンド VFX パイプラインを完成させる。
-- **実装方針**:
-  - `ve-core` / `ve-render`: Pure-Rust リニア 16-bit 浮動小数点マルチチャンネル画像入出力（OpenEXR 互換無圧縮/RLE・チャンネル抽出）、法線マップベース 3D ポストリライティング、および Z-Depth 深度合成（Deep-like オクルージョン＆深度ボケ）。
-  - `ve-app` / `ve-mcp`: ノード合成空間に EXR マルチチャンネル分離・3D リライティングノードを追加、MCP `composite_exr_multichannel_and_relight` ツール（**全 112 MCP ツール / 13 ドメイン**）。
+- **実装内容**:
+  - `ve-core` / `ve-render`: Pure-Rust IEEE-754 binary16 エンコード/デコード＋Predictor/Reorder/PackBits RLE 圧縮対応の OpenEXR 2.0 互換 16-bit Multi-Channel（`A/B/G/N.x/N.y/N.z/R/Z`）入出力 `encode_openexr_half_multichannel` / `decode_openexr_half_multichannel`、マルチライト 3D ポストリライティング＋Z-Depth 深度ボケ＆深度フォグ `apply_photo_relight_pass`（`Scene::photo_relight` / `EditCommand::SetPhotoRelight`）、およびノード合成空間への `CompositeNodeKind::ExrChannelExtract` / `CompositeNodeKind::Relight3D` ノード統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「💡 #72 OpenEXR 16-bit＆3D リライティング」タブ＆ノード合成空間 EXR/Relight3D ノード追加・インスペクタ、MCP `composite_exr_multichannel_and_relight` ツール（第 13 ドメイン `v130_cinema3d_vfx`・**全 112 MCP ツール / 13 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight`。
 
 ---
 

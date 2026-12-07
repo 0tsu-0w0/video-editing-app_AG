@@ -17,6 +17,7 @@ use crate::v90_panels::V90PanelsState;
 use crate::v100_panels::V100PanelsState;
 use crate::v110_panels::V110PanelsState;
 use crate::v120_panels::V120PanelsState;
+use crate::v130_panels::V130PanelsState;
 use egui::{Color32, Context, RichText, Ui};
 use std::collections::BTreeMap;
 use ve_core::{
@@ -421,6 +422,7 @@ impl V70StudioHubState {
         v100_panels: &mut V100PanelsState,
         v110_panels: &mut V110PanelsState,
         v120_panels: &mut V120PanelsState,
+        v130_panels: &mut V130PanelsState,
         outcome: &mut StudioHubFrameOutcome,
     ) {
         if !self.show_hub_window {
@@ -429,7 +431,7 @@ impl V70StudioHubState {
 
         let mut open = self.show_hub_window;
         let title = format!(
-            "🎛 Unified Studio Hub — {} (v12.0)",
+            "🎛 Unified Studio Hub — {} (v13.0)",
             self.active_hub.button_label(lang)
         );
         egui::Window::new(title)
@@ -658,6 +660,30 @@ impl V70StudioHubState {
                         }
                         "hub.vfx.typography_v2_repeater" => {
                             if v120_panels.ui_typography_v2_tab(ui, session, selected_item) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
+                        "hub.vfx.skinned_3d_char" => {
+                            if v130_panels.ui_skinned_3d_char_tab(ui, session, selected_item) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
+                        "hub.vfx.volumetric_shader_graph" => {
+                            if v130_panels.ui_volumetric_shader_graph_tab(ui, session) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
+                        "hub.vfx.voronoi_fracture_coupled" => {
+                            if v130_panels.ui_voronoi_fracture_tab(ui, session, selected_item) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
+                        "hub.vfx.exr_relight_3d" => {
+                            if v130_panels.ui_exr_relight_3d_tab(ui, session) {
                                 outcome.preview_dirty = true;
                                 outcome.clear_ram_preview = true;
                             }
@@ -1097,14 +1123,14 @@ impl V70StudioHubState {
 
         ui.separator();
         ui.collapsing(
-            "🚀 v12.0 WGSL コンピュート（HDR/PQ・ゼロコピー連結・360°・2D 流体）＆ 全 10 シェーダー Naga 検証",
+            "🚀 v13.0 WGSL コンピュート（ボリューメトリック/リライト・HDR/PQ・ゼロコピー連結・360°・2D 流体）＆ 全 11 シェーダー Naga 検証",
             |ui| {
                 static CACHED_CHECKS: std::sync::OnceLock<Vec<ve_render::WgslValidationSummary>> =
                     std::sync::OnceLock::new();
                 let checks = CACHED_CHECKS
                     .get_or_init(ve_render::validate_all_builtin_wgsl_shaders);
                 if ui
-                    .button("⚡ 全 10 WGSL シェーダー検証 ＋ 360° GPU/CPU ベンチ実行")
+                    .button("⚡ 全 11 WGSL シェーダー検証 ＋ 360° GPU/CPU ベンチ実行")
                     .clicked()
                 {
                     let rep = ve_render::benchmark_v100_gpu_or_cpu(640, 360);
@@ -1486,12 +1512,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn studio_hub_state_maps_all_six_hubs_and_108_mcp_tools() {
+    fn studio_hub_state_maps_all_six_hubs_and_112_mcp_tools() {
         let mut hub = V70StudioHubState::default();
         assert_eq!(hub.hub_active_tool.len(), 6);
         let total_mcp: usize = hub.mcp_catalog_cache.iter().map(|d| d.tool_count).sum();
-        assert_eq!(total_mcp, 108);
-        assert_eq!(hub.mcp_catalog_cache.len(), 12);
+        assert_eq!(total_mcp, 112);
+        assert_eq!(hub.mcp_catalog_cache.len(), 13);
 
         let catalog = studio_palette_catalog();
         for id in [
@@ -1503,10 +1529,14 @@ mod tests {
             "hub.color.power_window_warper",
             "hub.audio.pro_daw_eq_vocoder",
             "hub.vfx.typography_v2_repeater",
+            "hub.vfx.skinned_3d_char",
+            "hub.vfx.volumetric_shader_graph",
+            "hub.vfx.voronoi_fracture_coupled",
+            "hub.vfx.exr_relight_3d",
         ] {
             assert!(
                 catalog.iter().any(|e| e.id == id),
-                "missing v11.0/v12.0 palette entry: {id}"
+                "missing v11.0/v12.0/v13.0 palette entry: {id}"
             );
         }
 

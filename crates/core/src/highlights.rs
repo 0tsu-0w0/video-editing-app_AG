@@ -370,6 +370,10 @@ pub fn build_shorts_clip_scene_command(
         hdr_mastering: crate::v120_studio::HdrMasteringConfig::default(),
         pro_colorist: crate::v120_studio::ProColoristConfig::default(),
         pro_daw: crate::v120_studio::ProDawConfig::default(),
+        volumetric_vfx: crate::v130_cinema3d::VolumetricVfxConfig::default(),
+        visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig::default(),
+        fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
+        photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
         layers: new_layers,
     };
 

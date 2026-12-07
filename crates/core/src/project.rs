@@ -1066,6 +1066,14 @@ pub enum ItemKind {
     ClothSim {
         config: Box<crate::fluid_cloth::ClothSimConfig>,
     },
+    /// v13.0 #69: スケルタル 3D キャラクター（glTF / VRM スキニング LBS ＋ モーフターゲット表情制御）
+    SkinnedCharacter3D {
+        config: Box<crate::v130_cinema3d::SkinnedCharacter3DConfig>,
+    },
+    /// v13.0 #71: Voronoi 破砕（3D/2D 破壊シミュレーション＋流体連成剛体飛散）
+    VoronoiFracture {
+        config: Box<crate::v130_cinema3d::VoronoiFractureConfig>,
+    },
     Precomp {
         scene_id: SceneId,
     },
@@ -1966,6 +1974,18 @@ pub struct Scene {
     /// v12.0 #67: 統合プロ DAW ミキサー設定（8 バンド EQ・Phase Vocoder・サイドチェインコンプ）
     #[serde(default)]
     pub pro_daw: crate::v120_studio::ProDawConfig,
+    /// v13.0 #70: 3D ボリューメトリック VFX（レイマーチング霧・雲・レーザー光）設定
+    #[serde(default)]
+    pub volumetric_vfx: crate::v130_cinema3d::VolumetricVfxConfig,
+    /// v13.0 #70: ノードベース・ビジュアル WGSL シェーダーグラフ設定
+    #[serde(default)]
+    pub visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig,
+    /// v13.0 #71: #58 Navier-Stokes 流体 → 剛体/クロス/破砕連成物理設定
+    #[serde(default)]
+    pub fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig,
+    /// v13.0 #72: 深度/法線マップ駆動 3D リライティング ＆ OpenEXR 16-bit Multi-Channel 合成設定
+    #[serde(default)]
+    pub photo_relight: crate::v130_cinema3d::PhotoRelightConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -1999,6 +2019,10 @@ impl Scene {
             hdr_mastering: crate::v120_studio::HdrMasteringConfig::default(),
             pro_colorist: crate::v120_studio::ProColoristConfig::default(),
             pro_daw: crate::v120_studio::ProDawConfig::default(),
+            volumetric_vfx: crate::v130_cinema3d::VolumetricVfxConfig::default(),
+            visual_shader_graph: crate::v130_cinema3d::VisualShaderGraphConfig::default(),
+            fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
+            photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

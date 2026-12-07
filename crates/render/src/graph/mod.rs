@@ -517,6 +517,15 @@ impl RenderGraph {
                         config.width = (config.width * sx).max(32.0);
                         config.height = (config.height * sy).max(32.0);
                     }
+                    ItemKind::SkinnedCharacter3D { config } => {
+                        config.width = (config.width * sx).max(32.0);
+                        config.height = (config.height * sy).max(32.0);
+                    }
+                    ItemKind::VoronoiFracture { config } => {
+                        config.width = (config.width * sx).max(32.0);
+                        config.height = (config.height * sy).max(32.0);
+                        config.extrude_3d_depth *= uniform;
+                    }
                     ItemKind::Text { font_size, .. } => {
                         *font_size = (*font_size * uniform).max(4.0);
                         item.text_style.outline_width *= uniform;
@@ -802,6 +811,55 @@ impl RenderGraph {
             if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
                 passes.push(ve_core::PassTimingSample {
                     pass_name: "OpticalVFX".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v13.0 #70: 3D ボリューメトリック VFX（レイマーチング霧・積雲・レーザー光）
+        if scene.volumetric_vfx.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v130_render::apply_volumetric_vfx_pass(
+                &mut canvas,
+                &scene.volumetric_vfx,
+                time.as_seconds() as f32,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "VolumetricVFX".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v13.0 #70: ノードベース・ビジュアル WGSL シェーダーグラフ評価
+        if scene.visual_shader_graph.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v130_render::apply_visual_shader_graph_pass(
+                &mut canvas,
+                &scene.visual_shader_graph,
+                time.as_seconds() as f32,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "VisualShaderGraph".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v13.0 #72: 深度/法線マップ駆動 3D リライティング ＆ OpenEXR 16-bit Multi-Channel 合成
+        if scene.photo_relight.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            let base_dir = self.project_folder.as_ref().map(|f| f.root());
+            crate::v130_render::apply_photo_relight_pass(
+                &mut canvas,
+                &scene.photo_relight,
+                base_dir,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "PhotoRelight3D".into(),
                     duration_us: t0.elapsed().as_micros() as u64,
                 });
             }
@@ -1852,8 +1910,76 @@ impl RenderGraph {
             ItemKind::ClothSim { config } => {
                 let sw = (config.width * tf.scale_x).round().clamp(32.0, 2048.0) as u32;
                 let sh = (config.height * tf.scale_y).round().clamp(32.0, 2048.0) as u32;
+                let t_sec = local_time.as_seconds() as f32;
+                let coupled_cfg =
+                    if scene.fluid_coupling.enabled && scene.fluid_coupling.affect_cloth {
+                        let fluid_cfg = scene.layers.iter().flat_map(|l| l.items.iter()).find_map(
+                            |it| match &it.kind {
+                                ItemKind::FluidSim { config: fc }
+                                    if scene.fluid_coupling.fluid_source_item_id.is_none()
+                                        || scene.fluid_coupling.fluid_source_item_id
+                                            == Some(it.id) =>
+                                {
+                                    Some(fc.as_ref())
+                                }
+                                _ => None,
+                            },
+                        );
+                        fluid_cfg.map(|fc| {
+                            ve_core::couple_cloth_config_with_fluid(
+                                config,
+                                fc,
+                                &scene.fluid_coupling,
+                                t_sec,
+                            )
+                        })
+                    } else {
+                        None
+                    };
+                let effective = coupled_cfg.as_ref().unwrap_or(config.as_ref());
                 Some(crate::v100_render::render_cloth_sim_item(
+                    effective, t_sec, sw, sh,
+                ))
+            }
+            ItemKind::SkinnedCharacter3D { config } => {
+                let sw = (config.width * tf.scale_x).round().clamp(32.0, 2048.0) as u32;
+                let sh = (config.height * tf.scale_y).round().clamp(32.0, 2048.0) as u32;
+                let base_dir = self.project_folder.as_ref().map(|f| f.root());
+                Some(crate::v130_render::render_skinned_character_3d(
                     config,
+                    base_dir,
+                    &scene.camera.light,
+                    &scene.lighting_3d_adv,
+                    local_time.as_seconds() as f32,
+                    sw,
+                    sh,
+                ))
+            }
+            ItemKind::VoronoiFracture { config } => {
+                let sw = (config.width * tf.scale_x).round().clamp(32.0, 2048.0) as u32;
+                let sh = (config.height * tf.scale_y).round().clamp(32.0, 2048.0) as u32;
+                let fluid_cfg = if scene.fluid_coupling.enabled
+                    && scene.fluid_coupling.affect_fracture
+                {
+                    scene
+                        .layers
+                        .iter()
+                        .flat_map(|l| l.items.iter())
+                        .find_map(|it| match &it.kind {
+                            ItemKind::FluidSim { config: fc }
+                                if scene.fluid_coupling.fluid_source_item_id.is_none()
+                                    || scene.fluid_coupling.fluid_source_item_id == Some(it.id) =>
+                            {
+                                Some(fc.as_ref())
+                            }
+                            _ => None,
+                        })
+                } else {
+                    None
+                };
+                Some(crate::v130_render::render_voronoi_fracture_item(
+                    config,
+                    fluid_cfg,
                     local_time.as_seconds() as f32,
                     sw,
                     sh,

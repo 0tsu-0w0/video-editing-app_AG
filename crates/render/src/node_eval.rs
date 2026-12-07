@@ -234,6 +234,48 @@ pub fn evaluate_node_composite_graph(
                 pkt
             }
 
+            CompositeNodeKind::ExrChannelExtract { exr_path, channel } => {
+                let exr = exr_path
+                    .as_deref()
+                    .and_then(|p| std::fs::read(p).ok())
+                    .and_then(|b| ve_core::decode_openexr_half_multichannel(&b).ok())
+                    .unwrap_or_else(|| {
+                        ve_core::ExrMultiChannelFrame::synthetic_studio_sphere(
+                            width.clamp(16, 512),
+                            height.clamp(16, 512),
+                        )
+                    });
+                LayerRenderPacket {
+                    image: crate::v130_render::render_exr_channel_image(
+                        &exr, *channel, width, height,
+                    ),
+                    depth: 1000.0,
+                }
+            }
+
+            CompositeNodeKind::Relight3D {
+                light_x,
+                light_y,
+                light_z,
+                intensity,
+                color,
+                depth_focus_z,
+                bokeh_strength,
+            } => {
+                let mut pkt = upstream_packet(graph, &cache, nid, "in", width, height);
+                crate::v130_render::apply_relight_3d_node(
+                    &mut pkt.image,
+                    *light_x,
+                    *light_y,
+                    *light_z,
+                    *intensity,
+                    *color,
+                    *depth_focus_z,
+                    *bokeh_strength,
+                );
+                pkt
+            }
+
             CompositeNodeKind::Output => upstream_packet(graph, &cache, nid, "in", width, height),
         };
 
