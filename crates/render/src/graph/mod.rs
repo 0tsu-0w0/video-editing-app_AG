@@ -1109,6 +1109,66 @@ impl RenderGraph {
             }
         }
 
+        // v19.0 #93: Optical Flow 2.0 方向性モーションブラー＆動きベクトル HUD
+        if depth == 0 && scene.optical_flow_v2.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v190_render::apply_optical_flow_v2_pass(
+                &mut canvas,
+                &scene.optical_flow_v2,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "OpticalFlowV2".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v19.0 #94: バーチャルプロダクション ICVFX（LED ウォール視差錐台・モアレ低減）
+        if depth == 0 && scene.virtual_prod_icvfx.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v190_render::apply_icvfx_led_wall_pass(
+                &mut canvas,
+                &scene.virtual_prod_icvfx,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "VirtualProdIcvfx".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v19.0 #95: 決定論プロシージャル Foley 映像同期ストリップ HUD
+        if depth == 0 && scene.procedural_foley.enabled && scene.procedural_foley.show_foley_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v190_render::apply_procedural_foley_hud_pass(
+                &mut canvas,
+                &scene.procedural_foley,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ProceduralFoleyHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v19.0 #96: ゼロ知識 C2PA 風来歴証明（マークル検証クレストバッジ HUD）
+        if depth == 0 && scene.zk_provenance.enabled && scene.zk_provenance.show_provenance_badge {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v190_render::apply_zk_provenance_badge_pass(&mut canvas, &scene.zk_provenance);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ZkProvenanceBadge".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

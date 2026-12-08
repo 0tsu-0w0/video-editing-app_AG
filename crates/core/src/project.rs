@@ -2029,6 +2029,18 @@ pub struct Scene {
     /// v18.0 #92: 耐量子署名 ＆ 自己修復パリティ付き長期保存アーカイブ設定
     #[serde(default)]
     pub pq_archive: crate::v180_cinema_archive::PqArchiveConfig,
+    /// v19.0 #93: マルチスケール Optical Flow 2.0 ＆ 120fps/240fps リタイム設定
+    #[serde(default)]
+    pub optical_flow_v2: crate::v190_neural_icvfx::OpticalFlowV2Config,
+    /// v19.0 #94: バーチャルプロダクション ICVFX（LED ウォール視差錐台）設定
+    #[serde(default)]
+    pub virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig,
+    /// v19.0 #95: 決定論プロシージャル Foley ＆ 映像同期効果音設定
+    #[serde(default)]
+    pub procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig,
+    /// v19.0 #96: ゼロ知識 C2PA 風来歴証明（マークル木コミットメント）設定
+    #[serde(default)]
+    pub zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2080,6 +2092,10 @@ impl Scene {
             procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig::default(),
             cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig::default(),
             pq_archive: crate::v180_cinema_archive::PqArchiveConfig::default(),
+            optical_flow_v2: crate::v190_neural_icvfx::OpticalFlowV2Config::default(),
+            virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig::default(),
+            procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig::default(),
+            zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

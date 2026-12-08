@@ -258,6 +258,10 @@ pub fn build_reformatted_scene_command(
         procedural_world: src.procedural_world.clone(),
         cinema_mastering: src.cinema_mastering.clone(),
         pq_archive: src.pq_archive.clone(),
+        optical_flow_v2: src.optical_flow_v2.clone(),
+        virtual_prod_icvfx: src.virtual_prod_icvfx.clone(),
+        procedural_foley: src.procedural_foley.clone(),
+        zk_provenance: src.zk_provenance.clone(),
         layers: new_layers,
     };
 

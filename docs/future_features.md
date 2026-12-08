@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-07  
-> **v0.1〜v18.0 全 92/92 項目（100%）完全実装済み（全 136 MCP ツール / 18 ドメイン・全 16 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v0.1〜v17.0 の全機能に加え、最終マイルストーン **v18.0「Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive」（#89〜#92）— 自律マルチカム監督 AI＆感情曲線ペーシング最適化・日英プロンプト対応プロシージャル 3D 世界/気象/Boids 群衆ジェネレータ・SMPTE DCP ＆ IMF 劇場/配信マスタリング（CIE XYZ D65 12-bit・第 16 本目 WGSL シェーダー `DCP_XYZ_D65_12BIT_V180_WGSL`・CPL/PKL/ASSETMAP XML）・耐量子 WOTS+ (SHA-256) ハッシュベース署名＆GF(2^8) Reed-Solomon 自己修復パリティ 50 年長期アーカイブ** を完全実装し、**全 92 項目のロードマップを 100% 達成**しました！
+> **v0.1〜v19.0 累計 96/108 項目実装済み（全 140 MCP ツール / 19 ドメイン・全 17 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: 新ロードマップ **v19.0〜v22.0（#93〜#108）** へ拡張し、第 1 弾 **v19.0「Neural Optical Flow, Virtual Production & Generative Cinema Foundry」（#93〜#96）— マルチスケール双方向 Optical Flow 2.0＆120/240fps フレーム補間（第 17 本目 WGSL シェーダー `OPTICAL_FLOW_WARP_V190_WGSL`）・バーチャルプロダクション ICVFX（LED ウォール視差錐台＆モアレ低減＆Genlock 位相診断）・決定論プロシージャル Foley 48kHz 物理モデリング合成＆自動マーカー・ゼロ知識 C2PA 風来歴証明（SHA-256 マークル木コミットメント＆選択的開示検証）** を完全実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -29,8 +29,12 @@ flowchart LR
   V160["✅ v16.0 Cinema VFX Studio Pro\nローカルAIインペインティング＆ロト2.0・Deep合成(.vedeep)\n6DoF SLAMカメラ追跡・RAW/DNGデベイヤ(14 WGSL / 128 MCP)"]
   V170["✅ v17.0 Pro Broadcast & Cloud-Free Mesh\nNDI/ST2110互換LANバス(15 WGSL)・ライブ多言語字幕\nP2P E2EE同期＆音声通話・カラーパネル連携(132 MCP)"]
   V180["✅ v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界＆Boids群衆\nSMPTE DCP/IMF(16 WGSL)・耐量子WOTS+＆RSアーカイブ(136 MCP)"]
+  V190["✅ v19.0 Neural Optical Flow & ICVFX\nOptical Flow 2.0(17 WGSL)・ICVFX LEDウォール\nプロシージャルFoley・ZK C2PA来歴証明(140 MCP)"]
+  V200["🚧 v20.0 Neural Relight & 4DGS & Spatial Audio 2.0\n固有画像分解リライティング・4DGS彫刻\n物理音響レイトレーシングIR・一括QAオートパイロット"]
+  V210["📋 v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak QC"]
+  V220["📋 v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL完全統合"]
 
-  V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180
+  V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220
 ```
 
 | バージョン | テーマ | 含まれる項目 | ステータス |
@@ -61,6 +65,10 @@ flowchart LR
 | **v16.0** | Cinema VFX Studio Pro（ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM カメラ追跡＆AR オクルージョン・Camera RAW/DNG/ARRIRAW デベイヤ＆14 WGSL＆128 MCP） | **#81〜#84** | ✅ 完了 |
 | **v17.0** | Pro Broadcast, Live Motion & Cloud-Free Mesh（NDI/SMPTE ST 2110 互換 LAN 低遅延バス＆15 WGSL・ライブ字幕翻訳＆多言語焼込配信・P2P E2EE 素材同期＆カーソル通話・Euphonix/Tangent カラーパネル＆132 MCP） | **#85〜#88** | ✅ 完了 |
 | **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/Boids 群衆・SMPTE DCP/IMF マスタリング＆16 WGSL・耐量子 WOTS+＆GF(2^8) RS 50 年アーカイブ＆136 MCP） | **#89〜#92** | ✅ 完了 |
+| **v19.0** | Neural Optical Flow, Virtual Production & Generative Cinema Foundry（Optical Flow 2.0＆120/240fps 補間＆17 WGSL・ICVFX LED ウォール視差錐台・プロシージャル Foley 48kHz・ゼロ知識 C2PA 風来歴証明＆140 MCP） | **#93〜#96** | ✅ 完了 |
+| **v20.0** | Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（固有画像分解リライティング・4DGS 彫刻＆再生・物理音響レイトレーシング室内 IR＆ドップラー・一括 QA オートパイロット＆144 MCP） | **#97〜#100** | 🚧 計画中 |
+| **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | 📋 計画中 |
+| **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | 📋 計画中 |
 
 ---
 
@@ -647,7 +655,79 @@ flowchart LR
 ### 92. ~~耐量子署名 ＆ 自己修復パリティ付き長期保存アーカイブ~~ ✅ 実装済み（v18.0）
 - **実装内容**:
   - `ve-core` / `ve-render`: `PqArchiveConfig` / `PqSignatureScheme` / `ParityArchiveBundle`（`Scene::pq_archive` / `EditCommand::SetPqArchive`）、Pure-Rust ゼロ依存ポスト量子 Winternitz OTS+ (w=16, SHA-256 ハッシュチェーン＋チェックサム) 署名＆検証 `pq_wots_keygen_and_sign` / `pq_wots_verify`、Systematic Cauchy GF(2^8)（原始多項式 `0x11D`）Reed-Solomon 互換自己修復パリティ符号化＆任意シャード消失ガウス消去復元 `encode_gf256_rs_parity_archive` / `recover_gf256_rs_parity_archive`、50 年再現環境マニフェスト `build_50_year_repro_manifest_json`、および検証済みアーカイブシール HUD `apply_pq_archive_seal_hud_pass` を `RenderGraph` へ統合。
-  - `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 耐量子署名（WOTS+）＆ 自己修復パリティ（GF(2^8) RS）50 年アーカイブ (#92)」タブ、MCP `seal_and_recover_pq_parity_archive` ツール（第 18 ドメイン `v180_cinema_archive`・**全 136 MCP ツール / 18 ドメイン・全 92/92 項目 100% 達成**）、およびゴールデン視覚回帰テスト `golden_v180_director_world_dcp_and_pq_archive`。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 耐量子署名（WOTS+）＆ 自己修復パリティ（GF(2^8) RS）50 年アーカイブ (#92)」タブ、MCP `seal_and_recover_pq_parity_archive` ツール（第 18 ドメイン `v180_cinema_archive`・**全 136 MCP ツール / 18 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v180_director_world_dcp_and_pq_archive`。
+
+---
+
+## ✅ v19.0（実装済み）：Neural Optical Flow, Virtual Production & Generative Cinema Foundry（#93〜#96）
+
+### 93. ~~マルチスケール Optical Flow 2.0 ＆ 120fps/240fps フレーム補間・モーションブラー再合成~~ ✅ 実装済み（v19.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `OpticalFlowV2Config` / `OpticalFlowField2D` / `OpticalFlowRetimeReport`（`Scene::optical_flow_v2` / `EditCommand::SetOpticalFlowV2`）、マルチスケールピラミッド双方向 Horn-Schunck 密オプティカルフロー＆オクルージョン検出 `estimate_bidirectional_optical_flow`、任意時刻中間フレーム補間 `synthesize_interpolated_frame_rgba`、リタイム診断 `analyze_optical_flow_retime`、**第 17 本目の組み込み WGSL Compute シェーダー `OPTICAL_FLOW_WARP_V190_WGSL`**（全 17 本 Naga 静的検証済）、および方向性モーションブラー＆動きベクトル HUD `apply_optical_flow_v2_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌊 Optical Flow 2.0 ＆ 120/240fps フレーム補間・モーションブラー再合成 (#93)」タブ、MCP `analyze_optical_flow_v2_and_retime` ツール。
+
+### 94. ~~バーチャルプロダクション ICVFX（LED ウォール視差錐台・カメラトラッキング・モアレ低減）~~ ✅ 実装済み（v19.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `VirtualProdIcvfxConfig` / `LedWallGeometry`（円弧・フラット・270° ホースシュー・天井付 IBL）/ `IcvfxFrustumReport`（`Scene::virtual_prod_icvfx` / `EditCommand::SetVirtualProdIcvfx`）、6DoF カメラ視差錐台 UV 投影・ナイキストモアレ危険度・Genlock 位相診断 `compute_icvfx_frustum_projection`、およびインナー錐台モアレ低減ローパス＆アウター環境光ウォールパス `apply_icvfx_led_wall_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🎥 バーチャルプロダクション ICVFX（LED ウォール視差錐台・モアレ低減）(#94)」タブ、MCP `configure_virtual_production_icvfx` ツール。
+
+### 95. ~~決定論プロシージャル Foley ＆ 映像イベント同期効果音ジェネレータ（48kHz）~~ ✅ 実装済み（v19.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ProceduralFoleyConfig` / `FoleyEventKind`（足音・ウッシュ・シネマティックインパクト・雨環境音・クリック・ライザー）/ `FoleyEventCue`（`Scene::procedural_foley` / `EditCommand::SetProceduralFoley`）、決定論キュー配置 `plan_foley_cues_for_duration`、Pure-Rust 物理モデリング 48kHz ステレオ PCM＋Schroeder リバーブ合成 `synthesize_procedural_foley_stereo_pcm`、1-Undo タイムラインマーカー配置 `build_foley_markers_command`、および同期波形ストリップ HUD `apply_procedural_foley_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🔊 決定論プロシージャル Foley ＆ 映像同期効果音ジェネレータ (#95)」タブ、MCP `synthesize_procedural_foley_score` ツール。
+
+### 96. ~~ゼロ知識 C2PA 風来歴証明（マークル木コミットメント＆選択的開示検証）~~ ✅ 実装済み（v19.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ZkProvenanceConfig` / `ProvenanceClaimKind` / `ProvenanceEditStep` / `ZkMerkleDisclosureProof`（`Scene::zk_provenance` / `EditCommand::SetZkProvenance`）、ソルト付き SHA-256 コミットメント `commit_provenance_step`、マークル木包含証明生成＆改ざん検知検証 `build_zk_provenance_merkle_proof` / `verify_zk_provenance_proof`、秘匿パラメータ非露出 C2PA 互換 JSON マニフェスト `export_c2pa_compatible_manifest_json`、および検証済みクレストバッジ HUD `apply_zk_provenance_badge_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🔐 ゼロ知識 C2PA 風来歴証明（マークル木コミットメント＆選択的開示検証）(#96)」タブ、MCP `build_and_verify_zk_provenance` ツール（第 19 ドメイン `v190_neural_icvfx`・**全 140 MCP ツール / 19 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v190_optical_flow_icvfx_foley_and_zk_provenance`。
+
+---
+
+## 🚧 v20.0（計画中）：Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（#97〜#100）
+
+### 97. 固有画像分解（Albedo / Shading / Specular 分離）＆ 決定論 AI ポートレート再ライティング
+- **計画概要**: 単一フレームを Albedo・Shading・Specular 層へ Pure-Rust 決定論分解し、仮想 3 点照明・色温度・リムライトを後から再照明（第 18 WGSL シェーダー搭載）。
+
+### 98. 3D Gaussian Splatting インタラクティブ彫刻・色補正・時間変化 4DGS 再生エンジン
+- **計画概要**: 3DGS 点群に対する球形ブラシ彫刻・クロップ・球面調和色補正および時間キーフレーム変形による 4DGS ボリューメトリック動画再生。
+
+### 99. 物理音響レイトレーシング室内残響（3D 部屋ジオメトリ IR 生成 ＆ 動的ドップラー効果）
+- **計画概要**: 部屋の寸法・壁面吸音係数・リスナー/音源軌跡から Pure-Rust 鏡像法＋レイトレーシングでステレオ/バイノーラル IR を合成し、移動音源のドップラー変調を適用。
+
+### 100. マルチシーン・マルチ解像度 一括 QA オートパイロット（PSE 光過敏/黒味/音割れ/リップシンク自動修正）
+- **計画概要**: ITU-R BT.1702 光過敏性フラッシュ・無音/黒味・True Peak 超過・音ズレを一括スキャンし、1-Undo 修正コマンド群を自動生成（全 144 MCP ツール / 20 ドメイン）。
+
+---
+
+## 📋 v21.0（計画中）：Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（#101〜#104）
+
+### 101. 分散型 LAN マルチマシン GPU レンダーファブリック（自動ノード検出・フレームタイル分割・耐障害再割当）
+- **計画概要**: LAN 内複数ノードのハートビート＆性能スコアに応じて 4K/8K フレームをタイル分割スケジューリングし、ノード離脱時は自動再割当＆SHA-256 結合検証。
+
+### 102. リアルタイム AR ライブスタジオ（クロマキー不要セグメンテーション＋3D 仮想セット合成）
+- **計画概要**: リアルタイム人物前景分離＋スピル抑制＋仮想スタジオカメラ連動 3D セット合成および仮想モニター埋め込み（第 19 WGSL シェーダー）。
+
+### 103. 双方向 OSC / MIDI / DMX512 舞台照明 ＆ タイムコード（LTC / MTC）同期コントローラー
+- **計画概要**: タイムラインのビート・カラー・マーカーから DMX512 (Art-Net 互換) 照明フィクスチャ制御パケットおよび SMPTE LTC 音声タイムコード波形を双方向生成。
+
+### 104. プロフェッショナル QC スコープ群（CIE 1931 色度図・3D LUT キューブ可視化・オーディオ位相相関・4x True Peak）
+- **計画概要**: Rec.709 / P3 / Rec.2020 ガモット境界付き CIE 1931 xy 色度図、3D LUT 格子変形プレビュー、L/R リサージュ位相相関計、4x オーバーサンプリング True Peak メータ（全 148 MCP ツール / 21 ドメイン）。
+
+---
+
+## 📋 v22.0（計画中）：Autonomous Story Engine, OpenUSD Native & Studio OS Complete（#105〜#108）
+
+### 105. Pure-Rust OpenUSD（`.usda`）ネイティブシーングラフ相互運用 ＆ カメラ/ライト/アニメーション往復
+- **計画概要**: 外部 C++ SDK ゼロで OpenUSD ASCII (`.usda`) ステージの Xform / Camera / Mesh / DomeLight / TimeSamples を直接インポート＆エクスポート。
+
+### 106. マルチエピソード番組バイブル ＆ キャラクター/アセット一貫性自動検証 AI プロデューサー
+- **計画概要**: シリーズ全話のキャラクター配色・字幕スタイル・音量基準・アセット参照整合性を番組バイブル JSON に対して自動監査し差分修正を提案。
+
+### 107. 決定論バイナリ差分パッチ配信（`.vepatch`）＆ 大規模チーム向けブランチ/マージ競合ビジュアル解決
+- **計画概要**: プロジェクトおよびメディアマニフェストの最小差分パッチ（`.vepatch`・SHA-256 検証付き）生成・適用と、3-Way タイムライン競合のビジュアル解決 UI。
+
+### 108. Studio OS 統合診断コンソール・152 MCP ツール自己テスト ＆ 20 本内蔵 WGSL シェーダ完全統合スイート
+- **計画概要**: 全 20 本 WGSL シェーダー・全 152 MCP ツール / 22 ドメイン・全スキーマ世代・メモリ/SSIM/LUFS 品質ゲートを 1 クリック診断する統合 Studio OS ヘルスコンソール。
 
 ---
 

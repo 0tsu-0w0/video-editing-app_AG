@@ -1,5 +1,25 @@
 # Changelog
 
+## [19.0.0] - 2026-12-07
+
+新ロードマップ v19.0〜v22.0（#93〜#108）第 1 弾 **v19.0「Neural Optical Flow, Virtual Production & Generative Cinema Foundry」（#93〜#96）** を実装し、**ロードマップ累計 96/108 項目実装済・全 140 MCP ツール / 19 ドメイン・全 17 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #93 マルチスケール Optical Flow 2.0 ＆ 120/240fps フレーム補間・モーションブラー再合成
+* `ve-core` / `ve-render`: `v190_neural_icvfx` / `v190_render` モジュール — マルチスケールピラミッド双方向 Horn-Schunck 密オプティカルフロー＆オクルージョン検出 `estimate_bidirectional_optical_flow`、任意時刻中間フレーム補間 `synthesize_interpolated_frame_rgba`、リタイム診断 `analyze_optical_flow_retime`（`Scene::optical_flow_v2` / `EditCommand::SetOpticalFlowV2`）、**第 17 本目の組み込み WGSL シェーダー `OPTICAL_FLOW_WARP_V190_WGSL`**（全 17 本 Naga 静的検証済）、および方向性モーションブラー＆動きベクトル HUD パス `apply_optical_flow_v2_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌊 Optical Flow 2.0 ＆ 120/240fps フレーム補間・モーションブラー再合成 (#93)」タブ、MCP `analyze_optical_flow_v2_and_retime` ツールを追加
+
+### #94 バーチャルプロダクション ICVFX（LED ウォール視差錐台・モアレ低減・Genlock 診断）
+* `ve-core` / `ve-render`: `VirtualProdIcvfxConfig` / `LedWallGeometry`（`CurvedArc` / `FlatStudio` / `Wrap270Dome` / `CeilingAndWall`・`Scene::virtual_prod_icvfx` / `EditCommand::SetVirtualProdIcvfx`）、6DoF カメラ視差錐台 UV 投影＆ナイキストモアレ危険度・Genlock 位相診断 `compute_icvfx_frustum_projection`、およびインナー錐台モアレ低減ローパス＆アウター環境光ウォールパス `apply_icvfx_led_wall_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🎥 バーチャルプロダクション ICVFX（LED ウォール視差錐台・モアレ低減）(#94)」タブ、MCP `configure_virtual_production_icvfx` ツールを追加
+
+### #95 決定論プロシージャル Foley ＆ 映像イベント同期効果音ジェネレータ（48kHz）
+* `ve-core` / `ve-render`: `ProceduralFoleyConfig` / `FoleyEventKind`（足音・ウッシュ・シネマティックインパクト・雨環境音・クリック・ライザー・`Scene::procedural_foley` / `EditCommand::SetProceduralFoley`）、決定論キュー配置 `plan_foley_cues_for_duration`、Pure-Rust 物理モデリング 48kHz ステレオ PCM＋Schroeder リバーブ合成 `synthesize_procedural_foley_stereo_pcm`、1-Undo マーカー配置 `build_foley_markers_command`、および映像同期ストリップ HUD `apply_procedural_foley_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🔊 決定論プロシージャル Foley ＆ 映像同期効果音ジェネレータ (#95)」タブ、MCP `synthesize_procedural_foley_score` ツールを追加
+
+### #96 ゼロ知識 C2PA 風来歴証明（マークル木コミットメント＆選択的開示検証）
+* `ve-core` / `ve-render`: `ZkProvenanceConfig` / `ProvenanceClaimKind` / `ProvenanceEditStep`（`Scene::zk_provenance` / `EditCommand::SetZkProvenance`）、ソルト付き SHA-256 コミットメント `commit_provenance_step`、マークル木包含証明生成＆検証 `build_zk_provenance_merkle_proof` / `verify_zk_provenance_proof`、秘匿パラメータ非露出の C2PA 互換 JSON マニフェスト生成 `export_c2pa_compatible_manifest_json`、および検証済みクレストバッジ HUD `apply_zk_provenance_badge_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🔐 ゼロ知識 C2PA 風来歴証明（マークル木コミットメント＆選択的開示検証）(#96)」タブ、MCP `build_and_verify_zk_provenance` ツール（第 19 ドメイン `v190_neural_icvfx`・**全 140 MCP ツール / 19 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v190_optical_flow_icvfx_foley_and_zk_provenance` を追加
+
 ## [18.0.0] - 2026-12-07
 
 Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive 最終マイルストーン **v18.0（#89〜#92）** を実装し、**ロードマップ全 92/92 項目（100%）完全達成・全 136 MCP ツール / 18 ドメイン・全 16 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
