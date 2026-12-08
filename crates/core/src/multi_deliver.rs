@@ -254,6 +254,10 @@ pub fn build_reformatted_scene_command(
         live_multilingual_captions: src.live_multilingual_captions.clone(),
         p2p_mesh_collab: src.p2p_mesh_collab.clone(),
         color_panel_mapping: src.color_panel_mapping.clone(),
+        autonomous_director: src.autonomous_director.clone(),
+        procedural_world: src.procedural_world.clone(),
+        cinema_mastering: src.cinema_mastering.clone(),
+        pq_archive: src.pq_archive.clone(),
         layers: new_layers,
     };
 

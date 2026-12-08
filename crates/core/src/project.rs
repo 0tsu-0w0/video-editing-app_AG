@@ -2017,6 +2017,18 @@ pub struct Scene {
     /// v17.0 #88: Euphonix / Tangent 互換ハードウェアカラーパネルマッピング設定
     #[serde(default)]
     pub color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig,
+    /// v18.0 #89: 自律マルチカム監督 AI ＆ 感情曲線ペーシング最適化設定
+    #[serde(default)]
+    pub autonomous_director: crate::v180_cinema_archive::AutonomousDirectorConfig,
+    /// v18.0 #90: プロシージャル 3D 世界・気象・群衆ジェネレータ設定
+    #[serde(default)]
+    pub procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig,
+    /// v18.0 #91: SMPTE DCP ＆ IMF 劇場・配信マスタリングパッケージャー設定
+    #[serde(default)]
+    pub cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig,
+    /// v18.0 #92: 耐量子署名 ＆ 自己修復パリティ付き長期保存アーカイブ設定
+    #[serde(default)]
+    pub pq_archive: crate::v180_cinema_archive::PqArchiveConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2064,6 +2076,10 @@ impl Scene {
                 crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig::default(),
             p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig::default(),
             color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig::default(),
+            autonomous_director: crate::v180_cinema_archive::AutonomousDirectorConfig::default(),
+            procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig::default(),
+            cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig::default(),
+            pq_archive: crate::v180_cinema_archive::PqArchiveConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

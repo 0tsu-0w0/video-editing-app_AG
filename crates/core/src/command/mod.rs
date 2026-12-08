@@ -644,6 +644,22 @@ pub enum EditCommand {
     SetColorPanelMapping {
         color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig,
     },
+    /// v18.0 #89: アクティブシーンの自律マルチカム監督 AI ＆ 感情曲線ペーシング設定を更新する
+    SetAutonomousDirector {
+        autonomous_director: crate::v180_cinema_archive::AutonomousDirectorConfig,
+    },
+    /// v18.0 #90: アクティブシーンのプロシージャル 3D 世界・気象・群衆ジェネレータ設定を更新する
+    SetProceduralWorld {
+        procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig,
+    },
+    /// v18.0 #91: アクティブシーンの SMPTE DCP / IMF 劇場・配信マスタリング設定を更新する
+    SetCinemaMastering {
+        cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig,
+    },
+    /// v18.0 #92: アクティブシーンの耐量子署名＆自己修復パリティ長期アーカイブ設定を更新する
+    SetPqArchive {
+        pq_archive: crate::v180_cinema_archive::PqArchiveConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -776,6 +792,10 @@ impl EditCommand {
             Self::SetLiveMultilingualCaptions { .. } => "set_live_multilingual_captions",
             Self::SetP2pMeshCollab { .. } => "set_p2p_mesh_collab",
             Self::SetColorPanelMapping { .. } => "set_color_panel_mapping",
+            Self::SetAutonomousDirector { .. } => "set_autonomous_director",
+            Self::SetProceduralWorld { .. } => "set_procedural_world",
+            Self::SetCinemaMastering { .. } => "set_cinema_mastering",
+            Self::SetPqArchive { .. } => "set_pq_archive",
             Self::Batch { .. } => "batch_execute",
         }
     }

@@ -1,5 +1,25 @@
 # Changelog
 
+## [18.0.0] - 2026-12-07
+
+Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive 最終マイルストーン **v18.0（#89〜#92）** を実装し、**ロードマップ全 92/92 項目（100%）完全達成・全 136 MCP ツール / 18 ドメイン・全 16 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #89 自律マルチカム監督 AI ＆ 感情曲線ペーシング最適化
+* `ve-core` / `ve-render`: `v180_cinema_archive` / `v180_render` モジュール — 4 種演出アーク（`DramaticBuild` / `DocumentaryCalm` / `HighEnergyShorts` / `PodcastConversation`）の感情曲線（Valence / Arousal / Pacing BPM）＆自動マルチカム切替／ピーク B-Roll キューシート生成 `synthesize_emotion_curve_and_cues`・1-Undo マーカー一括配置 `build_autonomous_director_markers_command`（`Scene::autonomous_director` / `EditCommand::SetAutonomousDirector`）、および感情曲線スパークライン HUD `apply_autonomous_director_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「🎬 自律マルチカム監督 AI ＆ 感情曲線ペーシング最適化 (#89)」タブ、MCP `direct_autonomous_multicam_pacing` ツールを追加
+
+### #90 プロシージャル 3D 世界・気象・群衆ジェネレータ
+* `ve-core` / `ve-render`: 日英プロンプト解析 `parse_world_prompt_to_config`、4 種バイオーム（`AlpineMountains` / `CyberpunkMetropolis` / `DesertCanyon` / `OceanArchipelago`）＆ 4 種気象（`ClearSun` / `HeavyRain` / `BlizzardSnow` / `Thunderstorm`）、fBm フラクタル地形 `sample_procedural_fbm_height`、Craig Reynolds Boids 3 ルール群衆シミュレーション `simulate_crowd_boids_at_time`（`Scene::procedural_world` / `EditCommand::SetProceduralWorld`）、および透過背景プロシージャル合成パス `apply_procedural_world_background_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌍 プロシージャル 3D 世界・気象・群衆ジェネレータ (#90)」タブ、MCP `generate_procedural_3d_world_weather_crowd` ツールを追加
+
+### #91 SMPTE DCP ＆ IMF 劇場・配信マスタリングパッケージャー
+* `ve-core` / `ve-render`: `CinemaMasteringPackageConfig`（`SmpteDcp2k` / `SmpteDcp4k` / `SmpteImfApp2E`・`Scene::cinema_mastering` / `EditCommand::SetCinemaMastering`）、CIE 1931 XYZ D65 12-bit (2.6γ / DCI 48:52.37) 往復変換 `linear_srgb_to_xyz_d65_12bit` / `xyz_d65_12bit_to_linear_srgb`、SMPTE CPL/PKL/ASSETMAP XML 生成 `generate_smpte_cpl_xml` / `generate_smpte_pkl_xml` / `generate_smpte_assetmap_xml`、Dolby Atmos ADM 連携準拠監査 `audit_dcp_imf_compliance`、第 16 本目の組み込み WGSL シェーダー `DCP_XYZ_D65_12BIT_V180_WGSL`（全 16 本 Naga 静的検証済）、および DCI Scope ガイド＆XYZ12 プレビュー `apply_dcp_imf_mastering_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🎞 SMPTE DCP ＆ IMF 劇場・配信マスタリングパッケージャー (#91)」タブ、MCP `package_smpte_dcp_imf_master` ツールを追加
+
+### #92 耐量子署名 ＆ 自己修復パリティ付き長期保存アーカイブ
+* `ve-core` / `ve-render`: `PqArchiveConfig`（`Scene::pq_archive` / `EditCommand::SetPqArchive`）、Pure-Rust ゼロ依存ポスト量子 Winternitz OTS+ (w=16, SHA-256 ハッシュチェーン＋チェックサム) 署名＆検証 `pq_wots_keygen_and_sign` / `pq_wots_verify`、Systematic Cauchy GF(2^8)（原始多項式 `0x11D`）Reed-Solomon 互換自己修復パリティ符号化＆任意シャード消失ガウス消去復元 `encode_gf256_rs_parity_archive` / `recover_gf256_rs_parity_archive`、50 年再現環境マニフェスト `build_50_year_repro_manifest_json`、および検証済みアーカイブシール HUD `apply_pq_archive_seal_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 耐量子署名（WOTS+）＆ 自己修復パリティ（GF(2^8) RS）50 年アーカイブ (#92)」タブ、MCP `seal_and_recover_pq_parity_archive` ツール（第 18 ドメイン `v180_cinema_archive`・**全 136 MCP ツール / 18 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v180_director_world_dcp_and_pq_archive` を追加
+
 ## [17.0.0] - 2026-12-07
 
 Pro Broadcast, Live Motion & Cloud-Free Mesh マイルストーン **v17.0（#85〜#88）** を実装し、**ロードマップ累計 88/92 項目達成・全 132 MCP ツール / 17 ドメイン・全 15 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

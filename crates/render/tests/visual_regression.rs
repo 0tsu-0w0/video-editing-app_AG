@@ -977,9 +977,9 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
         "Profiler HUD overlay must visibly render onto frame when enabled"
     );
 
-    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 15 本 WGSL Naga 検証）
+    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 15);
+    assert_eq!(stats.validated_shader_count, 16);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 15);
+    assert_eq!(checks.len(), 16);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 15);
+    assert_eq!(checks.len(), 16);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 15);
+    assert_eq!(checks.len(), 16);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1380,9 +1380,9 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
         "3DGS scene must draw visible pixels: {visible}"
     );
 
-    // GPU Surface Present 決定論出力 & 15 本 WGSL 検証
+    // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 15);
+    assert_eq!(tel.validated_wgsl_count, 16);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 15);
+    assert_eq!(checks.len(), 16);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1567,8 +1567,90 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
     assert_eq!(unpacked.width, 320);
     assert_eq!(unpacked.height, 180);
 
-    // 全 15 本 WGSL 検証
+    // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 15);
+    assert_eq!(checks.len(), 16);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v180_director_world_dcp_and_pq_archive() {
+    let mut proj = Project::new(
+        "GoldenV180",
+        ProjectSettings {
+            width: 320,
+            height: 180,
+            ..ProjectSettings::default()
+        },
+    );
+    let scene_id = proj.active_scene_id;
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.layers[0].items.push(TimelineItem::new(
+            "CinemaTitle",
+            RationalTime::from_seconds(0.0),
+            RationalTime::from_seconds(8.0),
+            ItemKind::Text {
+                content: "AUTONOMOUS CINEMA OS v18.0".into(),
+                font_family: "sans-serif".into(),
+                font_size: 24.0,
+                color: ve_core::RgbaColor::WHITE,
+                animator: Default::default(),
+            },
+        ));
+        scene.procedural_world = ve_core::parse_world_prompt_to_config(
+            "cyberpunk neon city thunderstorm crowd",
+            &ve_core::ProceduralWorldConfig::default(),
+        );
+        scene.autonomous_director = ve_core::AutonomousDirectorConfig {
+            enabled: true,
+            show_director_hud: true,
+            ..Default::default()
+        };
+        scene.cinema_mastering = ve_core::CinemaMasteringPackageConfig {
+            enabled: true,
+            xyz_d65_12bit_enabled: true,
+            show_dcp_scope_hud: true,
+            ..Default::default()
+        };
+        scene.pq_archive = ve_core::PqArchiveConfig {
+            enabled: true,
+            last_verified_ok: true,
+            ..Default::default()
+        };
+    }
+
+    let t = RationalTime::from_seconds(1.2);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let (f1, rep1) = g1
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    let (f2, _) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    assert_eq!(f1.to_rgba8_srgb(), f2.to_rgba8_srgb());
+    for pass in [
+        "ProceduralWorld3D",
+        "AutonomousDirectorHud",
+        "DcpImfMastering",
+        "PqArchiveSealHud",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    // DCI XYZ D65 12-bit 往復確認
+    let xyz12 = ve_render::encode_linear_image_to_dcp_xyz12(&f1);
+    assert_eq!(xyz12.len(), 320 * 180);
+    let back = ve_render::decode_dcp_xyz12_to_linear_image(&xyz12, 320, 180);
+    assert_eq!(back.width, 320);
+
+    // 全 16 本 WGSL 検証
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 16);
     assert!(checks.iter().all(|c| c.valid));
 }
