@@ -1,5 +1,25 @@
 # Changelog
 
+## [22.0.0] - 2026-12-08
+
+**v22.0「Autonomous Story Engine, OpenUSD Native & Studio OS Complete」（#105〜#108）** を実装し、**ロードマップ全 108/108 項目（100%）完全達成・全 152 MCP ツール / 22 ドメイン・全 20 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #105 Pure-Rust OpenUSD（`.usda`）ネイティブシーングラフ相互運用 ＆ カメラ/ライト/アニメーション往復
+* `ve-core` / `ve-render`: `v220_usd_bible_os` / `v220_render` モジュール — `OpenUsdStageConfig` / `UsdPrimSpec` / `UsdPrimKind`（`Xform` / `Camera` / `Mesh` / `DomeLight`）/ `UsdTimeSample`（`Scene::openusd_stage` / `EditCommand::SetOpenUsdStage`）、外部 C++ SDK ゼロの `.usda` シリアライザ・パーサー＆往復一致検証 `export_openusd_usda` / `parse_openusd_usda` / `verify_openusd_usda_roundtrip`、および 3D ワイヤーフレーム＆TimeSamples 投影パス `apply_openusd_stage_wireframe_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌐 Pure-Rust OpenUSD（`.usda`）ネイティブシーングラフ (#105)」タブ、MCP `roundtrip_openusd_usda_stage` ツールを追加
+
+### #106 マルチエピソード番組バイブル ＆ キャラクター/アセット一貫性自動検証 AI プロデューサー
+* `ve-core` / `ve-render`: `SeriesBibleConfig` / `BibleCharacterRule` / `SeriesBibleAuditReport`（`Scene::series_bible` / `EditCommand::SetSeriesBible`）、全シーン音量・解像度・字幕長/フォント・キャラ配色・アセット参照整合性を自動監査する `audit_project_against_series_bible`、1-Undo 自動修正コマンド生成 `build_series_bible_autofix_command`、およびキャラカラーパレット＆一貫性 HUD `apply_series_bible_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「📘 マルチエピソード番組バイブル AI プロデューサー (#106)」タブ、MCP `audit_series_bible_consistency` ツールを追加
+
+### #107 決定論バイナリ差分パッチ配信（`.vepatch`）＆ 大規模チーム向けブランチ/マージ競合ビジュアル解決
+* `ve-core` / `ve-render`: `VepatchCollabConfig` / `ConflictResolutionStrategy` / `VepatchHeaderReport` / `ThreeWayMergeVisualReport`（`Scene::vepatch_collab` / `EditCommand::SetVepatchCollab`）、Magic `VEPATCH1`＋Base/Target SHA-256 厳格検証付き最小バイナリ差分パッチ生成・適用 `build_vepatch_binary` / `apply_vepatch_binary`、3-Way タイムライン競合解決 `resolve_three_way_timeline_conflicts`、およびブランチ差分 HUD `apply_vepatch_merge_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「🔀 決定論バイナリ差分パッチ（`.vepatch`）＆ 3-Way 競合解決 (#107)」タブ、MCP `build_apply_vepatch_and_merge_conflicts` ツールを追加
+
+### #108 Studio OS 統合診断コンソール・152 MCP ツール自己テスト ＆ 20 本内蔵 WGSL シェーダ完全統合スイート
+* `ve-core` / `ve-render`: `StudioOsDiagnosticConfig` / `StudioOsHealthReport`（`Scene::studio_os_diagnostic` / `EditCommand::SetStudioOsDiagnostic`）、統合ヘルス証明書算出 `evaluate_studio_os_health`、**第 20 本目の組み込み WGSL Compute シェーダー `STUDIO_OS_DIAGNOSTIC_V220_WGSL`**（全 20 本 Naga 静的検証済）、および SMPTE 参照バー付きヘルスコンソール HUD `apply_studio_os_health_console_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🏥 Studio OS 統合診断コンソール (#108)」タブ、MCP `run_studio_os_full_self_diagnostic` ツール（第 22 ドメイン `v220_usd_bible_os`・**全 152 MCP ツール / 22 ドメイン**・**108/108 完全達成**）、およびゴールデン視覚回帰テスト `golden_v220_openusd_bible_vepatch_and_studio_os_complete` を追加
+
 ## [21.0.0] - 2026-12-08
 
 **v21.0「Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0」（#101〜#104）** を実装し、**ロードマップ累計 104/108 項目達成・全 148 MCP ツール / 21 ドメイン・全 19 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

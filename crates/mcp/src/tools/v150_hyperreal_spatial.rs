@@ -298,8 +298,8 @@ fn handle_gpu_surface_present(session: &mut EditorSession, args: &Value) -> Resu
         "telemetry": telemetry,
         "wgsl_total": wgsl.len(),
         "wgsl_all_valid": wgsl.iter().all(|w| w.valid),
-        "version": "21.0.0",
-        "roadmap_completed": "104/108"
+        "version": "22.0.0",
+        "roadmap_completed": "108/108"
     }))
 }
 

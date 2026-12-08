@@ -270,6 +270,10 @@ pub fn build_reformatted_scene_command(
         ar_live_studio: src.ar_live_studio.clone(),
         stage_lighting_sync: src.stage_lighting_sync.clone(),
         pro_qc_scopes: src.pro_qc_scopes.clone(),
+        openusd_stage: src.openusd_stage.clone(),
+        series_bible: src.series_bible.clone(),
+        vepatch_collab: src.vepatch_collab.clone(),
+        studio_os_diagnostic: src.studio_os_diagnostic.clone(),
         layers: new_layers,
     };
 

@@ -708,6 +708,22 @@ pub enum EditCommand {
     SetProQcScopes {
         pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig,
     },
+    /// v22.0 #105: アクティブシーンの Pure-Rust OpenUSD (.usda) シーングラフ設定を更新する
+    SetOpenUsdStage {
+        openusd_stage: crate::v220_usd_bible_os::OpenUsdStageConfig,
+    },
+    /// v22.0 #106: アクティブシーンのマルチエピソード番組バイブル設定を更新する
+    SetSeriesBible {
+        series_bible: crate::v220_usd_bible_os::SeriesBibleConfig,
+    },
+    /// v22.0 #107: アクティブシーンの .vepatch 差分パッチ＆ブランチマージ設定を更新する
+    SetVepatchCollab {
+        vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig,
+    },
+    /// v22.0 #108: アクティブシーンの Studio OS 統合診断コンソール設定を更新する
+    SetStudioOsDiagnostic {
+        studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -856,6 +872,10 @@ impl EditCommand {
             Self::SetArLiveStudio { .. } => "set_ar_live_studio",
             Self::SetStageLightingSync { .. } => "set_stage_lighting_sync",
             Self::SetProQcScopes { .. } => "set_pro_qc_scopes",
+            Self::SetOpenUsdStage { .. } => "set_openusd_stage",
+            Self::SetSeriesBible { .. } => "set_series_bible",
+            Self::SetVepatchCollab { .. } => "set_vepatch_collab",
+            Self::SetStudioOsDiagnostic { .. } => "set_studio_os_diagnostic",
             Self::Batch { .. } => "batch_execute",
         }
     }

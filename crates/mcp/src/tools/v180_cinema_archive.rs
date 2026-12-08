@@ -222,8 +222,8 @@ fn call_direct_autonomous_multicam_pacing(
         "report": report,
         "cue_count": cfg.cue_sheet.len(),
         "markers_applied": apply_markers,
-        "version": "21.0.0",
-        "roadmap_completed": "104/108"
+        "version": "22.0.0",
+        "roadmap_completed": "108/108"
     }))
 }
 
@@ -277,8 +277,8 @@ fn call_generate_procedural_3d_world_weather_crowd(
         "world": cfg,
         "terrain_center_height": terrain_center_h,
         "simulated_boids_count": boids.len(),
-        "version": "21.0.0",
-        "roadmap_completed": "104/108"
+        "version": "22.0.0",
+        "roadmap_completed": "108/108"
     }))
 }
 
@@ -359,8 +359,8 @@ fn call_package_smpte_dcp_imf_master(
         "dcp_wgsl_valid": wgsl_ok,
         "total_builtin_wgsl_shaders": all_wgsl.len(),
         "all_wgsl_valid": all_wgsl.iter().all(|w| w.valid),
-        "version": "21.0.0",
-        "roadmap_completed": "104/108"
+        "version": "22.0.0",
+        "roadmap_completed": "108/108"
     }))
 }
 
@@ -437,7 +437,7 @@ fn call_seal_and_recover_pq_parity_archive(
         "rs_self_heal_bit_exact": rs_self_heal_ok,
         "retention_years": cfg.retention_years,
         "manifest_bytes": manifest.len(),
-        "version": "21.0.0",
-        "roadmap_completed": "104/108"
+        "version": "22.0.0",
+        "roadmap_completed": "108/108"
     }))
 }

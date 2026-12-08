@@ -1290,6 +1290,64 @@ impl RenderGraph {
             }
         }
 
+        // v22.0 #105: Pure-Rust OpenUSD (.usda) シーングラフ 3D ワイヤーフレーム投影
+        if depth == 0 && scene.openusd_stage.enabled && scene.openusd_stage.show_usd_wireframe_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v220_render::apply_openusd_stage_wireframe_pass(
+                &mut canvas,
+                &scene.openusd_stage,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "OpenUsdStageWireframe".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v22.0 #106: マルチエピソード番組バイブル一貫性 HUD
+        if depth == 0 && scene.series_bible.enabled && scene.series_bible.show_bible_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v220_render::apply_series_bible_hud_pass(&mut canvas, &scene.series_bible);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "SeriesBibleHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v22.0 #107: .vepatch 差分パッチ＆3-Way ブランチマージ HUD
+        if depth == 0 && scene.vepatch_collab.enabled && scene.vepatch_collab.show_diff_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v220_render::apply_vepatch_merge_hud_pass(&mut canvas, &scene.vepatch_collab);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "VepatchMergeHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v22.0 #108: Studio OS 統合診断コンソール HUD（全 20 WGSL・152 MCP・108/108 証明書）
+        if depth == 0
+            && scene.studio_os_diagnostic.enabled
+            && scene.studio_os_diagnostic.show_health_console_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v220_render::apply_studio_os_health_console_hud_pass(
+                &mut canvas,
+                &scene.studio_os_diagnostic,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "StudioOsHealthConsoleHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

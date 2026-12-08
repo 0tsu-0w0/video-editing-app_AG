@@ -50,7 +50,7 @@ impl Default for V110PanelsState {
     fn default() -> Self {
         Self {
             gpu_bench_result: None,
-            gpu_status: "VRAM 常駐 Ping-Pong WGSL Compute 連結グラフ（全 19 本組み込み WGSL・決定論 CPU フォールバック）".into(),
+            gpu_status: "VRAM 常駐 Ping-Pong WGSL Compute 連結グラフ（全 20 本組み込み WGSL・決定論 CPU フォールバック）".into(),
             adaptive_scale: AdaptiveScaleState::default(),
             prerender_plan: None,
             adaptive_status: "EMA ヒステリシス適応解像度（1/1→1/2→1/4・停止時 1/1 即復帰）＆複雑度ホットスポット事前レンダリング".into(),
