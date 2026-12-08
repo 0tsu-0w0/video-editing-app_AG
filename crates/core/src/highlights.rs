@@ -379,6 +379,11 @@ pub fn build_shorts_clip_scene_command(
         deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig::default(),
         slam_ar: crate::v160_cinema_vfx::Slam6DofConfig::default(),
         camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig::default(),
+        broadcast_bus: crate::v170_broadcast_mesh::BroadcastBusConfig::default(),
+        live_multilingual_captions:
+            crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig::default(),
+        p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig::default(),
+        color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig::default(),
         layers: new_layers,
     };
 

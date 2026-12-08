@@ -51,6 +51,7 @@ pub mod v130_cinema3d;
 pub mod v140_ecosystem;
 pub mod v150_hyperreal;
 pub mod v160_cinema_vfx;
+pub mod v170_broadcast_mesh;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -331,6 +332,23 @@ pub use v160_cinema_vfx::{
     evaluate_inpaint_mask_weight, evaluate_slam_pose_at_time, flatten_deep_pixel,
     generate_synthetic_bayer_raw, merge_deep_images, merge_deep_pixel_samples,
     parse_cinema_dng_raw, solve_slam_6dof_trajectory, split_overlapping_deep_sample,
+};
+pub use v170_broadcast_mesh::{
+    AssetChunkManifestEntry, BroadcastBusConfig, BroadcastBusTelemetry, BroadcastPacketHeader,
+    BroadcastPixelFormat, BroadcastPtpClock, BroadcastStreamDirection, BroadcastStreamEndpoint,
+    BroadcastTransportProtocol, ColorPanelBinding, ColorPanelControlKind, ColorPanelFeedback,
+    ColorPanelMappingConfig, ColorPanelPage, ColorPanelProtocol, ColorPanelSurfaceEvent,
+    GlossaryTerm, LiveCaptionLanguage, LiveCaptionSegment, LiveMultilingualCaptionConfig,
+    LiveSubtitleStreamTarget, MeshPeerPresence, MeshPeerRole, P2pMeshCollabConfig,
+    apply_color_panel_event_to_grade, build_color_panel_grade_command,
+    compute_broadcast_bus_telemetry, decode_broadcast_frame_packet,
+    decode_eucon_led_feedback_packet, decode_lan_voice_frame_mulaw, decrypt_e2ee_chunk,
+    derive_mesh_session_key, diff_missing_asset_chunks, encode_broadcast_frame_packet,
+    encode_eucon_led_feedback_packet, encode_lan_voice_frame_mulaw, encode_tangent_hub_xml_map,
+    encrypt_e2ee_chunk, evaluate_voice_vad_db, export_live_stream_webvtt,
+    generate_st2110_sdp_manifest, hmac_sha256, ingest_live_audio_chunk_caption,
+    resolve_active_caption_at_time, split_asset_to_sync_chunks, translate_live_caption_offline,
+    verify_broadcast_udp_loopback,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

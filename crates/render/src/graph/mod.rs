@@ -983,6 +983,73 @@ impl RenderGraph {
             }
         }
 
+        // v17.0 #86: ライブ字幕リアルタイム翻訳 ＆ 多言語同時焼込オーバーレイ
+        if depth == 0 && scene.live_multilingual_captions.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v170_render::apply_live_multilingual_caption_burnin_pass(
+                &mut canvas,
+                &scene.live_multilingual_captions,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "LiveMultilingualCaptions".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v17.0 #85: NDI / SMPTE ST 2110 LAN ブロードキャストバス モニター HUD
+        if depth == 0 && scene.broadcast_bus.enabled && scene.broadcast_bus.show_broadcast_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v170_render::apply_broadcast_bus_monitor_pass(
+                &mut canvas,
+                &scene.broadcast_bus,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "BroadcastBusHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v17.0 #87: P2P メッシュ共同編集者のライブカーソル＆通話発話リングオーバーレイ
+        if depth == 0 && scene.p2p_mesh_collab.enabled && scene.p2p_mesh_collab.show_peer_cursors {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v170_render::apply_p2p_mesh_peer_cursor_overlay_pass(
+                &mut canvas,
+                &scene.p2p_mesh_collab,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "P2pMeshPeerCursors".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v17.0 #88: Euphonix / Tangent カラーパネル 3-Way トラックボール偏向 HUD
+        if depth == 0
+            && scene.color_panel_mapping.enabled
+            && scene.color_panel_mapping.led_feedback_enabled
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v170_render::apply_color_panel_surface_hud_pass(
+                &mut canvas,
+                &scene.color_panel_mapping,
+                &scene.color_grade,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ColorPanelSurfaceHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

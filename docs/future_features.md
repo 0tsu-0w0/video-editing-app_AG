@@ -1,8 +1,8 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-07  
-> **v0.1〜v16.0 全 84/92 項目 実装済み（全 128 MCP ツール / 16 ドメイン・全 14 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v0.1〜v15.0 の全機能（コアエンジン・AviUtl2/AE 融合・3 空間 UI×6 スタジオ Hub＆`Ctrl+K`・GPU ゼロコピー＆直結スワップチェーン・並列フィルムストリップ＆4 段階波形ピラミッド・3DGS `.ply`/NeRF・Dolby Atmos ADM BWF・HDR10/HLG・プロ DAW・縦書きルビ・glTF/VRM スキニング・Voronoi 破砕・OpenEXR 16-bit・ブランドシステム・スウォーム学習・WASM v2・エンタープライズ回帰 CI＆WCAG AAA）に加え、**v16.0「Cinema VFX Studio Pro」（#81〜#84）— ローカル AI インペインティング（動画オブジェクト除去）＆トリマップ対応ロトマット 2.0・マルチレイヤー Deep Compositing（体積重なり厳密分割＆`.vedeep` 入出力）・6DoF SLAM カメラトラッキング＆地面平面/AR 深度オクルージョン合成・Camera RAW / CinemaDNG / ARRIRAW 互換 5×5 Malvar-He-Cutler デベイヤ（第 14 本目 WGSL シェーダー `RAW_DEBAYER_V160_WGSL`＆ACEScg ログ現像）** を完全実装しました。  
-> **v0.8〜v16.0 全 84 項目が完全実装済み**、**v17.0〜v18.0（#85〜#92）** を次期マイルストーンとして計画中です。
+> **v0.1〜v17.0 全 88/92 項目 実装済み（全 132 MCP ツール / 17 ドメイン・全 15 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v0.1〜v16.0 の全機能に加え、**v17.0「Pro Broadcast, Live Motion & Cloud-Free Mesh」（#85〜#88）— NDI / SMPTE ST 2110-20/30 互換 LAN 低遅延ビデオ＆オーディオバス（PTP IEEE 1588-2008・CRC-32 パケット・RFC 4566 SDP・第 15 本目 WGSL シェーダー `BROADCAST_YUV_PACK_V170_WGSL`）・ライブ字幕リアルタイム翻訳＆多言語同時焼込配信（オフライン用語集＆WebVTT）・クラウドレス P2P E2EE（ChaCha20+HMAC-SHA256）アセット差分同期＆ライブカーソル＆G.711 μ-law 音声通話・Euphonix / Tangent 互換ハードウェアカラーパネル双方向マッピング** を完全実装しました。  
+> **v0.8〜v17.0 全 88 項目が完全実装済み**、残る最終マイルストーン **v18.0（#89〜#92）** を次期計画中です。
 
 ## 全体マイルストーン俯瞰
 
@@ -28,7 +28,7 @@ flowchart LR
   V140["✅ v14.0 オープン制作OS＆スウォームAI\nブランドデザインシステム・スタイル学習120 MCP(14ドメイン)\nWASMプラグインv2・長期互換CI＆WCAG AAA(12 WGSL)"]
   V150["✅ v15.0 Hyper-Real GPU・3DGS・Atmos\nGPU直結スワップチェーン(13 WGSL)・並列フィルムストリップ/波形ピラミッド\n3DGS(.ply)/NeRF合成・Dolby Atmos ADM BWF(124 MCP)"]
   V160["✅ v16.0 Cinema VFX Studio Pro\nローカルAIインペインティング＆ロト2.0・Deep合成(.vedeep)\n6DoF SLAMカメラ追跡・RAW/DNGデベイヤ(14 WGSL / 128 MCP)"]
-  V170["🗺 v17.0 Pro Broadcast & Cloud-Free Mesh\nNDI/ST2110互換LANバス・ライブ多言語字幕\nP2P E2EE素材同期＆音声通話・カラーパネル連携"]
+  V170["✅ v17.0 Pro Broadcast & Cloud-Free Mesh\nNDI/ST2110互換LANバス(15 WGSL)・ライブ多言語字幕\nP2P E2EE同期＆音声通話・カラーパネル連携(132 MCP)"]
   V180["🗺 v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界生成\nSMPTE DCP/IMFマスタリング・耐量子署名アーカイブ"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180
@@ -60,7 +60,7 @@ flowchart LR
 | **v14.0** | Open Ecosystem, Autonomous Production Studio & Enterprise Scale（ブランドデザインシステム＆シリーズ同期・スタイル学習＆DSL/SSIM 視覚検証＆120 MCP・WASM v2 パッケージ管理・全互換回帰 CI＆WCAG AAA/CVD＆12 WGSL） | **#73〜#76** | ✅ 完了 |
 | **v15.0** | Hyper-Real GPU Engine, 3D Gaussian Splatting & Spatial Atmos Audio（GPU プレビュー直結スワップチェーン＆13 WGSL・並列フィルムストリップ＆4 段階波形ピラミッド・3DGS `.ply`/NeRF 合成・Dolby Atmos ADM BWF＆3D 空間音響＆124 MCP） | **#77〜#80** | ✅ 完了 |
 | **v16.0** | Cinema VFX Studio Pro（ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM カメラ追跡＆AR オクルージョン・Camera RAW/DNG/ARRIRAW デベイヤ＆14 WGSL＆128 MCP） | **#81〜#84** | ✅ 完了 |
-| **v17.0** | Pro Broadcast, Live Motion & Cloud-Free Mesh（NDI/SMPTE ST 2110 互換 LAN 低遅延バス・ライブ字幕翻訳＆多言語焼込配信・P2P E2EE 素材同期＆カーソル通話・Euphonix/Tangent ハードウェアカラーパネル） | **#85〜#88** | 🗺 計画中 |
+| **v17.0** | Pro Broadcast, Live Motion & Cloud-Free Mesh（NDI/SMPTE ST 2110 互換 LAN 低遅延バス＆15 WGSL・ライブ字幕翻訳＆多言語焼込配信・P2P E2EE 素材同期＆カーソル通話・Euphonix/Tangent カラーパネル＆132 MCP） | **#85〜#88** | ✅ 完了 |
 | **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/群衆生成・SMPTE DCP/IMF マスタリング・耐量子署名＆自己修復パリティアーカイブ） | **#89〜#92** | 🗺 計画中 |
 
 ---
@@ -604,19 +604,27 @@ flowchart LR
 
 ---
 
-## 🗺 v17.0（計画中）：Pro Broadcast, Live Motion & Cloud-Free Mesh（#85〜#88）
+## ✅ v17.0（実装済み）：Pro Broadcast, Live Motion & Cloud-Free Mesh（#85〜#88）
 
-### 85. NDI / SMPTE ST 2110 互換 LAN 低遅延ビデオ＆オーディオバス 🗺 計画中
-- LAN 内カメラ・スイッチャー・外部モニター間で非圧縮／軽量圧縮フレームと PTP タイムスタンプを UDP/TCP 低遅延送受信するブロードキャスト映像バス。
+### 85. ~~NDI / SMPTE ST 2110 互換 LAN 低遅延ビデオ＆オーディオバス~~ ✅ 実装済み（v17.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `BroadcastBusConfig` / `BroadcastPtpClock`（IEEE 1588-2008 PTP・90kHz RTP タイムスタンプ・`Scene::broadcast_bus` / `EditCommand::SetBroadcastBus`）、IEEE CRC-32 検証付きフレームパケット `encode_broadcast_frame_packet` / `decode_broadcast_frame_packet`・実 UDP ループバック検証 `verify_broadcast_udp_loopback`・RFC 4566 SMPTE ST 2110-20/30 SDP マニフェスト生成 `generate_st2110_sdp_manifest`、第 15 本目の組み込み WGSL Compute シェーダー `BROADCAST_YUV_PACK_V170_WGSL`（全 15 本 Naga 静的検証済）、CPU 決定論 UYVY422 パック往復 `pack_linear_frame_to_st2110_uyvy422` / `unpack_st2110_uyvy422_to_linear`、および放送セーフエリア／タリー／PTP HUD パス `apply_broadcast_bus_monitor_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「📡 NDI / SMPTE ST 2110 互換 LAN 低遅延ビデオ＆オーディオバス (#85)」タブ、MCP `configure_broadcast_lan_bus` ツール。
 
-### 86. ライブ字幕リアルタイム翻訳 ＆ 多言語同時焼込配信 🗺 計画中
-- 音声ストリームのチャンク逐次文字起こし・オフライン用語集／多言語切替、および配信先ごとに別言語字幕を同時出力するマルチストリーム字幕オーバーレイ。
+### 86. ~~ライブ字幕リアルタイム翻訳 ＆ 多言語同時焼込配信~~ ✅ 実装済み（v17.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `LiveMultilingualCaptionConfig` / `LiveSubtitleStreamTarget` / `GlossaryTerm`（`Scene::live_multilingual_captions` / `EditCommand::SetLiveMultilingualCaptions`）、オフライン用語集＋放送フレーズ辞書翻訳 `translate_live_caption_offline`・音声チャンク逐次取込 `ingest_live_audio_chunk_caption`・配信先別 WebVTT 出力 `export_live_stream_webvtt`、および単一／全言語同時焼込オーバーレイ `apply_live_multilingual_caption_burnin_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🌐 ライブ字幕リアルタイム翻訳＆多言語同時焼込配信 (#86)」タブ、MCP `stream_live_multilingual_captions` ツール。
 
-### 87. P2P E2EE アセット同期 ＆ ライブカーソル音声通話（クラウドレス協働）🗺 計画中
-- #32 CRDT を拡張し、プロジェクト素材・プロキシの差分チャンク E2EE P2P 同期、共同編集者のリアルタイムカーソル共有、および LAN 低遅延音声コールをサーバーレスで統合。
+### 87. ~~P2P E2EE アセット同期 ＆ ライブカーソル音声通話（クラウドレス協働）~~ ✅ 実装済み（v17.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `P2pMeshCollabConfig` / `MeshPeerPresence` / `AssetChunkManifestEntry`（`Scene::p2p_mesh_collab` / `EditCommand::SetP2pMeshCollab`）、Pure-Rust ゼロ依存 Encrypt-then-MAC E2EE（RFC 8439 ChaCha20＋RFC 2104 HMAC-SHA256 認証タグ定数時間検証）`derive_mesh_session_key` / `encrypt_e2ee_chunk` / `decrypt_e2ee_chunk`、SHA-256 コンテンツアドレス差分チャンク同期 `split_asset_to_sync_chunks` / `diff_missing_asset_chunks`、ITU-T G.711 μ-law LAN 音声フレーム＆VAD `encode_lan_voice_frame_mulaw` / `decode_lan_voice_frame_mulaw` / `evaluate_voice_vad_db`、およびピアライブカーソル＆通話発話リング描画 `apply_p2p_mesh_peer_cursor_overlay_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: AI & Collab Hub 内「🔐 P2P E2EE アセット差分同期＆ライブカーソル音声通話 (#87)」タブ、MCP `sync_p2p_e2ee_mesh_and_voice` ツール。
 
-### 88. Euphonix / Tangent 互換ハードウェアカラーパネルマッピング 🗺 計画中
-- 3-Way トラックボール・ダイヤル・トランスポートを備えた業務用カラーグレーディングサーフェスとの双方向プロトコル連携＆ユーザーカスタムページ割り当て。
+### 88. ~~Euphonix / Tangent 互換ハードウェアカラーパネルマッピング~~ ✅ 実装済み（v17.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ColorPanelMappingConfig` / `ColorPanelProtocol`（Tangent Hub / Euphonix EuCon / MIDI Trackball）/ `ColorPanelPage` / `ColorPanelSurfaceEvent`（`Scene::color_panel_mapping` / `EditCommand::SetColorPanelMapping`）、3-Way トラックボール＆リング＆ダイヤルの 1-Undo `SceneColorGrade` 変換 `apply_color_panel_event_to_grade` / `build_color_panel_grade_command`、Tangent Hub XML エクスポート `encode_tangent_hub_xml_map`、CRC-32 付き EuCon OLED/LED 返送パケット `encode_eucon_led_feedback_packet` / `decode_eucon_led_feedback_packet`、およびプレビュー 3-Way 偏向ゲージ HUD `apply_color_panel_surface_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「🎛 Euphonix / Tangent 互換ハードウェアカラーパネルマッピング (#88)」タブ、MCP `map_hardware_color_panel_surface` ツール（第 17 ドメイン `v170_broadcast_mesh`・**全 132 MCP ツール / 17 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v170_broadcast_live_caption_mesh_and_color_panel`。
 
 ---
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## [17.0.0] - 2026-12-07
+
+Pro Broadcast, Live Motion & Cloud-Free Mesh マイルストーン **v17.0（#85〜#88）** を実装し、**ロードマップ累計 88/92 項目達成・全 132 MCP ツール / 17 ドメイン・全 15 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #85 NDI / SMPTE ST 2110 互換 LAN 低遅延ビデオ＆オーディオバス
+* `ve-core` / `ve-render`: `v170_broadcast_mesh` / `v170_render` モジュール — `BroadcastBusConfig` / `BroadcastPtpClock`（IEEE 1588-2008 PTP＆90kHz RTP タイムスタンプ・`Scene::broadcast_bus` / `EditCommand::SetBroadcastBus`）、IEEE CRC-32 検証付きバイナリパケット `encode_broadcast_frame_packet` / `decode_broadcast_frame_packet`・実 UDP ループバック検証 `verify_broadcast_udp_loopback`・RFC 4566 SMPTE ST 2110-20/30 SDP マニフェスト生成 `generate_st2110_sdp_manifest`、第 15 本目の組み込み WGSL シェーダー `BROADCAST_YUV_PACK_V170_WGSL`（全 15 本 Naga 静的検証済）、CPU 決定論 UYVY422 パック往復 `pack_linear_frame_to_st2110_uyvy422` / `unpack_st2110_uyvy422_to_linear`、および放送セーフエリア／タリー／PTP HUD パス `apply_broadcast_bus_monitor_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📡 NDI / SMPTE ST 2110 互換 LAN 低遅延ビデオ＆オーディオバス (#85)」タブ、MCP `configure_broadcast_lan_bus` ツールを追加
+
+### #86 ライブ字幕リアルタイム翻訳 ＆ 多言語同時焼込配信
+* `ve-core` / `ve-render`: `LiveMultilingualCaptionConfig` / `LiveSubtitleStreamTarget` / `GlossaryTerm`（`Scene::live_multilingual_captions` / `EditCommand::SetLiveMultilingualCaptions`）、オフライン用語集＋放送辞書翻訳 `translate_live_caption_offline`・逐次取込 `ingest_live_audio_chunk_caption`・配信先別 WebVTT 出力 `export_live_stream_webvtt`、および単一／全言語同時焼込オーバーレイ `apply_live_multilingual_caption_burnin_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🌐 ライブ字幕リアルタイム翻訳＆多言語同時焼込配信 (#86)」タブ、MCP `stream_live_multilingual_captions` ツールを追加
+
+### #87 P2P E2EE アセット同期 ＆ ライブカーソル音声通話（クラウドレス協働）
+* `ve-core` / `ve-render`: `P2pMeshCollabConfig` / `MeshPeerPresence` / `AssetChunkManifestEntry`（`Scene::p2p_mesh_collab` / `EditCommand::SetP2pMeshCollab`）、Pure-Rust ゼロ依存 Encrypt-then-MAC E2EE（RFC 8439 ChaCha20＋RFC 2104 HMAC-SHA256 認証タグ定数時間検証）`derive_mesh_session_key` / `encrypt_e2ee_chunk` / `decrypt_e2ee_chunk`、SHA-256 コンテンツアドレス差分チャンク同期 `split_asset_to_sync_chunks` / `diff_missing_asset_chunks`、ITU-T G.711 μ-law LAN 音声フレーム＆VAD `encode_lan_voice_frame_mulaw` / `decode_lan_voice_frame_mulaw` / `evaluate_voice_vad_db`、およびピアライブカーソル＆通話発話リング描画 `apply_p2p_mesh_peer_cursor_overlay_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「🔐 P2P E2EE アセット差分同期＆ライブカーソル音声通話 (#87)」タブ、MCP `sync_p2p_e2ee_mesh_and_voice` ツールを追加
+
+### #88 Euphonix / Tangent 互換ハードウェアカラーパネルマッピング
+* `ve-core` / `ve-render`: `ColorPanelMappingConfig` / `ColorPanelProtocol`（Tangent Hub / Euphonix EuCon / MIDI Trackball）/ `ColorPanelPage` / `ColorPanelSurfaceEvent`（`Scene::color_panel_mapping` / `EditCommand::SetColorPanelMapping`）、3-Way トラックボール＆リング＆ダイヤルの 1-Undo `SceneColorGrade` 変換 `apply_color_panel_event_to_grade` / `build_color_panel_grade_command`、Tangent Hub XML エクスポート `encode_tangent_hub_xml_map`、CRC-32 付き EuCon OLED/LED 返送パケット `encode_eucon_led_feedback_packet` / `decode_eucon_led_feedback_packet`、およびプレビュー 3-Way 偏向ゲージ HUD `apply_color_panel_surface_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🎛 Euphonix / Tangent 互換ハードウェアカラーパネルマッピング (#88)」タブ、MCP `map_hardware_color_panel_surface` ツール（第 17 ドメイン `v170_broadcast_mesh`・**全 132 MCP ツール / 17 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v170_broadcast_live_caption_mesh_and_color_panel` を追加
+
 ## [16.0.0] - 2026-12-07
 
 Cinema VFX Studio Pro マイルストーン **v16.0（#81〜#84）** を実装し、**ロードマップ累計 84/92 項目達成・全 128 MCP ツール / 16 ドメイン・全 14 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

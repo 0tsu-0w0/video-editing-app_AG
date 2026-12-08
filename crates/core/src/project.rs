@@ -2005,6 +2005,18 @@ pub struct Scene {
     /// v16.0 #84: Camera RAW / CinemaDNG / ARRIRAW デベイヤ ＆ ログ現像設定
     #[serde(default)]
     pub camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig,
+    /// v17.0 #85: NDI / SMPTE ST 2110 互換 LAN 低遅延ビデオ＆オーディオバス設定
+    #[serde(default)]
+    pub broadcast_bus: crate::v170_broadcast_mesh::BroadcastBusConfig,
+    /// v17.0 #86: ライブ字幕リアルタイム翻訳 ＆ 多言語同時焼込配信設定
+    #[serde(default)]
+    pub live_multilingual_captions: crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig,
+    /// v17.0 #87: P2P E2EE アセット同期 ＆ ライブカーソル音声通話設定
+    #[serde(default)]
+    pub p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig,
+    /// v17.0 #88: Euphonix / Tangent 互換ハードウェアカラーパネルマッピング設定
+    #[serde(default)]
+    pub color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2047,6 +2059,11 @@ impl Scene {
             deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig::default(),
             slam_ar: crate::v160_cinema_vfx::Slam6DofConfig::default(),
             camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig::default(),
+            broadcast_bus: crate::v170_broadcast_mesh::BroadcastBusConfig::default(),
+            live_multilingual_captions:
+                crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig::default(),
+            p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig::default(),
+            color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

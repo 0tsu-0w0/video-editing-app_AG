@@ -296,6 +296,11 @@ pub(super) fn apply_command(
                 deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig::default(),
                 slam_ar: crate::v160_cinema_vfx::Slam6DofConfig::default(),
                 camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig::default(),
+                broadcast_bus: crate::v170_broadcast_mesh::BroadcastBusConfig::default(),
+                live_multilingual_captions:
+                    crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig::default(),
+                p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig::default(),
+                color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1727,6 +1732,52 @@ pub(super) fn apply_command(
             next.shadow_lift = next.shadow_lift.clamp(0.0, 1.0);
             next.chroma_denoise = next.chroma_denoise.clamp(0.0, 1.0);
             scene.camera_raw = next;
+            Ok(())
+        }
+        EditCommand::SetBroadcastBus { broadcast_bus } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = broadcast_bus.clone();
+            next.max_jitter_ms = next.max_jitter_ms.clamp(0.5, 100.0);
+            scene.broadcast_bus = next;
+            Ok(())
+        }
+        EditCommand::SetLiveMultilingualCaptions {
+            live_multilingual_captions,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = live_multilingual_captions.clone();
+            next.chunk_window_ms = next.chunk_window_ms.clamp(100, 5000);
+            if !next.targets.is_empty() && next.active_preview_stream_idx >= next.targets.len() {
+                next.active_preview_stream_idx = 0;
+            }
+            scene.live_multilingual_captions = next;
+            Ok(())
+        }
+        EditCommand::SetP2pMeshCollab { p2p_mesh_collab } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = p2p_mesh_collab.clone();
+            next.chunk_size_kb = next.chunk_size_kb.clamp(16, 4096);
+            next.voice_sample_rate_hz = next.voice_sample_rate_hz.clamp(8_000, 48_000);
+            next.voice_vad_threshold_db = next.voice_vad_threshold_db.clamp(-80.0, -6.0);
+            scene.p2p_mesh_collab = next;
+            Ok(())
+        }
+        EditCommand::SetColorPanelMapping {
+            color_panel_mapping,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = color_panel_mapping.clone();
+            next.ball_sensitivity = next.ball_sensitivity.clamp(0.02, 2.0);
+            next.ring_sensitivity = next.ring_sensitivity.clamp(0.02, 2.0);
+            scene.color_panel_mapping = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

@@ -1,4 +1,4 @@
-//! v7.0 #46〜v15.0 #77〜#80: ドメイン別に分割整理された内蔵 MCP ツール群（全 124 ツール / 15 ドメイン）
+//! v7.0 #46〜v17.0 #85〜#88: ドメイン別に分割整理された内蔵 MCP ツール群（全 132 ツール / 17 ドメイン）
 //!
 //! - `edit_nle`: タイムライン基本操作・マルチカム・テキスト編集・キネティック字幕・スピードランプ＆カット検出
 //! - `vfx_motion`: エフェクト・マスク・エクスプレッション・テンプレート・ノード合成・3D/glTF・物理・2D IK・チャート・VFX ペイント
@@ -16,6 +16,7 @@
 //! - `v140_ecosystem_enterprise`: ブランドデザインシステム/シリーズ管理・編集スタイル学習/DSL/視覚検証ループ・WASM v2 パッケージ管理・エンタープライズ互換回帰＆WCAG AAA
 //! - `v150_hyperreal_spatial`: GPU プレビュー直結スワップチェーン・並列フィルムストリップ/4段階波形ピラミッド・3DGS/NeRF 合成・Dolby Atmos ADM BWF 空間ミキサー
 //! - `v160_cinema_vfx_pro`: ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM＆AR オクルージョン・Camera RAW/CinemaDNG デベイヤ
+//! - `v170_broadcast_mesh`: NDI/SMPTE ST 2110 LAN バス・ライブ多言語字幕翻訳＆焼込・P2P E2EE 同期＆音声通話・Euphonix/Tangent カラーパネル連携
 
 mod ai_collab;
 mod audio_voice;
@@ -29,6 +30,7 @@ mod v130_cinema3d_vfx;
 mod v140_ecosystem_enterprise;
 mod v150_hyperreal_spatial;
 mod v160_cinema_vfx_pro;
+mod v170_broadcast_mesh;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -217,6 +219,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v160_cinema_vfx_pro::DOMAIN_LABEL,
             v160_cinema_vfx_pro::definitions(),
         ),
+        (
+            v170_broadcast_mesh::DOMAIN_ID,
+            v170_broadcast_mesh::DOMAIN_LABEL,
+            v170_broadcast_mesh::definitions(),
+        ),
     ];
 
     groups
@@ -233,9 +240,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 128 ツール / 16 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 132 ツール / 17 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(128);
+    let mut tools = Vec::with_capacity(132);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -252,6 +259,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v140_ecosystem_enterprise::definitions());
     tools.extend(v150_hyperreal_spatial::definitions());
     tools.extend(v160_cinema_vfx_pro::definitions());
+    tools.extend(v170_broadcast_mesh::definitions());
     Value::Array(tools)
 }
 
@@ -312,6 +320,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v160_cinema_vfx_pro::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v170_broadcast_mesh::try_call(&mut guard, fps, name, args) {
         return res;
     }
 
