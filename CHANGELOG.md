@@ -1,5 +1,25 @@
 # Changelog
 
+## [20.0.0] - 2026-12-08
+
+**v20.0「Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0」（#97〜#100）** を実装し、**ロードマップ累計 100/108 項目達成・全 144 MCP ツール / 20 ドメイン・全 18 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #97 固有画像分解（Albedo / Shading / Specular）＆ 決定論 AI ポートレート再ライティング
+* `ve-core` / `ve-render`: `v200_neural_relight_4dgs` / `v200_render` モジュール — 色度保存 5×5 固有画像分解 `decompose_intrinsic_luma_buffers`・色温度変換 `kelvin_to_linear_rgb`・4 種照明リグプリセット `lamps_for_relight_preset`（`Scene::neural_relight` / `EditCommand::SetNeuralRelight`）、**第 18 本目の組み込み WGSL シェーダー `INTRINSIC_RELIGHT_V200_WGSL`**（全 18 本 Naga 静的検証済）、および 3 分割固有層プレビュー対応再ライティングパス `apply_neural_relight_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「💡 固有画像分解＆AI ポートレート再ライティング (#97)」タブ、MCP `apply_intrinsic_neural_relighting` ツールを追加
+
+### #98 3D Gaussian Splatting インタラクティブ彫刻・SH 色補正・時間変化 4DGS 再生エンジン
+* `ve-core` / `ve-render`: `Volumetric4DgsConfig` / `SplatSculptStroke`（5 種非破壊ブラシ: 膨張/摘み/平滑/着色/球体クロップ）/ `FourDgsDeformMode`（4 種時間変形モード・`Scene::volumetric_4dgs` / `EditCommand::SetVolumetric4Dgs`）、決定論 Z ソート評価 `evaluate_4dgs_splats_at_time`、および 4DGS ボリューメトリック描画パス `apply_volumetric_4dgs_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🧊 3DGS/4DGS ボリューメトリック彫刻＆4D 再生 (#98)」タブ、MCP `sculpt_and_render_4dgs_volume` ツールを追加
+
+### #99 物理音響レイトレーシング室内残響（3D 鏡像 IR 生成 ＆ 動的ドップラー効果）
+* `ve-core` / `ve-render`: `AcousticRayRoomConfig` / `RoomMaterialPreset`（4 種壁面吸音マテリアル・`Scene::acoustic_ray_room` / `EditCommand::SetAcousticRayRoom`）、音速 343 m/s 物理ドップラー算出 `compute_doppler_pitch_ratio`、Allen-Berkley 3D 鏡像法による両耳 ITD/ILD ステレオ IR＆Sabine RT60 合成 `synthesize_room_raytraced_stereo_ir`、疎タップ IR 畳み込み `convolve_mono_with_stereo_ir_doppler`、および部屋マップ＆反射光線 HUD `apply_acoustic_ray_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🏛 物理音響レイトレーシング室内残響＆ドップラー (#99)」タブ、MCP `simulate_raytraced_room_acoustics_doppler` ツールを追加
+
+### #100 マルチシーン・マルチ解像度 一括 QA オートパイロット（PSE 光過敏/黒味/音割れ/リップシンク自動修正）
+* `ve-core` / `ve-render`: `QaAutopilotConfig` / `QaAutopilotReport`（`Scene::qa_autopilot` / `EditCommand::SetQaAutopilot`）、ITU-R BT.1702 光過敏フラッシュ・連続黒フレーム・True Peak クリッピング・EBU R37 リップシンクずれ・低コントラスト字幕の一括監査 `run_multiscene_qa_autopilot`、1-Undo 修正マーカー＆ラウドネス保護コマンド生成 `build_qa_autopilot_autofix_command`、および QA スコアゲージ HUD `apply_qa_autopilot_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🩺 マルチシーン一括 QA オートパイロット (#100)」タブ、MCP `run_multiscene_qa_autopilot_and_fix` ツール（第 20 ドメイン `v200_neural_relight_4dgs`・**全 144 MCP ツール / 20 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v200_relight_4dgs_acoustic_and_qa_autopilot` を追加
+
 ## [19.0.0] - 2026-12-07
 
 新ロードマップ v19.0〜v22.0（#93〜#108）第 1 弾 **v19.0「Neural Optical Flow, Virtual Production & Generative Cinema Foundry」（#93〜#96）** を実装し、**ロードマップ累計 96/108 項目実装済・全 140 MCP ツール / 19 ドメイン・全 17 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

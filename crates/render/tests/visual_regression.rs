@@ -979,7 +979,7 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
 
     // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 17);
+    assert_eq!(stats.validated_shader_count, 18);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1382,7 +1382,7 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
 
     // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 17);
+    assert_eq!(tel.validated_wgsl_count, 18);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1569,7 +1569,7 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
 
     // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1651,7 +1651,7 @@ fn golden_v180_director_world_dcp_and_pq_archive() {
 
     // 全 17 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1762,8 +1762,123 @@ fn golden_v190_optical_flow_icvfx_foley_and_zk_provenance() {
     assert_eq!(r.len(), 48_000);
     assert!(summary.peak_dbfs > -40.0);
 
-    // 全 17 本 WGSL 検証
+    // 全 18 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 17);
+    assert_eq!(checks.len(), 18);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v200_relight_4dgs_acoustic_and_qa_autopilot() {
+    let mut proj = Project::new(
+        "GoldenV200",
+        ProjectSettings {
+            width: 320,
+            height: 180,
+            ..ProjectSettings::default()
+        },
+    );
+    let scene_id = proj.active_scene_id;
+    let mut bus = ve_core::CommandBus::new();
+
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.layers[0].items.push(TimelineItem::new(
+            "PortraitSubject",
+            RationalTime::from_seconds(0.0),
+            RationalTime::from_seconds(4.0),
+            ItemKind::Shape {
+                shape: ShapeKind::Ellipse,
+                width: 140.0,
+                height: 140.0,
+                color: RgbaColor {
+                    r: 0.78,
+                    g: 0.54,
+                    b: 0.42,
+                    a: 1.0,
+                },
+            },
+        ));
+    }
+
+    let relight = ve_core::NeuralRelightConfig {
+        enabled: true,
+        preset: ve_core::RelightPreset::CyberpunkDualRim,
+        lamps: ve_core::lamps_for_relight_preset(ve_core::RelightPreset::CyberpunkDualRim),
+        ..Default::default()
+    };
+    let dgs = ve_core::Volumetric4DgsConfig {
+        enabled: true,
+        deform_mode: ve_core::FourDgsDeformMode::WaveRipple,
+        ..Default::default()
+    };
+    let room = ve_core::AcousticRayRoomConfig {
+        enabled: true,
+        ..Default::default()
+    };
+    let qa_report = ve_core::run_multiscene_qa_autopilot(
+        &proj,
+        &ve_core::QaAutopilotConfig::default(),
+        &[0.3, 0.35, 0.38, 0.4],
+        -1.5,
+        12.0,
+    );
+    assert!(qa_report.pse_bt1702_pass);
+    assert!(qa_report.true_peak_pass);
+    let qa_cfg = ve_core::QaAutopilotConfig {
+        enabled: true,
+        last_pass_score: qa_report.overall_score,
+        last_issue_count: qa_report.findings.len() as u32,
+        ..Default::default()
+    };
+
+    for cmd in [
+        ve_core::EditCommand::SetNeuralRelight {
+            neural_relight: relight,
+        },
+        ve_core::EditCommand::SetVolumetric4Dgs {
+            volumetric_4dgs: dgs,
+        },
+        ve_core::EditCommand::SetAcousticRayRoom {
+            acoustic_ray_room: room.clone(),
+        },
+        ve_core::EditCommand::SetQaAutopilot {
+            qa_autopilot: qa_cfg,
+        },
+    ] {
+        bus.execute(&mut proj, cmd, ve_core::CommandSource::Gui, None)
+            .unwrap();
+    }
+
+    let t = RationalTime::from_seconds(0.5);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let (f1, rep1) = g1
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    let (f2, _) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    assert_eq!(f1.to_rgba8_srgb(), f2.to_rgba8_srgb());
+    for pass in [
+        "NeuralRelight",
+        "Volumetric4Dgs",
+        "AcousticRayHud",
+        "QaAutopilotHud",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    let (ir_l, ir_r, ir_rep) = ve_core::synthesize_room_raytraced_stereo_ir(&room);
+    assert_eq!(ir_l.len(), ir_rep.ir_samples_per_ch);
+    assert_eq!(ir_r.len(), ir_rep.ir_samples_per_ch);
+    assert!(ir_rep.rt60_sabine_sec > 0.2);
+
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 18);
     assert!(checks.iter().all(|c| c.valid));
 }

@@ -392,6 +392,10 @@ pub fn build_shorts_clip_scene_command(
         virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig::default(),
         procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig::default(),
         zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig::default(),
+        neural_relight: crate::v200_neural_relight_4dgs::NeuralRelightConfig::default(),
+        volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig::default(),
+        acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig::default(),
+        qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig::default(),
         layers: new_layers,
     };
 

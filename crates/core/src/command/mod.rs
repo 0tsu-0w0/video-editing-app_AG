@@ -676,6 +676,22 @@ pub enum EditCommand {
     SetZkProvenance {
         zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig,
     },
+    /// v20.0 #97: アクティブシーンの固有画像分解＆再ライティング設定を更新する
+    SetNeuralRelight {
+        neural_relight: crate::v200_neural_relight_4dgs::NeuralRelightConfig,
+    },
+    /// v20.0 #98: アクティブシーンの 4DGS 彫刻＆ボリューメトリック再生設定を更新する
+    SetVolumetric4Dgs {
+        volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig,
+    },
+    /// v20.0 #99: アクティブシーンの物理音響レイトレーシング室内残響設定を更新する
+    SetAcousticRayRoom {
+        acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig,
+    },
+    /// v20.0 #100: アクティブシーンの一括 QA オートパイロット設定を更新する
+    SetQaAutopilot {
+        qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -816,6 +832,10 @@ impl EditCommand {
             Self::SetVirtualProdIcvfx { .. } => "set_virtual_prod_icvfx",
             Self::SetProceduralFoley { .. } => "set_procedural_foley",
             Self::SetZkProvenance { .. } => "set_zk_provenance",
+            Self::SetNeuralRelight { .. } => "set_neural_relight",
+            Self::SetVolumetric4Dgs { .. } => "set_volumetric_4dgs",
+            Self::SetAcousticRayRoom { .. } => "set_acoustic_ray_room",
+            Self::SetQaAutopilot { .. } => "set_qa_autopilot",
             Self::Batch { .. } => "batch_execute",
         }
     }

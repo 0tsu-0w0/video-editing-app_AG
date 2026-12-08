@@ -64,7 +64,7 @@ impl Default for V180PanelsState {
                 .into(),
             mastering_draft: CinemaMasteringPackageConfig::default(),
             cpl_preview: String::new(),
-            mastering_status: "SMPTE ST 429 DCP / ST 2067 IMF（CIE XYZ D65 12-bit ＆ 全 17 WGSL）"
+            mastering_status: "SMPTE ST 429 DCP / ST 2067 IMF（CIE XYZ D65 12-bit ＆ 全 18 WGSL）"
                 .into(),
             pq_draft: PqArchiveConfig::default(),
             pq_seed_input: "ve-studio-50yr-pq-seed-2026".into(),
@@ -337,7 +337,7 @@ impl V180PanelsState {
                 dirty = true;
             }
             if ui
-                .button("🧪 CPL/PKL/ASSETMAP 生成 ＆ 準拠監査 ＋ 全 17 WGSL 検証")
+                .button("🧪 CPL/PKL/ASSETMAP 生成 ＆ 準拠監査 ＋ 全 18 WGSL 検証")
                 .clicked()
             {
                 let cpl = generate_smpte_cpl_xml(&self.mastering_draft);

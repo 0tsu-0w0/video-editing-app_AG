@@ -3,7 +3,7 @@
 //! - **#81** `ui_inpaint_roto_matte2_tab`: ローカル AI インペインティング（動画オブジェクト除去）＆ ロトマット 2.0
 //! - **#82** `ui_deep_compositing_tab`: マルチレイヤー Deep Compositing（深度サンプル厳密分割＆`.vedeep` 検証）
 //! - **#83** `ui_slam_6dof_ar_tab`: 6DoF SLAM カメラトラッキング ＆ AR 深度オクルージョン合成
-//! - **#84** `ui_camera_raw_debayer_tab`: Camera RAW / CinemaDNG / ARRIRAW デベイヤ ＆ ログ現像（全 17 WGSL）
+//! - **#84** `ui_camera_raw_debayer_tab`: Camera RAW / CinemaDNG / ARRIRAW デベイヤ ＆ ログ現像（全 18 WGSL）
 
 use egui::{Color32, RichText, Ui};
 use std::path::PathBuf;
@@ -462,7 +462,7 @@ impl V160PanelsState {
             ui.label("CinemaDNG 検証出力先:");
             ui.text_edit_singleline(&mut self.dng_export_path);
             if ui
-                .button("🧪 CinemaDNG 書出・デベイヤ ＆ 全 17 WGSL 検証")
+                .button("🧪 CinemaDNG 書出・デベイヤ ＆ 全 18 WGSL 検証")
                 .clicked()
             {
                 let raw = generate_synthetic_bayer_raw(64, 36, cfg.bayer_pattern, cfg.bit_depth);

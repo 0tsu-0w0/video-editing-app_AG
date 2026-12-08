@@ -1169,6 +1169,65 @@ impl RenderGraph {
             }
         }
 
+        // v20.0 #97: 固有画像分解＆決定論 3 点ポートレート再ライティング
+        if depth == 0 && scene.neural_relight.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v200_render::apply_neural_relight_pass(&mut canvas, &scene.neural_relight);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "NeuralRelight".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v20.0 #98: 3DGS/4DGS ボリューメトリック彫刻＆時間変形再生パス
+        if depth == 0 && scene.volumetric_4dgs.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v200_render::apply_volumetric_4dgs_pass(
+                &mut canvas,
+                &scene.volumetric_4dgs,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "Volumetric4Dgs".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v20.0 #99: 物理音響レイトレーシング室内残響＆ドップラー HUD
+        if depth == 0
+            && scene.acoustic_ray_room.enabled
+            && scene.acoustic_ray_room.show_acoustic_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v200_render::apply_acoustic_ray_hud_pass(
+                &mut canvas,
+                &scene.acoustic_ray_room,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "AcousticRayHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v20.0 #100: マルチシーン一括 QA オートパイロット HUD
+        if depth == 0 && scene.qa_autopilot.enabled && scene.qa_autopilot.show_qa_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v200_render::apply_qa_autopilot_hud_pass(&mut canvas, &scene.qa_autopilot);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "QaAutopilotHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

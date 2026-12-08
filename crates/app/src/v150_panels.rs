@@ -71,7 +71,7 @@ impl Default for V150PanelsState {
             bench_preset: 1,
             last_pacing: None,
             surface_status:
-                "Rgba16Float ゼロコピー直結スワップチェーンと全 17 本組み込み WGSL を検証できます"
+                "Rgba16Float ゼロコピー直結スワップチェーンと全 18 本組み込み WGSL を検証できます"
                     .into(),
             last_filmstrip: Vec::new(),
             last_waveform: None,
@@ -109,7 +109,7 @@ impl V150PanelsState {
         let mut dirty = false;
         ui.heading("⚡ GPU プレビュー直結スワップチェーン最適化 (#77)");
         ui.weak(
-            "CPU リードバックを撤廃する Direct Zero-Copy Surface Present（Rgba16Float / HDR10 PQ / Mailbox VSync）と全 17 本組み込み WGSL を制御します。",
+            "CPU リードバックを撤廃する Direct Zero-Copy Surface Present（Rgba16Float / HDR10 PQ / Mailbox VSync）と全 18 本組み込み WGSL を制御します。",
         );
         ui.separator();
 
@@ -186,7 +186,7 @@ impl V150PanelsState {
                 }
             }
             if ui
-                .button("🚀 ペーシング実測 ＆ 全 17 WGSL Naga 検証")
+                .button("🚀 ペーシング実測 ＆ 全 18 WGSL Naga 検証")
                 .clicked()
             {
                 let (bw, bh) = match self.bench_preset {
