@@ -50,6 +50,7 @@ pub mod v120_studio;
 pub mod v130_cinema3d;
 pub mod v140_ecosystem;
 pub mod v150_hyperreal;
+pub mod v160_cinema_vfx;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -319,6 +320,17 @@ pub use v150_hyperreal::{
     encode_3dgs_ply_ascii, encode_adm_bwf_wav, evaluate_atmos_object_position, generate_adm_xml,
     generate_procedural_3dgs_splats, inspect_adm_bwf_wav, parse_3dgs_ply, plan_filmstrip_jobs,
     resolve_gaussian_splats,
+};
+pub use v160_cinema_vfx::{
+    AiInpaintRoto2Config, BayerPattern, CameraRawDevelopConfig, CameraRawProfile,
+    DeepCompositingConfig, DeepImage, DeepMergeMode, DeepSample, InpaintMethod, InpaintRegion2D,
+    RawBayerFrame, RotoMatte2Config, Slam6DofConfig, SlamCameraModel, SlamGroundPlane,
+    SlamKeyframe6Dof, SlamSolveReport, SlamSparsePoint3D, build_slam_camera_bake_command,
+    compute_wb_kelvin_multipliers, debayer_bayer_malvar_he_cutler, decode_deep_image_bytes,
+    encode_cinema_dng_raw, encode_deep_image_bytes, estimate_roto_matte2_alpha,
+    evaluate_inpaint_mask_weight, evaluate_slam_pose_at_time, flatten_deep_pixel,
+    generate_synthetic_bayer_raw, merge_deep_images, merge_deep_pixel_samples,
+    parse_cinema_dng_raw, solve_slam_6dof_trajectory, split_overlapping_deep_sample,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

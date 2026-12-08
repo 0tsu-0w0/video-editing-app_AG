@@ -1993,6 +1993,18 @@ pub struct Scene {
     /// v15.0 #80: Dolby Atmos 互換 ADM BWF ＆ 3D オブジェクト空間音響設定
     #[serde(default)]
     pub spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig,
+    /// v16.0 #81: ローカル AI インペインティング（動画オブジェクト除去）＆ ロトマット 2.0 設定
+    #[serde(default)]
+    pub vfx_inpaint_roto2: crate::v160_cinema_vfx::AiInpaintRoto2Config,
+    /// v16.0 #82: マルチレイヤー Deep Compositing（深度サンプル合成）設定
+    #[serde(default)]
+    pub deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig,
+    /// v16.0 #83: 6DoF SLAM カメラトラッキング ＆ AR オクルージョン合成設定
+    #[serde(default)]
+    pub slam_ar: crate::v160_cinema_vfx::Slam6DofConfig,
+    /// v16.0 #84: Camera RAW / CinemaDNG / ARRIRAW デベイヤ ＆ ログ現像設定
+    #[serde(default)]
+    pub camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2031,6 +2043,10 @@ impl Scene {
             fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
             photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
             spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig::default(),
+            vfx_inpaint_roto2: crate::v160_cinema_vfx::AiInpaintRoto2Config::default(),
+            deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig::default(),
+            slam_ar: crate::v160_cinema_vfx::Slam6DofConfig::default(),
+            camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

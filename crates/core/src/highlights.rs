@@ -375,6 +375,10 @@ pub fn build_shorts_clip_scene_command(
         fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
         photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
         spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig::default(),
+        vfx_inpaint_roto2: crate::v160_cinema_vfx::AiInpaintRoto2Config::default(),
+        deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig::default(),
+        slam_ar: crate::v160_cinema_vfx::Slam6DofConfig::default(),
+        camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig::default(),
         layers: new_layers,
     };
 

@@ -926,6 +926,63 @@ impl RenderGraph {
             }
         }
 
+        // v16.0 #84: Camera RAW / CinemaDNG / ARRIRAW 非破壊現像パイプライン
+        if depth == 0 && scene.camera_raw.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v160_render::apply_camera_raw_develop_pass(&mut canvas, &scene.camera_raw);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "CameraRawDevelop".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v16.0 #81: ローカル AI インペインティング（オブジェクト除去）＆ ロトマット 2.0
+        if depth == 0
+            && (scene.vfx_inpaint_roto2.enabled || scene.vfx_inpaint_roto2.roto_matte2.enabled)
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v160_render::apply_inpaint_and_roto_matte_2_pass(
+                &mut canvas,
+                &scene.vfx_inpaint_roto2,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "InpaintRotoMatte2".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v16.0 #82: マルチレイヤー Deep Compositing（深度サンプル合成）
+        if depth == 0 && scene.deep_compositing.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v160_render::apply_deep_compositing_pass(&mut canvas, &scene.deep_compositing);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "DeepCompositing".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v16.0 #83: 6DoF SLAM カメラトラッキング ＆ AR オクルージョン合成
+        if depth == 0 && scene.slam_ar.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v160_render::apply_slam_ar_occlusion_pass(
+                &mut canvas,
+                &scene.slam_ar,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "Slam6DofAr".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

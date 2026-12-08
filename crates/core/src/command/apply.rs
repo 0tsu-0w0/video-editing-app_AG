@@ -292,6 +292,10 @@ pub(super) fn apply_command(
                 fluid_coupling: crate::v130_cinema3d::FluidCouplingConfig::default(),
                 photo_relight: crate::v130_cinema3d::PhotoRelightConfig::default(),
                 spatial_atmos: crate::v150_hyperreal::SpatialAtmosConfig::default(),
+                vfx_inpaint_roto2: crate::v160_cinema_vfx::AiInpaintRoto2Config::default(),
+                deep_compositing: crate::v160_cinema_vfx::DeepCompositingConfig::default(),
+                slam_ar: crate::v160_cinema_vfx::Slam6DofConfig::default(),
+                camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1677,6 +1681,52 @@ pub(super) fn apply_command(
                 next.objects.truncate(16);
             }
             scene.spatial_atmos = next;
+            Ok(())
+        }
+        EditCommand::SetInpaintRoto2 { vfx_inpaint_roto2 } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = vfx_inpaint_roto2.clone();
+            next.search_radius_px = next.search_radius_px.clamp(4, 64);
+            next.patch_size = next.patch_size.clamp(3, 15);
+            next.temporal_blend = next.temporal_blend.clamp(0.0, 1.0);
+            scene.vfx_inpaint_roto2 = next;
+            Ok(())
+        }
+        EditCommand::SetDeepCompositing { deep_compositing } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = deep_compositing.clone();
+            next.max_samples_per_pixel = next.max_samples_per_pixel.clamp(1, 32);
+            next.fog_density = next.fog_density.clamp(0.0, 1.0);
+            scene.deep_compositing = next;
+            Ok(())
+        }
+        EditCommand::SetSlam6Dof { slam_ar } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = slam_ar.clone();
+            next.camera_model.focal_length_mm = next.camera_model.focal_length_mm.clamp(8.0, 300.0);
+            next.occlusion_depth_bias = next.occlusion_depth_bias.clamp(-1.0, 2.0);
+            scene.slam_ar = next;
+            Ok(())
+        }
+        EditCommand::SetCameraRawDevelop { camera_raw } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = camera_raw.clone();
+            next.bit_depth = next.bit_depth.clamp(10, 16);
+            next.white_balance_kelvin = next.white_balance_kelvin.clamp(2000.0, 12000.0);
+            next.tint = next.tint.clamp(-1.0, 1.0);
+            next.exposure_ev = next.exposure_ev.clamp(-4.0, 4.0);
+            next.highlight_recovery = next.highlight_recovery.clamp(0.0, 1.0);
+            next.shadow_lift = next.shadow_lift.clamp(0.0, 1.0);
+            next.chroma_denoise = next.chroma_denoise.clamp(0.0, 1.0);
+            scene.camera_raw = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

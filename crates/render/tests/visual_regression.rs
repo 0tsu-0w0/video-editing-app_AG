@@ -977,9 +977,9 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
         "Profiler HUD overlay must visibly render onto frame when enabled"
     );
 
-    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 13 本 WGSL Naga 検証）
+    // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 14 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 13);
+    assert_eq!(stats.validated_shader_count, 14);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 13);
+    assert_eq!(checks.len(), 14);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 13);
+    assert_eq!(checks.len(), 14);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 13);
+    assert_eq!(checks.len(), 14);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1380,9 +1380,9 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
         "3DGS scene must draw visible pixels: {visible}"
     );
 
-    // GPU Surface Present 決定論出力 & 13 本 WGSL 検証
+    // GPU Surface Present 決定論出力 & 14 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 13);
+    assert_eq!(tel.validated_wgsl_count, 14);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1413,4 +1413,74 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
     let wav = ve_core::encode_adm_bwf_wav(&atmos, chs, &pcm).unwrap();
     let summary = ve_core::inspect_adm_bwf_wav(&wav).unwrap();
     assert!(summary.valid_riff_wave && summary.has_bext && summary.has_axml && summary.has_chna);
+}
+
+#[test]
+fn golden_v160_inpaint_deep_slam_and_camera_raw() {
+    let mut proj = Project::new(
+        "GoldenV160",
+        ProjectSettings {
+            width: 240,
+            height: 136,
+            ..ProjectSettings::default()
+        },
+    );
+    let scene_id = proj.active_scene_id;
+    let fps = proj.settings.fps;
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.layers[0].items.push(TimelineItem::new(
+            "HeroPlate",
+            RationalTime::from_seconds(0.0),
+            RationalTime::from_seconds(4.0),
+            ItemKind::GaussianSplat3D {
+                config: Box::new(ve_core::GaussianSplat3DConfig::from_preset(
+                    ve_core::GaussianSplatPreset::StudioTurntableGem,
+                )),
+            },
+        ));
+        scene.camera_raw = ve_core::CameraRawDevelopConfig {
+            enabled: true,
+            exposure_ev: 0.35,
+            white_balance_kelvin: 6200.0,
+            ..Default::default()
+        };
+        scene.vfx_inpaint_roto2 = ve_core::AiInpaintRoto2Config {
+            enabled: true,
+            ..Default::default()
+        };
+        scene.deep_compositing = ve_core::DeepCompositingConfig {
+            enabled: true,
+            ..Default::default()
+        };
+        ve_core::solve_slam_6dof_trajectory(18, fps, &mut scene.slam_ar);
+    }
+
+    let t = RationalTime::from_seconds(0.4);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let (f1, rep1) = g1
+        .render_project_scene_profiled(&proj, scene_id, t, 240, 136, false, 1)
+        .unwrap();
+    let (f2, _) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 240, 136, false, 1)
+        .unwrap();
+    assert_eq!(f1.to_rgba8_srgb(), f2.to_rgba8_srgb());
+    for pass in [
+        "CameraRawDevelop",
+        "InpaintRotoMatte2",
+        "DeepCompositing",
+        "Slam6DofAr",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    // 全 14 本 WGSL 検証
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 14);
+    assert!(checks.iter().all(|c| c.valid));
 }

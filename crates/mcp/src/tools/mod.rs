@@ -15,6 +15,7 @@
 //! - `v130_cinema3d_vfx`: 3D スキニング/VRM 表情・3D ボリューメトリック/ビジュアル WGSL エディタ・Voronoi 破砕/流体連成・OpenEXR 16-bit マルチチャンネル＆3D リライティング
 //! - `v140_ecosystem_enterprise`: ブランドデザインシステム/シリーズ管理・編集スタイル学習/DSL/視覚検証ループ・WASM v2 パッケージ管理・エンタープライズ互換回帰＆WCAG AAA
 //! - `v150_hyperreal_spatial`: GPU プレビュー直結スワップチェーン・並列フィルムストリップ/4段階波形ピラミッド・3DGS/NeRF 合成・Dolby Atmos ADM BWF 空間ミキサー
+//! - `v160_cinema_vfx_pro`: ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM＆AR オクルージョン・Camera RAW/CinemaDNG デベイヤ
 
 mod ai_collab;
 mod audio_voice;
@@ -27,6 +28,7 @@ mod v120_hdr_daw_typography;
 mod v130_cinema3d_vfx;
 mod v140_ecosystem_enterprise;
 mod v150_hyperreal_spatial;
+mod v160_cinema_vfx_pro;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -210,6 +212,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v150_hyperreal_spatial::DOMAIN_LABEL,
             v150_hyperreal_spatial::definitions(),
         ),
+        (
+            v160_cinema_vfx_pro::DOMAIN_ID,
+            v160_cinema_vfx_pro::DOMAIN_LABEL,
+            v160_cinema_vfx_pro::definitions(),
+        ),
     ];
 
     groups
@@ -226,9 +233,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 124 ツール / 15 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 128 ツール / 16 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(124);
+    let mut tools = Vec::with_capacity(128);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -244,6 +251,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v130_cinema3d_vfx::definitions());
     tools.extend(v140_ecosystem_enterprise::definitions());
     tools.extend(v150_hyperreal_spatial::definitions());
+    tools.extend(v160_cinema_vfx_pro::definitions());
     Value::Array(tools)
 }
 
@@ -301,6 +309,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v150_hyperreal_spatial::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v160_cinema_vfx_pro::try_call(&mut guard, fps, name, args) {
         return res;
     }
 
