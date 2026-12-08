@@ -55,6 +55,7 @@ pub mod v170_broadcast_mesh;
 pub mod v180_cinema_archive;
 pub mod v190_neural_icvfx;
 pub mod v200_neural_relight_4dgs;
+pub mod v210_live_fabric_qc;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -385,6 +386,15 @@ pub use v200_neural_relight_4dgs::{
     convolve_mono_with_stereo_ir_doppler, decompose_intrinsic_luma_buffers,
     evaluate_4dgs_splats_at_time, kelvin_to_linear_rgb, lamps_for_relight_preset,
     run_multiscene_qa_autopilot, synthesize_room_raytraced_stereo_ir,
+};
+pub use v210_live_fabric_qc::{
+    ArLiveStudioConfig, ArSegmentationReport, DmxArtNetFrame, DmxFixtureKind, DmxFixtureSpec,
+    GamutStandard, LanFabricNode, LanFabricNodeStatus, LanRenderFabricConfig, LanRenderFabricPlan,
+    LtcAudioReport, ProQcScopeConfig, ProQcScopeReport, StageLightingSyncConfig,
+    TileWorkAssignment, VirtualSetTheme, analyze_pro_qc_scopes, estimate_keyless_foreground_matte,
+    format_ltc_smpte_timecode, generate_dmx_artnet_and_osc_frame, is_cie_xy_in_gamut,
+    linear_srgb_to_cie1931_xy, measure_4x_true_peak_and_phase, schedule_lan_render_tiles,
+    synthesize_smpte_ltc_pcm, verify_tile_reassembly_sha256,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

@@ -266,6 +266,10 @@ pub fn build_reformatted_scene_command(
         volumetric_4dgs: src.volumetric_4dgs.clone(),
         acoustic_ray_room: src.acoustic_ray_room.clone(),
         qa_autopilot: src.qa_autopilot.clone(),
+        lan_render_fabric: src.lan_render_fabric.clone(),
+        ar_live_studio: src.ar_live_studio.clone(),
+        stage_lighting_sync: src.stage_lighting_sync.clone(),
+        pro_qc_scopes: src.pro_qc_scopes.clone(),
         layers: new_layers,
     };
 

@@ -2053,6 +2053,18 @@ pub struct Scene {
     /// v20.0 #100: マルチシーン一括 QA オートパイロット設定
     #[serde(default)]
     pub qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig,
+    /// v21.0 #101: 分散型 LAN マルチマシン GPU レンダーファブリック設定
+    #[serde(default)]
+    pub lan_render_fabric: crate::v210_live_fabric_qc::LanRenderFabricConfig,
+    /// v21.0 #102: リアルタイム AR ライブスタジオ（クロマキー不要＋3D仮想セット）設定
+    #[serde(default)]
+    pub ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig,
+    /// v21.0 #103: 双方向 OSC/MIDI/DMX512 舞台照明＆SMPTE LTC 同期設定
+    #[serde(default)]
+    pub stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig,
+    /// v21.0 #104: プロフェッショナル QC スコープ群（CIE 1931/LUT/位相/4x True Peak）設定
+    #[serde(default)]
+    pub pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2112,6 +2124,10 @@ impl Scene {
             volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig::default(),
             acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig::default(),
             qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig::default(),
+            lan_render_fabric: crate::v210_live_fabric_qc::LanRenderFabricConfig::default(),
+            ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig::default(),
+            stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig::default(),
+            pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

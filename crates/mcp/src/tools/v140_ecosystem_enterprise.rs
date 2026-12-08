@@ -728,8 +728,8 @@ fn handle_enterprise_gate(session: &mut EditorSession, args: &Value) -> Result<V
     let wgsl = validate_all_builtin_wgsl_shaders();
     let migration_direct = verify_all_schema_migrations();
     ok_json(json!({
-        "version": "20.0.0",
-        "roadmap_completed": "100/108",
+        "version": "21.0.0",
+        "roadmap_completed": "104/108",
         "builtin_wgsl_shader_count": wgsl.len(),
         "all_wgsl_valid": wgsl.iter().all(|w| w.valid),
         "schema_migrations_passed": migration_direct.passed_versions,

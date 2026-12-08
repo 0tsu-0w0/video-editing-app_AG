@@ -606,7 +606,7 @@ fn v09_mcp_tools_expressions_templates_and_fx() {
 
     // Verify exact MCP tool count = 58 (v2.0)
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -801,7 +801,7 @@ fn v10_mcp_tools_multicam_nle_delivery_and_ecosystem() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1078,7 +1078,7 @@ fn v20_mcp_tools_node_graph_ai_vision_director_and_collab() {
     );
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1294,7 +1294,7 @@ fn v21_mcp_tools_color_vfx_spatial_and_kinetic() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
 }
 
 #[test]
@@ -1487,7 +1487,7 @@ fn v30_mcp_tools_gpu_3d_dubbing_and_crdt() {
     }
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1695,7 +1695,7 @@ fn v40_mcp_tools_aces_physics_generative_and_qc() {
     assert!(html_body.contains("data:image/png;base64,"));
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -1916,7 +1916,7 @@ fn v50_mcp_tools_rig2d_bgm_speed_ramp_and_finishing() {
     assert!(xml_path.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2096,7 +2096,7 @@ fn v60_mcp_tools_dataviz_vfxpaint_podcast_and_packager() {
     assert!(bundle_dir.join("subtitles/shorts_reels_9x16.srt").exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2183,8 +2183,8 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     .unwrap();
     let cat_json: Value =
         serde_json::from_str(cat_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(cat_json["domain_count"], 20);
-    assert_eq!(cat_json["total_tools"], 144);
+    assert_eq!(cat_json["domain_count"], 21);
+    assert_eq!(cat_json["total_tools"], 148);
 
     let verify_res = call_tool(
         &session,
@@ -2195,7 +2195,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     let verify_json: Value =
         serde_json::from_str(verify_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(verify_json["valid"], true);
-    assert_eq!(verify_json["unique_tool_count"], 144);
+    assert_eq!(verify_json["unique_tool_count"], 148);
 
     // 3. #47 gpu_v70_frame_pool: status, benchmark (custom lightweight), run_fast_blend_aces
     let gpu_st_res = call_tool(
@@ -2312,7 +2312,7 @@ fn v70_mcp_tools_hub_catalog_gpu_pool_index_conform_and_ab() {
     assert!(!ab_png["content"][0]["data"].as_str().unwrap().is_empty());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
 }
 
 #[test]
@@ -2639,7 +2639,7 @@ fn v80_mcp_tools_planar_roto_svg_morph_optical_and_audio_restoration() {
     assert!(wav_foa.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -2893,7 +2893,7 @@ fn v90_mcp_tools_live_switcher_vtuber_hardware_and_smart_dam() {
     assert_eq!(relink_json["applied"], true);
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
 
@@ -3074,9 +3074,9 @@ fn v100_mcp_tools_spatial_fluids_mocap_farm_and_cinema_os_100_tools() {
     .unwrap();
     let sum_json: Value =
         serde_json::from_str(sum_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(sum_json["mcp_domains"], 20);
-    assert_eq!(sum_json["mcp_total_tools"], 144);
-    assert_eq!(sum_json["roadmap_completed"], "100/108");
+    assert_eq!(sum_json["mcp_domains"], 21);
+    assert_eq!(sum_json["mcp_total_tools"], 148);
+    assert_eq!(sum_json["roadmap_completed"], "104/108");
 }
 
 #[test]
@@ -3085,12 +3085,12 @@ fn v100_mcp_all_100_tools_schema_audit_and_error_resilience() {
     let arr = defs
         .as_array()
         .expect("tool_definitions must be JSON array");
-    assert_eq!(arr.len(), 144, "must expose exactly 144 MCP tools");
+    assert_eq!(arr.len(), 148, "must expose exactly 148 MCP tools");
 
     let catalog = tool_domain_catalog();
-    assert_eq!(catalog.len(), 20, "must have exactly 20 domains");
+    assert_eq!(catalog.len(), 21, "must have exactly 21 domains");
     let catalog_sum: usize = catalog.iter().map(|d| d.tool_count).sum();
-    assert_eq!(catalog_sum, 144);
+    assert_eq!(catalog_sum, 148);
 
     let mut seen = std::collections::BTreeSet::new();
     for def in arr {
@@ -3189,7 +3189,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let gpu_json: Value =
         serde_json::from_str(gpu_cfg["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 18);
+    assert_eq!(gpu_json["builtin_wgsl_shader_count"], 19);
     assert_eq!(gpu_json["all_wgsl_shaders_valid"], true);
     assert_eq!(gpu_json["execution_plan"]["requires_8k_tiling"], true);
 
@@ -3201,7 +3201,7 @@ fn v110_mcp_all_four_performance_gpu_tools_work_end_to_end() {
     .unwrap();
     let bench_json: Value =
         serde_json::from_str(gpu_bench["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 18);
+    assert_eq!(bench_json["benchmark"]["validated_shader_count"], 19);
     assert_eq!(bench_json["benchmark"]["intermediate_cpu_readbacks"], 0);
 
     // 2. #62 manage_adaptive_playback_and_prerender (configure + simulate_adaptive)
@@ -3630,7 +3630,7 @@ fn v130_mcp_all_four_cinema3d_vfx_tools_work_end_to_end() {
     let comp_json: Value =
         serde_json::from_str(comp_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(comp_json["naga_valid"], true);
-    assert_eq!(comp_json["builtin_wgsl_count"], 18);
+    assert_eq!(comp_json["builtin_wgsl_count"], 19);
     assert_eq!(comp_json["all_builtin_valid"], true);
 
     let save_res = call_tool(
@@ -3758,7 +3758,7 @@ fn v130_mcp_all_four_cinema3d_vfx_tools_work_end_to_end() {
 
     // 合計 120 ツール / 14 ドメイン確認
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -3973,15 +3973,15 @@ fn v140_mcp_all_eight_ecosystem_swarm_wasm_enterprise_tools_work_end_to_end() {
     .unwrap();
     let gate_json: Value =
         serde_json::from_str(gate_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(gate_json["version"], "20.0.0");
-    assert_eq!(gate_json["roadmap_completed"], "100/108");
-    assert_eq!(gate_json["builtin_wgsl_shader_count"], 18);
+    assert_eq!(gate_json["version"], "21.0.0");
+    assert_eq!(gate_json["roadmap_completed"], "104/108");
+    assert_eq!(gate_json["builtin_wgsl_shader_count"], 19);
     assert_eq!(gate_json["all_wgsl_valid"], true);
     assert_eq!(gate_json["regression_report"]["all_gates_passed"], true);
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
-    assert_eq!(tool_domain_catalog().len(), 20);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
 }
 
 #[test]
@@ -4009,11 +4009,11 @@ fn v150_mcp_all_four_hyperreal_3dgs_atmos_tools_work_end_to_end() {
     .unwrap();
     let surf_json: Value =
         serde_json::from_str(surf_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(surf_json["wgsl_total"], 18);
+    assert_eq!(surf_json["wgsl_total"], 19);
     assert_eq!(surf_json["wgsl_all_valid"], true);
     assert_eq!(surf_json["telemetry"]["dma_bytes_saved_pct"], 100.0);
-    assert_eq!(surf_json["version"], "20.0.0");
-    assert_eq!(surf_json["roadmap_completed"], "100/108");
+    assert_eq!(surf_json["version"], "21.0.0");
+    assert_eq!(surf_json["roadmap_completed"], "104/108");
 
     // 2. #79 compose_gaussian_splat_3d_or_nerf (add + export_ply + inspect_ply)
     let gs_res = call_tool(
@@ -4236,15 +4236,15 @@ fn v160_mcp_all_four_cinema_vfx_pro_tools_work_end_to_end() {
     .unwrap();
     let raw_json: Value =
         serde_json::from_str(raw_res["content"][0]["text"].as_str().unwrap()).unwrap();
-    assert_eq!(raw_json["wgsl_total"], 18);
+    assert_eq!(raw_json["wgsl_total"], 19);
     assert_eq!(raw_json["wgsl_all_valid"], true);
-    assert_eq!(raw_json["version"], "20.0.0");
-    assert_eq!(raw_json["roadmap_completed"], "100/108");
+    assert_eq!(raw_json["version"], "21.0.0");
+    assert_eq!(raw_json["roadmap_completed"], "104/108");
     assert!(dng_path.exists());
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
-    assert_eq!(tool_domain_catalog().len(), 20);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
 
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
@@ -4273,7 +4273,7 @@ fn v170_mcp_all_four_broadcast_mesh_tools_work_end_to_end() {
     assert_eq!(bus_json["ok"], true);
     assert_eq!(bus_json["telemetry"]["loopback_verified"], true);
     assert_eq!(bus_json["broadcast_wgsl_valid"], true);
-    assert_eq!(bus_json["total_builtin_wgsl_shaders"], 18);
+    assert_eq!(bus_json["total_builtin_wgsl_shaders"], 19);
     assert_eq!(bus_json["all_wgsl_valid"], true);
     assert!(
         bus_json["sdp_manifest"]
@@ -4366,12 +4366,12 @@ fn v170_mcp_all_four_broadcast_mesh_tools_work_end_to_end() {
             .unwrap()
             .contains("\"active\":true")
     );
-    assert_eq!(panel_json["version"], "20.0.0");
-    assert_eq!(panel_json["roadmap_completed"], "100/108");
+    assert_eq!(panel_json["version"], "21.0.0");
+    assert_eq!(panel_json["roadmap_completed"], "104/108");
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
-    assert_eq!(tool_domain_catalog().len(), 20);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
 }
 
 #[test]
@@ -4434,7 +4434,7 @@ fn v180_mcp_all_four_cinema_archive_tools_work_end_to_end() {
     assert_eq!(dcp_json["ok"], true);
     assert_eq!(dcp_json["compliance"]["passed"], true);
     assert_eq!(dcp_json["dcp_wgsl_valid"], true);
-    assert_eq!(dcp_json["total_builtin_wgsl_shaders"], 18);
+    assert_eq!(dcp_json["total_builtin_wgsl_shaders"], 19);
     assert_eq!(dcp_json["all_wgsl_valid"], true);
     assert!(
         dcp_json["cpl_xml"]
@@ -4464,12 +4464,12 @@ fn v180_mcp_all_four_cinema_archive_tools_work_end_to_end() {
     assert_eq!(pq_json["tamper_rejected"], true);
     assert_eq!(pq_json["rs_dropped_data_shards_simulated"], 2);
     assert_eq!(pq_json["rs_self_heal_bit_exact"], true);
-    assert_eq!(pq_json["version"], "20.0.0");
-    assert_eq!(pq_json["roadmap_completed"], "100/108");
+    assert_eq!(pq_json["version"], "21.0.0");
+    assert_eq!(pq_json["roadmap_completed"], "104/108");
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
-    assert_eq!(tool_domain_catalog().len(), 20);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
 }
 
 #[test]
@@ -4494,10 +4494,10 @@ fn v190_mcp_all_four_neural_icvfx_tools_work_end_to_end() {
         serde_json::from_str(flow_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(flow_json["ok"], true);
     assert_eq!(flow_json["wgsl_v190_valid"], true);
-    assert_eq!(flow_json["total_builtin_wgsl_shaders"], 18);
+    assert_eq!(flow_json["total_builtin_wgsl_shaders"], 19);
     assert_eq!(flow_json["all_wgsl_valid"], true);
-    assert_eq!(flow_json["version"], "20.0.0");
-    assert_eq!(flow_json["roadmap_completed"], "100/108");
+    assert_eq!(flow_json["version"], "21.0.0");
+    assert_eq!(flow_json["roadmap_completed"], "104/108");
 
     // 2. #94 configure_virtual_production_icvfx
     let icvfx_res = call_tool(
@@ -4517,7 +4517,7 @@ fn v190_mcp_all_four_neural_icvfx_tools_work_end_to_end() {
         serde_json::from_str(icvfx_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(icvfx_json["ok"], true);
     assert_eq!(icvfx_json["frustum_report"]["genlock_sync_ok"], true);
-    assert_eq!(icvfx_json["version"], "20.0.0");
+    assert_eq!(icvfx_json["version"], "21.0.0");
 
     // 3. #95 synthesize_procedural_foley_score
     let foley_res = call_tool(
@@ -4565,12 +4565,12 @@ fn v190_mcp_all_four_neural_icvfx_tools_work_end_to_end() {
             .unwrap()
             .contains("DO_NOT_LEAK")
     );
-    assert_eq!(zk_json["version"], "20.0.0");
-    assert_eq!(zk_json["roadmap_completed"], "100/108");
+    assert_eq!(zk_json["version"], "21.0.0");
+    assert_eq!(zk_json["roadmap_completed"], "104/108");
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
-    assert_eq!(tool_domain_catalog().len(), 20);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
 }
 
 #[test]
@@ -4594,10 +4594,10 @@ fn v200_mcp_all_four_relight_4dgs_spatial_qa_tools_work_end_to_end() {
         serde_json::from_str(rel_res["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(rel_json["ok"], true);
     assert_eq!(rel_json["wgsl_v200_valid"], true);
-    assert_eq!(rel_json["total_builtin_wgsl_shaders"], 18);
+    assert_eq!(rel_json["total_builtin_wgsl_shaders"], 19);
     assert_eq!(rel_json["all_wgsl_valid"], true);
-    assert_eq!(rel_json["version"], "20.0.0");
-    assert_eq!(rel_json["roadmap_completed"], "100/108");
+    assert_eq!(rel_json["version"], "21.0.0");
+    assert_eq!(rel_json["roadmap_completed"], "104/108");
 
     // 2. #98 sculpt_and_render_4dgs_volume
     let dgs_res = call_tool(
@@ -4663,10 +4663,119 @@ fn v200_mcp_all_four_relight_4dgs_spatial_qa_tools_work_end_to_end() {
     assert_eq!(qa_json["autofix_applied"], true);
     assert_eq!(qa_json["qa_report"]["pse_bt1702_pass"], false);
     assert_eq!(qa_json["qa_report"]["true_peak_pass"], false);
-    assert_eq!(qa_json["version"], "20.0.0");
-    assert_eq!(qa_json["roadmap_completed"], "100/108");
+    assert_eq!(qa_json["version"], "21.0.0");
+    assert_eq!(qa_json["roadmap_completed"], "104/108");
 
     let defs = tool_definitions();
-    assert_eq!(defs.as_array().unwrap().len(), 144);
-    assert_eq!(tool_domain_catalog().len(), 20);
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
+}
+
+#[test]
+fn v210_mcp_all_four_lan_fabric_ar_dmx_and_qc_tools_work_end_to_end() {
+    let session = Arc::new(Mutex::new(EditorSession::new(Project::new(
+        "McpV210Test",
+        ProjectSettings::default(),
+    ))));
+
+    // 1. #101 plan_lan_gpu_render_fabric (with node failover & SHA-256 verification)
+    let fab_res = call_tool(
+        &session,
+        "plan_lan_gpu_render_fabric",
+        &json!({
+            "enabled": true,
+            "tile_cols": 4,
+            "tile_rows": 2,
+            "frame_width": 3840,
+            "frame_height": 2160,
+            "simulate_node_failover": true,
+            "hud_overlay": true
+        }),
+    )
+    .unwrap();
+    let fab_json: Value =
+        serde_json::from_str(fab_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(fab_json["ok"], true);
+    assert_eq!(fab_json["total_tiles"], 8);
+    assert_eq!(fab_json["active_nodes"], 2);
+    assert_eq!(fab_json["offline_nodes"], 1);
+    assert!(fab_json["reassigned_tiles"].as_u64().unwrap() >= 1);
+    assert_eq!(fab_json["sha256_verified"], true);
+    assert_eq!(fab_json["version"], "21.0.0");
+    assert_eq!(fab_json["roadmap_completed"], "104/108");
+
+    // 2. #102 configure_ar_live_studio_keyless (19th WGSL validation + keyless matte)
+    let ar_res = call_tool(
+        &session,
+        "configure_ar_live_studio_keyless",
+        &json!({
+            "enabled": true,
+            "theme": "cyber_esports_arena",
+            "matte_threshold": 0.35,
+            "spill_suppression": 0.75,
+            "camera_yaw_deg": 12.0,
+            "virtual_monitor_enabled": true,
+            "show_matte_pip": true
+        }),
+    )
+    .unwrap();
+    let ar_json: Value =
+        serde_json::from_str(ar_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(ar_json["ok"], true);
+    assert_eq!(ar_json["wgsl_v210_valid"], true);
+    assert_eq!(ar_json["total_builtin_wgsl_shaders"], 19);
+    assert_eq!(ar_json["all_wgsl_valid"], true);
+    assert!(
+        ar_json["segmentation_report"]["foreground_ratio"]
+            .as_f64()
+            .unwrap()
+            > 0.1
+    );
+
+    // 3. #103 generate_dmx512_osc_midi_ltc_sync
+    let dmx_res = call_tool(
+        &session,
+        "generate_dmx512_osc_midi_ltc_sync",
+        &json!({
+            "enabled": true,
+            "artnet_universe": 2,
+            "osc_port": 9001,
+            "midi_channel": 3,
+            "beat_bpm": 128.0,
+            "time_sec": 12.5,
+            "color_reactive": true
+        }),
+    )
+    .unwrap();
+    let dmx_json: Value =
+        serde_json::from_str(dmx_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(dmx_json["ok"], true);
+    assert_eq!(dmx_json["smpte_tc"], "00:00:12:15");
+    assert_eq!(dmx_json["artnet_packet_bytes_len"], 530);
+    assert_eq!(dmx_json["dmx_channels_len"], 512);
+    assert_eq!(dmx_json["ltc_report"]["sync_word_valid"], true);
+
+    // 4. #104 analyze_pro_qc_scopes_cie_true_peak (normal + out-of-phase check)
+    let qc_res = call_tool(
+        &session,
+        "analyze_pro_qc_scopes_cie_true_peak",
+        &json!({
+            "enabled": true,
+            "target_gamut": "dci_p3",
+            "true_peak_limit_dbtp": -1.0,
+            "invert_right_phase": true
+        }),
+    )
+    .unwrap();
+    let qc_json: Value =
+        serde_json::from_str(qc_res["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(qc_json["ok"], true);
+    assert_eq!(qc_json["qc_report"]["mono_compatible"], false);
+    assert_eq!(qc_json["qc_report"]["true_peak_pass"], true);
+    assert_eq!(qc_json["version"], "21.0.0");
+    assert_eq!(qc_json["roadmap_completed"], "104/108");
+
+    let defs = tool_definitions();
+    assert_eq!(defs.as_array().unwrap().len(), 148);
+    assert_eq!(tool_domain_catalog().len(), 21);
 }

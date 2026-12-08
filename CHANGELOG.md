@@ -1,5 +1,25 @@
 # Changelog
 
+## [21.0.0] - 2026-12-08
+
+**v21.0「Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0」（#101〜#104）** を実装し、**ロードマップ累計 104/108 項目達成・全 148 MCP ツール / 21 ドメイン・全 19 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #101 分散型 LAN マルチマシン GPU レンダーファブリック（タイル分割・耐障害再割当・SHA-256）
+* `ve-core` / `ve-render`: `v210_live_fabric_qc` / `v210_render` モジュール — `LanRenderFabricConfig` / `LanFabricNode` / `LanRenderFabricPlan`（`Scene::lan_render_fabric` / `EditCommand::SetLanRenderFabric`）、ハートビート＆GPU スコア重み付き 4K/8K タイル分割＆離脱ノード自動再割当 `schedule_lan_render_tiles`、独立再計算 SHA-256 結合検証 `verify_tile_reassembly_sha256`、およびタイル境界＆フェイルオーバー HUD `apply_lan_fabric_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🌐 分散型 LAN マルチマシン GPU レンダーファブリック (#101)」タブ、MCP `plan_lan_gpu_render_fabric` ツールを追加
+
+### #102 リアルタイム AR ライブスタジオ（クロマキー不要セグメンテーション＋3D 仮想セット合成）
+* `ve-core` / `ve-render`: `ArLiveStudioConfig` / `VirtualSetTheme`（4 テーマ・`Scene::ar_live_studio` / `EditCommand::SetArLiveStudio`）、クロマキー不要前景マット推定 `estimate_keyless_foreground_matte`、**第 19 本目の組み込み WGSL Compute シェーダー `AR_LIVE_STUDIO_V210_WGSL`**（全 19 本 Naga 静的検証済）、およびスピル抑制・仮想カメラ連動 3D セット・仮想モニター合成パス `apply_ar_live_studio_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🎬 リアルタイム AR ライブスタジオ (#102)」タブ、MCP `configure_ar_live_studio_keyless` ツールを追加
+
+### #103 双方向 OSC / MIDI / DMX512 舞台照明 ＆ タイムコード（LTC / MTC）同期コントローラー
+* `ve-core` / `ve-render`: `StageLightingSyncConfig` / `DmxFixtureSpec` / `DmxArtNetFrame` / `LtcAudioReport`（`Scene::stage_lighting_sync` / `EditCommand::SetStageLightingSync`）、ビート＆映像色連動 Art-Net 4 OpDmx（530B）・OSC・MIDI CC 生成 `generate_dmx_artnet_and_osc_frame`、SMPTE 12M 80-bit バイフェーズマーク 48kHz LTC 音声波形合成 `synthesize_smpte_ltc_pcm`、および DMX チャンネル＆LTC 波形 HUD `apply_stage_dmx_ltc_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎛 双方向 OSC / MIDI / DMX512 ＆ SMPTE LTC 同期 (#103)」タブ、MCP `generate_dmx512_osc_midi_ltc_sync` ツールを追加
+
+### #104 プロフェッショナル QC スコープ群（CIE 1931 色度図・3D LUT キューブ・オーディオ位相相関・4x True Peak）
+* `ve-core` / `ve-render`: `ProQcScopeConfig` / `GamutStandard`（Rec.709 / DCI-P3 / Rec.2020・`Scene::pro_qc_scopes` / `EditCommand::SetProQcScopes`）、CIE 1931 xy 変換＆ガモット判定 `linear_srgb_to_cie1931_xy` / `is_cie_xy_in_gamut`、4x Catmull-Rom オーバーサンプリング True Peak (dBTP) ＆ L/R 位相相関測定 `measure_4x_true_peak_and_phase`、一括 QC 診断 `analyze_pro_qc_scopes`、および統合スコープ HUD `apply_pro_qc_scopes_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🔬 プロフェッショナル QC スコープ群 (#104)」タブ、MCP `analyze_pro_qc_scopes_cie_true_peak` ツール（第 21 ドメイン `v210_live_fabric_qc`・**全 148 MCP ツール / 21 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v210_lan_fabric_ar_live_dmx_and_pro_qc_scopes` を追加
+
 ## [20.0.0] - 2026-12-08
 
 **v20.0「Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0」（#97〜#100）** を実装し、**ロードマップ累計 100/108 項目達成・全 144 MCP ツール / 20 ドメイン・全 18 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
