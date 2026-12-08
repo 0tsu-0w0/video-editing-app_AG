@@ -316,6 +316,10 @@ pub(super) fn apply_command(
                 acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig::default(
                 ),
                 qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig::default(),
+                lan_render_fabric: crate::v210_live_fabric_qc::LanRenderFabricConfig::default(),
+                ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig::default(),
+                stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig::default(),
+                pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1938,6 +1942,44 @@ pub(super) fn apply_command(
             next.max_lipsync_offset_ms = next.max_lipsync_offset_ms.clamp(5.0, 200.0);
             next.max_black_gap_sec = next.max_black_gap_sec.clamp(0.1, 10.0);
             scene.qa_autopilot = next;
+            Ok(())
+        }
+        EditCommand::SetLanRenderFabric { lan_render_fabric } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = lan_render_fabric.clone();
+            next.sanitize();
+            scene.lan_render_fabric = next;
+            Ok(())
+        }
+        EditCommand::SetArLiveStudio { ar_live_studio } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = ar_live_studio.clone();
+            next.sanitize();
+            scene.ar_live_studio = next;
+            Ok(())
+        }
+        EditCommand::SetStageLightingSync {
+            stage_lighting_sync,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = stage_lighting_sync.clone();
+            next.sanitize();
+            scene.stage_lighting_sync = next;
+            Ok(())
+        }
+        EditCommand::SetProQcScopes { pro_qc_scopes } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = pro_qc_scopes.clone();
+            next.sanitize();
+            scene.pro_qc_scopes = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

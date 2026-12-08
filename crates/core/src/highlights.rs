@@ -396,6 +396,10 @@ pub fn build_shorts_clip_scene_command(
         volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig::default(),
         acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig::default(),
         qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig::default(),
+        lan_render_fabric: crate::v210_live_fabric_qc::LanRenderFabricConfig::default(),
+        ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig::default(),
+        stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig::default(),
+        pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig::default(),
         layers: new_layers,
     };
 

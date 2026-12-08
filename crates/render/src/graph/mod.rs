@@ -1228,6 +1228,68 @@ impl RenderGraph {
             }
         }
 
+        // v21.0 #102: リアルタイム AR ライブスタジオ（クロマキー不要前景分離＋3D 仮想セット合成）
+        if depth == 0 && scene.ar_live_studio.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v210_render::apply_ar_live_studio_pass(&mut canvas, &scene.ar_live_studio);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ArLiveStudio".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v21.0 #101: 分散型 LAN マルチマシン GPU レンダーファブリック タイル分割 HUD
+        if depth == 0 && scene.lan_render_fabric.enabled && scene.lan_render_fabric.hud_overlay {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            let frame_idx = (time.as_seconds().max(0.0) * 30.0).round() as u64;
+            crate::v210_render::apply_lan_fabric_hud_pass(
+                &mut canvas,
+                &scene.lan_render_fabric,
+                frame_idx,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "LanRenderFabricHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v21.0 #103: 双方向 OSC/MIDI/DMX512 舞台照明＆SMPTE LTC タイムコード HUD
+        if depth == 0 && scene.stage_lighting_sync.enabled && scene.stage_lighting_sync.show_dmx_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v210_render::apply_stage_dmx_ltc_hud_pass(
+                &mut canvas,
+                &scene.stage_lighting_sync,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "StageDmxLtcHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v21.0 #104: プロフェッショナル QC スコープ群（CIE 1931 / 3D LUT / 位相 / 4x True Peak）HUD
+        if depth == 0 && scene.pro_qc_scopes.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v210_render::apply_pro_qc_scopes_hud_pass(
+                &mut canvas,
+                &scene.pro_qc_scopes,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ProQcScopesHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

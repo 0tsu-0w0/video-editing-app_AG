@@ -692,6 +692,22 @@ pub enum EditCommand {
     SetQaAutopilot {
         qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig,
     },
+    /// v21.0 #101: アクティブシーンの分散型 LAN GPU レンダーファブリック設定を更新する
+    SetLanRenderFabric {
+        lan_render_fabric: crate::v210_live_fabric_qc::LanRenderFabricConfig,
+    },
+    /// v21.0 #102: アクティブシーンのリアルタイム AR ライブスタジオ設定を更新する
+    SetArLiveStudio {
+        ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig,
+    },
+    /// v21.0 #103: アクティブシーンの OSC/MIDI/DMX512 ＆ SMPTE LTC 同期設定を更新する
+    SetStageLightingSync {
+        stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig,
+    },
+    /// v21.0 #104: アクティブシーンのプロフェッショナル QC スコープ群設定を更新する
+    SetProQcScopes {
+        pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -836,6 +852,10 @@ impl EditCommand {
             Self::SetVolumetric4Dgs { .. } => "set_volumetric_4dgs",
             Self::SetAcousticRayRoom { .. } => "set_acoustic_ray_room",
             Self::SetQaAutopilot { .. } => "set_qa_autopilot",
+            Self::SetLanRenderFabric { .. } => "set_lan_render_fabric",
+            Self::SetArLiveStudio { .. } => "set_ar_live_studio",
+            Self::SetStageLightingSync { .. } => "set_stage_lighting_sync",
+            Self::SetProQcScopes { .. } => "set_pro_qc_scopes",
             Self::Batch { .. } => "batch_execute",
         }
     }

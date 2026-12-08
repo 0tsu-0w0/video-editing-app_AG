@@ -28,6 +28,7 @@ pub mod v170_render;
 pub mod v180_render;
 pub mod v190_render;
 pub mod v200_render;
+pub mod v210_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -151,6 +152,10 @@ pub use v190_render::{
 pub use v200_render::{
     INTRINSIC_RELIGHT_V200_WGSL, apply_acoustic_ray_hud_pass, apply_neural_relight_pass,
     apply_qa_autopilot_hud_pass, apply_volumetric_4dgs_pass,
+};
+pub use v210_render::{
+    AR_LIVE_STUDIO_V210_WGSL, apply_ar_live_studio_pass, apply_lan_fabric_hud_pass,
+    apply_pro_qc_scopes_hud_pass, apply_stage_dmx_ltc_hud_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-08  
-> **v0.1〜v20.0 累計 100/108 項目実装済み（全 144 MCP ツール / 20 ドメイン・全 18 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v20.0「Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0」（#97〜#100）— 固有画像分解（Albedo/Shading/Specular）＆決定論 3 点ポートレート再ライティング（第 18 本目 WGSL シェーダー `INTRINSIC_RELIGHT_V200_WGSL`）・3DGS/4DGS ボリューメトリック非破壊彫刻＆時間変形再生・3D 鏡像法レイトレーシング室内残響 IR＆動的ドップラー効果・マルチシーン一括 QA オートパイロット（ITU-R BT.1702 光過敏/黒味/True Peak/リップシンク自動修正）** を完全実装し、**ロードマップ 100 項目実装**を突破しました！
+> **v0.1〜v21.0 累計 104/108 項目実装済み（全 148 MCP ツール / 21 ドメイン・全 19 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v21.0「Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0」（#101〜#104）— 分散型 LAN マルチマシン GPU レンダーファブリック（4K/8K タイル分割・耐障害再割当・SHA-256 結合検証）・リアルタイム AR ライブスタジオ（クロマキー不要前景分離＋3D 仮想セット・第 19 本目 WGSL シェーダー `AR_LIVE_STUDIO_V210_WGSL`）・双方向 OSC/MIDI/DMX512 (Art-Net 530B) ＆ SMPTE 12M LTC 48kHz 同期・プロフェッショナル QC スコープ群（CIE 1931 xy ガモット・3D LUT・位相相関・4x True Peak）** を完全実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -31,8 +31,8 @@ flowchart LR
   V180["✅ v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界＆Boids群衆\nSMPTE DCP/IMF(16 WGSL)・耐量子WOTS+＆RSアーカイブ(136 MCP)"]
   V190["✅ v19.0 Neural Optical Flow & ICVFX\nOptical Flow 2.0(17 WGSL)・ICVFX LEDウォール\nプロシージャルFoley・ZK C2PA来歴証明(140 MCP)"]
   V200["✅ v20.0 Neural Relight & 4DGS & Spatial Audio 2.0\n固有画像分解リライティング(18 WGSL)・4DGS彫刻\n物理音響レイトレーシングIR・一括QAオートパイロット(144 MCP)"]
-  V210["🚧 v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak QC"]
-  V220["📋 v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL完全統合"]
+  V210["✅ v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット(19 WGSL)\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak(148 MCP)"]
+  V220["🚧 v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL完全統合"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220
 ```
@@ -67,8 +67,8 @@ flowchart LR
 | **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/Boids 群衆・SMPTE DCP/IMF マスタリング＆16 WGSL・耐量子 WOTS+＆GF(2^8) RS 50 年アーカイブ＆136 MCP） | **#89〜#92** | ✅ 完了 |
 | **v19.0** | Neural Optical Flow, Virtual Production & Generative Cinema Foundry（Optical Flow 2.0＆120/240fps 補間＆17 WGSL・ICVFX LED ウォール視差錐台・プロシージャル Foley 48kHz・ゼロ知識 C2PA 風来歴証明＆140 MCP） | **#93〜#96** | ✅ 完了 |
 | **v20.0** | Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（固有画像分解リライティング＆18 WGSL・4DGS 彫刻＆再生・物理音響レイトレーシング室内 IR＆ドップラー・一括 QA オートパイロット＆144 MCP） | **#97〜#100** | ✅ 完了 |
-| **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | 🚧 計画中 |
-| **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | 📋 計画中 |
+| **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット＆19 WGSL・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | ✅ 完了 |
+| **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | 🚧 計画中 |
 
 ---
 
@@ -707,23 +707,31 @@ flowchart LR
 
 ---
 
-## 🚧 v21.0（計画中）：Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（#101〜#104）
+## ✅ v21.0（実装済み）：Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（#101〜#104）
 
-### 101. 分散型 LAN マルチマシン GPU レンダーファブリック（自動ノード検出・フレームタイル分割・耐障害再割当）
-- **計画概要**: LAN 内複数ノードのハートビート＆性能スコアに応じて 4K/8K フレームをタイル分割スケジューリングし、ノード離脱時は自動再割当＆SHA-256 結合検証。
+### 101. ~~分散型 LAN マルチマシン GPU レンダーファブリック（自動ノード検出・フレームタイル分割・耐障害再割当）~~ ✅ 実装済み（v21.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `LanRenderFabricConfig` / `LanFabricNode` / `LanFabricNodeStatus` / `LanRenderFabricPlan`（`Scene::lan_render_fabric` / `EditCommand::SetLanRenderFabric`）、ハートビート＆GPU スコア重み付き 4K/8K タイル分割＆離脱ノード自動再割当 `schedule_lan_render_tiles`、独立再計算 SHA-256 結合検証 `verify_tile_reassembly_sha256`、およびタイル境界＆フェイルオーバー HUD パス `apply_lan_fabric_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🌐 分散型 LAN マルチマシン GPU レンダーファブリック (#101)」タブ、MCP `plan_lan_gpu_render_fabric` ツール。
 
-### 102. リアルタイム AR ライブスタジオ（クロマキー不要セグメンテーション＋3D 仮想セット合成）
-- **計画概要**: リアルタイム人物前景分離＋スピル抑制＋仮想スタジオカメラ連動 3D セット合成および仮想モニター埋め込み（第 19 WGSL シェーダー）。
+### 102. ~~リアルタイム AR ライブスタジオ（クロマキー不要セグメンテーション＋3D 仮想セット合成）~~ ✅ 実装済み（v21.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ArLiveStudioConfig` / `VirtualSetTheme`（NewsBroadcastDesk / CyberEsportsArena / MinimalistLoft / SciFiCommandBridge）/ `ArSegmentationReport`（`Scene::ar_live_studio` / `EditCommand::SetArLiveStudio`）、クロマキー不要前景マット推定 `estimate_keyless_foreground_matte`、**第 19 本目の組み込み WGSL Compute シェーダー `AR_LIVE_STUDIO_V210_WGSL`**（全 19 本 Naga 静的検証済）、およびスピル抑制＋仮想カメラ連動 3D セット＋仮想モニター合成パス `apply_ar_live_studio_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🎬 リアルタイム AR ライブスタジオ (#102)」タブ、MCP `configure_ar_live_studio_keyless` ツール。
 
-### 103. 双方向 OSC / MIDI / DMX512 舞台照明 ＆ タイムコード（LTC / MTC）同期コントローラー
-- **計画概要**: タイムラインのビート・カラー・マーカーから DMX512 (Art-Net 互換) 照明フィクスチャ制御パケットおよび SMPTE LTC 音声タイムコード波形を双方向生成。
+### 103. ~~双方向 OSC / MIDI / DMX512 舞台照明 ＆ タイムコード（LTC / MTC）同期コントローラー~~ ✅ 実装済み（v21.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `StageLightingSyncConfig` / `DmxFixtureSpec` / `DmxFixtureKind` / `DmxArtNetFrame` / `LtcAudioReport`（`Scene::stage_lighting_sync` / `EditCommand::SetStageLightingSync`）、ビート・代表色連動 Art-Net 4 OpDmx（530B）・OSC・MIDI CC 生成 `generate_dmx_artnet_and_osc_frame`、SMPTE 12M 80-bit バイフェーズマーク 48kHz LTC 音声波形合成 `synthesize_smpte_ltc_pcm`、および DMX チャンネル＆LTC 波形 HUD パス `apply_stage_dmx_ltc_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🎛 双方向 OSC / MIDI / DMX512 ＆ SMPTE LTC 同期 (#103)」タブ、MCP `generate_dmx512_osc_midi_ltc_sync` ツール。
 
-### 104. プロフェッショナル QC スコープ群（CIE 1931 色度図・3D LUT キューブ可視化・オーディオ位相相関・4x True Peak）
-- **計画概要**: Rec.709 / P3 / Rec.2020 ガモット境界付き CIE 1931 xy 色度図、3D LUT 格子変形プレビュー、L/R リサージュ位相相関計、4x オーバーサンプリング True Peak メータ（全 148 MCP ツール / 21 ドメイン）。
+### 104. ~~プロフェッショナル QC スコープ群（CIE 1931 色度図・3D LUT キューブ可視化・オーディオ位相相関・4x True Peak）~~ ✅ 実装済み（v21.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ProQcScopeConfig` / `GamutStandard`（Rec.709 / DCI-P3 / Rec.2020）/ `ProQcScopeReport`（`Scene::pro_qc_scopes` / `EditCommand::SetProQcScopes`）、CIE 1931 xy 変換＆ガモット判定 `linear_srgb_to_cie1931_xy` / `is_cie_xy_in_gamut`、4x Catmull-Rom オーバーサンプリング True Peak (dBTP) ＆ L/R 位相相関測定 `measure_4x_true_peak_and_phase`、一括 QC 診断 `analyze_pro_qc_scopes`、および統合スコープ HUD パス `apply_pro_qc_scopes_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「🔬 プロフェッショナル QC スコープ群 (#104)」タブ、MCP `analyze_pro_qc_scopes_cie_true_peak` ツール（第 21 ドメイン `v210_live_fabric_qc`・**全 148 MCP ツール / 21 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v210_lan_fabric_ar_live_dmx_and_pro_qc_scopes`。
 
 ---
 
-## 📋 v22.0（計画中）：Autonomous Story Engine, OpenUSD Native & Studio OS Complete（#105〜#108）
+## 🚧 v22.0（計画中）：Autonomous Story Engine, OpenUSD Native & Studio OS Complete（#105〜#108）
 
 ### 105. Pure-Rust OpenUSD（`.usda`）ネイティブシーングラフ相互運用 ＆ カメラ/ライト/アニメーション往復
 - **計画概要**: 外部 C++ SDK ゼロで OpenUSD ASCII (`.usda`) ステージの Xform / Camera / Mesh / DomeLight / TimeSamples を直接インポート＆エクスポート。
