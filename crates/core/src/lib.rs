@@ -54,6 +54,7 @@ pub mod v160_cinema_vfx;
 pub mod v170_broadcast_mesh;
 pub mod v180_cinema_archive;
 pub mod v190_neural_icvfx;
+pub mod v200_neural_relight_4dgs;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -374,6 +375,16 @@ pub use v190_neural_icvfx::{
     estimate_bidirectional_optical_flow, export_c2pa_compatible_manifest_json,
     plan_foley_cues_for_duration, synthesize_interpolated_frame_rgba,
     synthesize_procedural_foley_stereo_pcm, verify_zk_provenance_proof,
+};
+pub use v200_neural_relight_4dgs::{
+    AcousticRayIrReport, AcousticRayRoomConfig, Evaluated4DgsSplat, FourDgsDeformMode,
+    IntrinsicDecompositionSummary, NeuralRelightConfig, QaAutopilotConfig, QaAutopilotFinding,
+    QaAutopilotReport, QaIssueKind, QaIssueSeverity, RelightPreset, RoomMaterialPreset,
+    SplatSculptOpKind, SplatSculptStroke, VirtualRelightLamp, Volumetric4DgsConfig,
+    build_qa_autopilot_autofix_command, compute_doppler_pitch_ratio,
+    convolve_mono_with_stereo_ir_doppler, decompose_intrinsic_luma_buffers,
+    evaluate_4dgs_splats_at_time, kelvin_to_linear_rgb, lamps_for_relight_preset,
+    run_multiscene_qa_autopilot, synthesize_room_raytraced_stereo_ir,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

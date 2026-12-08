@@ -554,7 +554,7 @@ fn handle_camera_raw(session: &mut EditorSession, args: &Value) -> Result<Value,
         "dng_summary": dng_summary,
         "wgsl_total": wgsl.len(),
         "wgsl_all_valid": wgsl.iter().all(|w| w.valid),
-        "version": "19.0.0",
-        "roadmap_completed": "96/108"
+        "version": "20.0.0",
+        "roadmap_completed": "100/108"
     }))
 }

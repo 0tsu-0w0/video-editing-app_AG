@@ -311,6 +311,11 @@ pub(super) fn apply_command(
                 virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig::default(),
                 procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig::default(),
                 zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig::default(),
+                neural_relight: crate::v200_neural_relight_4dgs::NeuralRelightConfig::default(),
+                volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig::default(),
+                acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig::default(
+                ),
+                qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1884,6 +1889,55 @@ pub(super) fn apply_command(
                 .active_scene_mut()
                 .ok_or(CommandError::NoActiveScene)?;
             scene.zk_provenance = zk_provenance.clone();
+            Ok(())
+        }
+        EditCommand::SetNeuralRelight { neural_relight } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = neural_relight.clone();
+            next.albedo_preserve = next.albedo_preserve.clamp(0.0, 1.0);
+            next.specular_boost = next.specular_boost.clamp(0.0, 2.0);
+            next.ambient_fill = next.ambient_fill.clamp(0.0, 1.0);
+            next.normal_detail_strength = next.normal_detail_strength.clamp(0.0, 2.0);
+            scene.neural_relight = next;
+            Ok(())
+        }
+        EditCommand::SetVolumetric4Dgs { volumetric_4dgs } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = volumetric_4dgs.clone();
+            next.playback_speed = next.playback_speed.clamp(0.0, 8.0);
+            next.amplitude = next.amplitude.clamp(0.0, 1.5);
+            next.sh_exposure_ev = next.sh_exposure_ev.clamp(-4.0, 4.0);
+            next.sh_saturation = next.sh_saturation.clamp(0.0, 2.5);
+            next.splat_count = next.splat_count.clamp(16, 1024);
+            scene.volumetric_4dgs = next;
+            Ok(())
+        }
+        EditCommand::SetAcousticRayRoom { acoustic_ray_room } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = acoustic_ray_room.clone();
+            next.absorption_coeff = next.absorption_coeff.clamp(0.04, 0.95);
+            next.max_reflection_order = next.max_reflection_order.clamp(1, 3);
+            next.sample_rate = next.sample_rate.clamp(8_000, 96_000);
+            next.wet_mix = next.wet_mix.clamp(0.0, 1.0);
+            scene.acoustic_ray_room = next;
+            Ok(())
+        }
+        EditCommand::SetQaAutopilot { qa_autopilot } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = qa_autopilot.clone();
+            next.max_flashes_per_sec = next.max_flashes_per_sec.clamp(1.0, 10.0);
+            next.max_true_peak_dbtp = next.max_true_peak_dbtp.clamp(-6.0, 0.0);
+            next.max_lipsync_offset_ms = next.max_lipsync_offset_ms.clamp(5.0, 200.0);
+            next.max_black_gap_sec = next.max_black_gap_sec.clamp(0.1, 10.0);
+            scene.qa_autopilot = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

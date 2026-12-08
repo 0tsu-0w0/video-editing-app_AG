@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
-> 更新日: 2026-12-07  
-> **v0.1〜v19.0 累計 96/108 項目実装済み（全 140 MCP ツール / 19 ドメイン・全 17 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: 新ロードマップ **v19.0〜v22.0（#93〜#108）** へ拡張し、第 1 弾 **v19.0「Neural Optical Flow, Virtual Production & Generative Cinema Foundry」（#93〜#96）— マルチスケール双方向 Optical Flow 2.0＆120/240fps フレーム補間（第 17 本目 WGSL シェーダー `OPTICAL_FLOW_WARP_V190_WGSL`）・バーチャルプロダクション ICVFX（LED ウォール視差錐台＆モアレ低減＆Genlock 位相診断）・決定論プロシージャル Foley 48kHz 物理モデリング合成＆自動マーカー・ゼロ知識 C2PA 風来歴証明（SHA-256 マークル木コミットメント＆選択的開示検証）** を完全実装しました！
+> 更新日: 2026-12-08  
+> **v0.1〜v20.0 累計 100/108 項目実装済み（全 144 MCP ツール / 20 ドメイン・全 18 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v20.0「Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0」（#97〜#100）— 固有画像分解（Albedo/Shading/Specular）＆決定論 3 点ポートレート再ライティング（第 18 本目 WGSL シェーダー `INTRINSIC_RELIGHT_V200_WGSL`）・3DGS/4DGS ボリューメトリック非破壊彫刻＆時間変形再生・3D 鏡像法レイトレーシング室内残響 IR＆動的ドップラー効果・マルチシーン一括 QA オートパイロット（ITU-R BT.1702 光過敏/黒味/True Peak/リップシンク自動修正）** を完全実装し、**ロードマップ 100 項目実装**を突破しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -30,8 +30,8 @@ flowchart LR
   V170["✅ v17.0 Pro Broadcast & Cloud-Free Mesh\nNDI/ST2110互換LANバス(15 WGSL)・ライブ多言語字幕\nP2P E2EE同期＆音声通話・カラーパネル連携(132 MCP)"]
   V180["✅ v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界＆Boids群衆\nSMPTE DCP/IMF(16 WGSL)・耐量子WOTS+＆RSアーカイブ(136 MCP)"]
   V190["✅ v19.0 Neural Optical Flow & ICVFX\nOptical Flow 2.0(17 WGSL)・ICVFX LEDウォール\nプロシージャルFoley・ZK C2PA来歴証明(140 MCP)"]
-  V200["🚧 v20.0 Neural Relight & 4DGS & Spatial Audio 2.0\n固有画像分解リライティング・4DGS彫刻\n物理音響レイトレーシングIR・一括QAオートパイロット"]
-  V210["📋 v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak QC"]
+  V200["✅ v20.0 Neural Relight & 4DGS & Spatial Audio 2.0\n固有画像分解リライティング(18 WGSL)・4DGS彫刻\n物理音響レイトレーシングIR・一括QAオートパイロット(144 MCP)"]
+  V210["🚧 v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak QC"]
   V220["📋 v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL完全統合"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220
@@ -66,8 +66,8 @@ flowchart LR
 | **v17.0** | Pro Broadcast, Live Motion & Cloud-Free Mesh（NDI/SMPTE ST 2110 互換 LAN 低遅延バス＆15 WGSL・ライブ字幕翻訳＆多言語焼込配信・P2P E2EE 素材同期＆カーソル通話・Euphonix/Tangent カラーパネル＆132 MCP） | **#85〜#88** | ✅ 完了 |
 | **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/Boids 群衆・SMPTE DCP/IMF マスタリング＆16 WGSL・耐量子 WOTS+＆GF(2^8) RS 50 年アーカイブ＆136 MCP） | **#89〜#92** | ✅ 完了 |
 | **v19.0** | Neural Optical Flow, Virtual Production & Generative Cinema Foundry（Optical Flow 2.0＆120/240fps 補間＆17 WGSL・ICVFX LED ウォール視差錐台・プロシージャル Foley 48kHz・ゼロ知識 C2PA 風来歴証明＆140 MCP） | **#93〜#96** | ✅ 完了 |
-| **v20.0** | Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（固有画像分解リライティング・4DGS 彫刻＆再生・物理音響レイトレーシング室内 IR＆ドップラー・一括 QA オートパイロット＆144 MCP） | **#97〜#100** | 🚧 計画中 |
-| **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | 📋 計画中 |
+| **v20.0** | Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（固有画像分解リライティング＆18 WGSL・4DGS 彫刻＆再生・物理音響レイトレーシング室内 IR＆ドップラー・一括 QA オートパイロット＆144 MCP） | **#97〜#100** | ✅ 完了 |
+| **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | 🚧 計画中 |
 | **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | 📋 計画中 |
 
 ---
@@ -683,23 +683,31 @@ flowchart LR
 
 ---
 
-## 🚧 v20.0（計画中）：Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（#97〜#100）
+## ✅ v20.0（実装済み）：Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（#97〜#100）
 
-### 97. 固有画像分解（Albedo / Shading / Specular 分離）＆ 決定論 AI ポートレート再ライティング
-- **計画概要**: 単一フレームを Albedo・Shading・Specular 層へ Pure-Rust 決定論分解し、仮想 3 点照明・色温度・リムライトを後から再照明（第 18 WGSL シェーダー搭載）。
+### 97. ~~固有画像分解（Albedo / Shading / Specular 分離）＆ 決定論 AI ポートレート再ライティング~~ ✅ 実装済み（v20.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `NeuralRelightConfig` / `RelightPreset`（Rembrandt / RimCyberpunk / GoldenHour / StudioSoftbox / FilmNoir）/ `VirtualRelightLamp` / `IntrinsicDecompositionSummary`（`Scene::neural_relight` / `EditCommand::SetNeuralRelight`）、Planckian 色温度変換 `kelvin_to_linear_rgb`、プリセット 3 点照明生成 `lamps_for_relight_preset`、エッジ保存 Retinex 固有画像分解（Albedo / Shading / Specular）`decompose_intrinsic_luma_buffers`、**第 18 本目の組み込み WGSL Compute シェーダー `INTRINSIC_RELIGHT_V200_WGSL`**（全 18 本 Naga 静的検証済）、および仮想 3 点再照明＆スペキュラ再合成パス `apply_neural_relight_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「💡 固有画像分解（Albedo/Shading/Specular）＆ ポートレート再ライティング (#97)」タブ、MCP `apply_intrinsic_neural_relighting` ツール。
 
-### 98. 3D Gaussian Splatting インタラクティブ彫刻・色補正・時間変化 4DGS 再生エンジン
-- **計画概要**: 3DGS 点群に対する球形ブラシ彫刻・クロップ・球面調和色補正および時間キーフレーム変形による 4DGS ボリューメトリック動画再生。
+### 98. ~~3D Gaussian Splatting インタラクティブ彫刻・色補正・時間変化 4DGS 再生エンジン~~ ✅ 実装済み（v20.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `Volumetric4DgsConfig` / `SplatSculptOpKind`（Carve / Inflate / Smooth / Tint / CropOutside）/ `FourDgsDeformMode`（Static / Breathing / OrbitTwist / WaveFlow）/ `SplatSculptStroke` / `Evaluated4DgsSplat`（`Scene::volumetric_4dgs` / `EditCommand::SetVolumetric4Dgs`）、任意時刻の球面調和（SH）色補正・ブラシ彫刻・時間キーフレーム 4DGS 評価 `evaluate_4dgs_splats_at_time`、および奥行きソート楕円ガウススプラット投影パス `apply_volumetric_4dgs_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🧊 3DGS インタラクティブ彫刻・SH 色補正 ＆ 時間変化 4DGS 再生エンジン (#98)」タブ、MCP `sculpt_and_render_4dgs_volume` ツール。
 
-### 99. 物理音響レイトレーシング室内残響（3D 部屋ジオメトリ IR 生成 ＆ 動的ドップラー効果）
-- **計画概要**: 部屋の寸法・壁面吸音係数・リスナー/音源軌跡から Pure-Rust 鏡像法＋レイトレーシングでステレオ/バイノーラル IR を合成し、移動音源のドップラー変調を適用。
+### 99. ~~物理音響レイトレーシング室内残響（3D 部屋ジオメトリ IR 生成 ＆ 動的ドップラー効果）~~ ✅ 実装済み（v20.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `AcousticRayRoomConfig` / `RoomMaterialPreset`（AnechoicBooth / WoodStudio / ConcertHall / ConcreteGarage / CathedralStone）/ `AcousticRayIrReport`（`Scene::acoustic_ray_room` / `EditCommand::SetAcousticRayRoom`）、相対速度ドップラー周波数比 `compute_doppler_pitch_ratio`、3D 鏡像法（Image-Source Method）によるステレオ/バイノーラル IR 合成＆Sabine RT60 算出 `synthesize_room_raytraced_stereo_ir`、移動音源ドップラー変調＋ステレオ畳み込み `convolve_mono_with_stereo_ir_doppler`、および音響マップ・RT60 HUD パス `apply_acoustic_ray_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🏛 物理音響レイトレーシング室内残響（3D IR）＆ 動的ドップラー効果 (#99)」タブ、MCP `simulate_raytraced_room_acoustics_doppler` ツール。
 
-### 100. マルチシーン・マルチ解像度 一括 QA オートパイロット（PSE 光過敏/黒味/音割れ/リップシンク自動修正）
-- **計画概要**: ITU-R BT.1702 光過敏性フラッシュ・無音/黒味・True Peak 超過・音ズレを一括スキャンし、1-Undo 修正コマンド群を自動生成（全 144 MCP ツール / 20 ドメイン）。
+### 100. ~~マルチシーン・マルチ解像度 一括 QA オートパイロット（PSE 光過敏/黒味/音割れ/リップシンク自動修正）~~ ✅ 実装済み（v20.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `QaAutopilotConfig` / `QaAutopilotReport` / `QaAutopilotFinding` / `QaIssueKind` / `QaIssueSeverity`（`Scene::qa_autopilot` / `EditCommand::SetQaAutopilot`）、ITU-R BT.1702 光過敏性（PSE）フラッシュ・黒味ギャップ・True Peak 超過・EBU R37 リップシンク・低コントラスト字幕・解像度チェックを一括診断する `run_multiscene_qa_autopilot`、1-Undo 自動修正コマンド群 `build_qa_autopilot_autofix_command`、および QA 監査バッジ HUD パス `apply_qa_autopilot_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 マルチシーン・マルチ解像度 一括 QA オートパイロット（PSE/黒味/音割れ/自動修正）(#100)」タブ、MCP `run_multiscene_qa_autopilot_and_fix` ツール（第 20 ドメイン `v200_neural_relight_4dgs`・**全 144 MCP ツール / 20 ドメイン**・**ロードマップ 100 機能達成**）、およびゴールデン視覚回帰テスト `golden_v200_relight_4dgs_acoustic_and_qa_autopilot`。
 
 ---
 
-## 📋 v21.0（計画中）：Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（#101〜#104）
+## 🚧 v21.0（計画中）：Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（#101〜#104）
 
 ### 101. 分散型 LAN マルチマシン GPU レンダーファブリック（自動ノード検出・フレームタイル分割・耐障害再割当）
 - **計画概要**: LAN 内複数ノードのハートビート＆性能スコアに応じて 4K/8K フレームをタイル分割スケジューリングし、ノード離脱時は自動再割当＆SHA-256 結合検証。

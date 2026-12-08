@@ -27,6 +27,7 @@ pub mod v160_render;
 pub mod v170_render;
 pub mod v180_render;
 pub mod v190_render;
+pub mod v200_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -146,6 +147,10 @@ pub use v180_render::{
 pub use v190_render::{
     OPTICAL_FLOW_WARP_V190_WGSL, apply_icvfx_led_wall_pass, apply_optical_flow_v2_pass,
     apply_procedural_foley_hud_pass, apply_zk_provenance_badge_pass,
+};
+pub use v200_render::{
+    INTRINSIC_RELIGHT_V200_WGSL, apply_acoustic_ray_hud_pass, apply_neural_relight_pass,
+    apply_qa_autopilot_hud_pass, apply_volumetric_4dgs_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

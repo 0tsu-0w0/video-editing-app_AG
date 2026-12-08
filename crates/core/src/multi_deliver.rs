@@ -262,6 +262,10 @@ pub fn build_reformatted_scene_command(
         virtual_prod_icvfx: src.virtual_prod_icvfx.clone(),
         procedural_foley: src.procedural_foley.clone(),
         zk_provenance: src.zk_provenance.clone(),
+        neural_relight: src.neural_relight.clone(),
+        volumetric_4dgs: src.volumetric_4dgs.clone(),
+        acoustic_ray_room: src.acoustic_ray_room.clone(),
+        qa_autopilot: src.qa_autopilot.clone(),
         layers: new_layers,
     };
 

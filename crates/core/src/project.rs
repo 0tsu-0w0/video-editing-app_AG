@@ -2041,6 +2041,18 @@ pub struct Scene {
     /// v19.0 #96: ゼロ知識 C2PA 風来歴証明（マークル木コミットメント）設定
     #[serde(default)]
     pub zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig,
+    /// v20.0 #97: 固有画像分解＆決定論ポートレート再ライティング設定
+    #[serde(default)]
+    pub neural_relight: crate::v200_neural_relight_4dgs::NeuralRelightConfig,
+    /// v20.0 #98: 3DGS/4DGS ボリューメトリック彫刻＆再生設定
+    #[serde(default)]
+    pub volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig,
+    /// v20.0 #99: 物理音響レイトレーシング室内残響＆ドップラー設定
+    #[serde(default)]
+    pub acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig,
+    /// v20.0 #100: マルチシーン一括 QA オートパイロット設定
+    #[serde(default)]
+    pub qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2096,6 +2108,10 @@ impl Scene {
             virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig::default(),
             procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig::default(),
             zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig::default(),
+            neural_relight: crate::v200_neural_relight_4dgs::NeuralRelightConfig::default(),
+            volumetric_4dgs: crate::v200_neural_relight_4dgs::Volumetric4DgsConfig::default(),
+            acoustic_ray_room: crate::v200_neural_relight_4dgs::AcousticRayRoomConfig::default(),
+            qa_autopilot: crate::v200_neural_relight_4dgs::QaAutopilotConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),
