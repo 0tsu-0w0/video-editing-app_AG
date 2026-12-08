@@ -628,6 +628,22 @@ pub enum EditCommand {
     SetCameraRawDevelop {
         camera_raw: crate::v160_cinema_vfx::CameraRawDevelopConfig,
     },
+    /// v17.0 #85: アクティブシーンの NDI / SMPTE ST 2110 LAN 低遅延バス設定を更新する
+    SetBroadcastBus {
+        broadcast_bus: crate::v170_broadcast_mesh::BroadcastBusConfig,
+    },
+    /// v17.0 #86: アクティブシーンのライブ字幕リアルタイム翻訳＆多言語焼込設定を更新する
+    SetLiveMultilingualCaptions {
+        live_multilingual_captions: crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig,
+    },
+    /// v17.0 #87: アクティブシーンの P2P E2EE アセット同期＆ライブカーソル通話設定を更新する
+    SetP2pMeshCollab {
+        p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig,
+    },
+    /// v17.0 #88: アクティブシーンの Euphonix / Tangent ハードウェアカラーパネル設定を更新する
+    SetColorPanelMapping {
+        color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -756,6 +772,10 @@ impl EditCommand {
             Self::SetDeepCompositing { .. } => "set_deep_compositing",
             Self::SetSlam6Dof { .. } => "set_slam_6dof",
             Self::SetCameraRawDevelop { .. } => "set_camera_raw_develop",
+            Self::SetBroadcastBus { .. } => "set_broadcast_bus",
+            Self::SetLiveMultilingualCaptions { .. } => "set_live_multilingual_captions",
+            Self::SetP2pMeshCollab { .. } => "set_p2p_mesh_collab",
+            Self::SetColorPanelMapping { .. } => "set_color_panel_mapping",
             Self::Batch { .. } => "batch_execute",
         }
     }

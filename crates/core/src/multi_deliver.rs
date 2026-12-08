@@ -250,6 +250,10 @@ pub fn build_reformatted_scene_command(
         deep_compositing: src.deep_compositing.clone(),
         slam_ar: src.slam_ar.clone(),
         camera_raw: src.camera_raw.clone(),
+        broadcast_bus: src.broadcast_bus.clone(),
+        live_multilingual_captions: src.live_multilingual_captions.clone(),
+        p2p_mesh_collab: src.p2p_mesh_collab.clone(),
+        color_panel_mapping: src.color_panel_mapping.clone(),
         layers: new_layers,
     };
 
