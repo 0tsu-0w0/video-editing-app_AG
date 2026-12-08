@@ -25,6 +25,7 @@ pub mod v140_render;
 pub mod v150_render;
 pub mod v160_render;
 pub mod v170_render;
+pub mod v180_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -135,6 +136,11 @@ pub use v170_render::{
     apply_color_panel_surface_hud_pass, apply_live_multilingual_caption_burnin_pass,
     apply_p2p_mesh_peer_cursor_overlay_pass, pack_linear_frame_to_st2110_uyvy422,
     unpack_st2110_uyvy422_to_linear,
+};
+pub use v180_render::{
+    DCP_XYZ_D65_12BIT_V180_WGSL, apply_autonomous_director_hud_pass, apply_dcp_imf_mastering_pass,
+    apply_pq_archive_seal_hud_pass, apply_procedural_world_background_pass,
+    decode_dcp_xyz12_to_linear_image, encode_linear_image_to_dcp_xyz12,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

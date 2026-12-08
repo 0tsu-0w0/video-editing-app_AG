@@ -301,6 +301,12 @@ pub(super) fn apply_command(
                     crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig::default(),
                 p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig::default(),
                 color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig::default(),
+                autonomous_director: crate::v180_cinema_archive::AutonomousDirectorConfig::default(
+                ),
+                procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig::default(),
+                cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig::default(
+                ),
+                pq_archive: crate::v180_cinema_archive::PqArchiveConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1778,6 +1784,55 @@ pub(super) fn apply_command(
             next.ball_sensitivity = next.ball_sensitivity.clamp(0.02, 2.0);
             next.ring_sensitivity = next.ring_sensitivity.clamp(0.02, 2.0);
             scene.color_panel_mapping = next;
+            Ok(())
+        }
+        EditCommand::SetAutonomousDirector {
+            autonomous_director,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = autonomous_director.clone();
+            next.camera_count = next.camera_count.clamp(2, 9);
+            next.min_shot_duration_sec = next.min_shot_duration_sec.clamp(0.5, 10.0);
+            next.max_shot_duration_sec = next
+                .max_shot_duration_sec
+                .clamp(next.min_shot_duration_sec + 0.5, 30.0);
+            next.bgm_swell_strength = next.bgm_swell_strength.clamp(0.0, 1.0);
+            scene.autonomous_director = next;
+            Ok(())
+        }
+        EditCommand::SetProceduralWorld { procedural_world } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = procedural_world.clone();
+            next.terrain_octaves = next.terrain_octaves.clamp(1, 8);
+            next.city_density = next.city_density.clamp(0.0, 1.0);
+            next.weather_intensity = next.weather_intensity.clamp(0.0, 1.0);
+            next.crowd_boids_count = next.crowd_boids_count.clamp(0, 96);
+            next.fog_density = next.fog_density.clamp(0.0, 1.0);
+            scene.procedural_world = next;
+            Ok(())
+        }
+        EditCommand::SetCinemaMastering { cinema_mastering } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = cinema_mastering.clone();
+            next.target_bitrate_mbps = next.target_bitrate_mbps.clamp(20.0, 1000.0);
+            scene.cinema_mastering = next;
+            Ok(())
+        }
+        EditCommand::SetPqArchive { pq_archive } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = pq_archive.clone();
+            next.retention_years = next.retention_years.clamp(5, 200);
+            next.data_shards = next.data_shards.clamp(2, 16);
+            next.parity_shards = next.parity_shards.clamp(1, 8);
+            scene.pq_archive = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

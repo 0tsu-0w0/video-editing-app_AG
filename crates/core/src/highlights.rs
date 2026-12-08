@@ -384,6 +384,10 @@ pub fn build_shorts_clip_scene_command(
             crate::v170_broadcast_mesh::LiveMultilingualCaptionConfig::default(),
         p2p_mesh_collab: crate::v170_broadcast_mesh::P2pMeshCollabConfig::default(),
         color_panel_mapping: crate::v170_broadcast_mesh::ColorPanelMappingConfig::default(),
+        autonomous_director: crate::v180_cinema_archive::AutonomousDirectorConfig::default(),
+        procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig::default(),
+        cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig::default(),
+        pq_archive: crate::v180_cinema_archive::PqArchiveConfig::default(),
         layers: new_layers,
     };
 

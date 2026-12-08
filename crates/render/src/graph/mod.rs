@@ -1050,6 +1050,65 @@ impl RenderGraph {
             }
         }
 
+        // v18.0 #90: プロシージャル 3D 世界・気象・群衆ジェネレータ（透過背景へ決定論合成）
+        if depth == 0 && scene.procedural_world.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v180_render::apply_procedural_world_background_pass(
+                &mut canvas,
+                &scene.procedural_world,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ProceduralWorld3D".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v18.0 #89: 自律マルチカム監督 AI 感情曲線スパークライン HUD
+        if depth == 0
+            && scene.autonomous_director.enabled
+            && scene.autonomous_director.show_director_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v180_render::apply_autonomous_director_hud_pass(
+                &mut canvas,
+                &scene.autonomous_director,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "AutonomousDirectorHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v18.0 #91: SMPTE DCP / IMF 劇場マスタリング（XYZ D65 12-bit プレビュー＆スコープ HUD）
+        if depth == 0 && scene.cinema_mastering.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v180_render::apply_dcp_imf_mastering_pass(&mut canvas, &scene.cinema_mastering);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "DcpImfMastering".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v18.0 #92: 耐量子署名＆自己修復パリティ検証済みアーカイブシール HUD
+        if depth == 0 && scene.pq_archive.enabled && scene.pq_archive.last_verified_ok {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v180_render::apply_pq_archive_seal_hud_pass(&mut canvas, &scene.pq_archive);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "PqArchiveSealHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

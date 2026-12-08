@@ -52,6 +52,7 @@ pub mod v140_ecosystem;
 pub mod v150_hyperreal;
 pub mod v160_cinema_vfx;
 pub mod v170_broadcast_mesh;
+pub mod v180_cinema_archive;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -349,6 +350,19 @@ pub use v170_broadcast_mesh::{
     generate_st2110_sdp_manifest, hmac_sha256, ingest_live_audio_chunk_caption,
     resolve_active_caption_at_time, split_asset_to_sync_chunks, translate_live_caption_offline,
     verify_broadcast_udp_loopback,
+};
+pub use v180_cinema_archive::{
+    AutonomousDirectorConfig, AutonomousDirectorReport, BoidAgent2D, CinemaMasteringPackageConfig,
+    DcpImfComplianceIssue, DcpImfComplianceReport, DcpImfReelSpec, DirectorCameraCue,
+    EmotionCurveSample, EmotionPacingArc, MasteringPackageFormat, ParityArchiveBundle,
+    ParityShardBlock, PqArchiveConfig, PqArchiveSignature, PqKeypairSummary, PqSignatureScheme,
+    ProceduralWorldConfig, WeatherCondition, WorldBiomePreset, audit_dcp_imf_compliance,
+    build_50_year_repro_manifest_json, build_autonomous_director_markers_command,
+    encode_gf256_rs_parity_archive, generate_smpte_assetmap_xml, generate_smpte_cpl_xml,
+    generate_smpte_pkl_xml, linear_srgb_to_xyz_d65_12bit, parse_world_prompt_to_config,
+    pq_wots_keygen_and_sign, pq_wots_verify, recover_gf256_rs_parity_archive,
+    sample_procedural_fbm_height, simulate_crowd_boids_at_time, synthesize_emotion_curve_and_cues,
+    xyz_d65_12bit_to_linear_srgb,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

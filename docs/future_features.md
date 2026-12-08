@@ -1,8 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-07  
-> **v0.1〜v17.0 全 88/92 項目 実装済み（全 132 MCP ツール / 17 ドメイン・全 15 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v0.1〜v16.0 の全機能に加え、**v17.0「Pro Broadcast, Live Motion & Cloud-Free Mesh」（#85〜#88）— NDI / SMPTE ST 2110-20/30 互換 LAN 低遅延ビデオ＆オーディオバス（PTP IEEE 1588-2008・CRC-32 パケット・RFC 4566 SDP・第 15 本目 WGSL シェーダー `BROADCAST_YUV_PACK_V170_WGSL`）・ライブ字幕リアルタイム翻訳＆多言語同時焼込配信（オフライン用語集＆WebVTT）・クラウドレス P2P E2EE（ChaCha20+HMAC-SHA256）アセット差分同期＆ライブカーソル＆G.711 μ-law 音声通話・Euphonix / Tangent 互換ハードウェアカラーパネル双方向マッピング** を完全実装しました。  
-> **v0.8〜v17.0 全 88 項目が完全実装済み**、残る最終マイルストーン **v18.0（#89〜#92）** を次期計画中です。
+> **v0.1〜v18.0 全 92/92 項目（100%）完全実装済み（全 136 MCP ツール / 18 ドメイン・全 16 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v0.1〜v17.0 の全機能に加え、最終マイルストーン **v18.0「Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive」（#89〜#92）— 自律マルチカム監督 AI＆感情曲線ペーシング最適化・日英プロンプト対応プロシージャル 3D 世界/気象/Boids 群衆ジェネレータ・SMPTE DCP ＆ IMF 劇場/配信マスタリング（CIE XYZ D65 12-bit・第 16 本目 WGSL シェーダー `DCP_XYZ_D65_12BIT_V180_WGSL`・CPL/PKL/ASSETMAP XML）・耐量子 WOTS+ (SHA-256) ハッシュベース署名＆GF(2^8) Reed-Solomon 自己修復パリティ 50 年長期アーカイブ** を完全実装し、**全 92 項目のロードマップを 100% 達成**しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -29,7 +28,7 @@ flowchart LR
   V150["✅ v15.0 Hyper-Real GPU・3DGS・Atmos\nGPU直結スワップチェーン(13 WGSL)・並列フィルムストリップ/波形ピラミッド\n3DGS(.ply)/NeRF合成・Dolby Atmos ADM BWF(124 MCP)"]
   V160["✅ v16.0 Cinema VFX Studio Pro\nローカルAIインペインティング＆ロト2.0・Deep合成(.vedeep)\n6DoF SLAMカメラ追跡・RAW/DNGデベイヤ(14 WGSL / 128 MCP)"]
   V170["✅ v17.0 Pro Broadcast & Cloud-Free Mesh\nNDI/ST2110互換LANバス(15 WGSL)・ライブ多言語字幕\nP2P E2EE同期＆音声通話・カラーパネル連携(132 MCP)"]
-  V180["🗺 v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界生成\nSMPTE DCP/IMFマスタリング・耐量子署名アーカイブ"]
+  V180["✅ v18.0 Autonomous Cinema & PQ Archive\n自律マルチカム監督AI・プロシージャル3D世界＆Boids群衆\nSMPTE DCP/IMF(16 WGSL)・耐量子WOTS+＆RSアーカイブ(136 MCP)"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180
 ```
@@ -61,7 +60,7 @@ flowchart LR
 | **v15.0** | Hyper-Real GPU Engine, 3D Gaussian Splatting & Spatial Atmos Audio（GPU プレビュー直結スワップチェーン＆13 WGSL・並列フィルムストリップ＆4 段階波形ピラミッド・3DGS `.ply`/NeRF 合成・Dolby Atmos ADM BWF＆3D 空間音響＆124 MCP） | **#77〜#80** | ✅ 完了 |
 | **v16.0** | Cinema VFX Studio Pro（ローカル AI インペインティング＆ロトマット 2.0・マルチレイヤー Deep Compositing・6DoF SLAM カメラ追跡＆AR オクルージョン・Camera RAW/DNG/ARRIRAW デベイヤ＆14 WGSL＆128 MCP） | **#81〜#84** | ✅ 完了 |
 | **v17.0** | Pro Broadcast, Live Motion & Cloud-Free Mesh（NDI/SMPTE ST 2110 互換 LAN 低遅延バス＆15 WGSL・ライブ字幕翻訳＆多言語焼込配信・P2P E2EE 素材同期＆カーソル通話・Euphonix/Tangent カラーパネル＆132 MCP） | **#85〜#88** | ✅ 完了 |
-| **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/群衆生成・SMPTE DCP/IMF マスタリング・耐量子署名＆自己修復パリティアーカイブ） | **#89〜#92** | 🗺 計画中 |
+| **v18.0** | Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（自律マルチカム監督 AI＆感情曲線最適化・プロシージャル 3D 世界/気象/Boids 群衆・SMPTE DCP/IMF マスタリング＆16 WGSL・耐量子 WOTS+＆GF(2^8) RS 50 年アーカイブ＆136 MCP） | **#89〜#92** | ✅ 完了 |
 
 ---
 
@@ -628,19 +627,27 @@ flowchart LR
 
 ---
 
-## 🗺 v18.0（計画中）：Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（#89〜#92）
+## ✅ v18.0（実装済み）：Next-Gen Autonomous Cinema & Post-Quantum Long-Term Archive（#89〜#92）
 
-### 89. 自律マルチカム監督 AI ＆ 感情曲線ペーシング最適化 🗺 計画中
-- 話者発話・表情・視線・音声エネルギーから視聴者の感情曲線をモデル化し、マルチカム自動スイッチング・インサート挿入・BGM 盛り上がりを自律演出する監督エージェント。
+### 89. ~~自律マルチカム監督 AI ＆ 感情曲線ペーシング最適化~~ ✅ 実装済み（v18.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `AutonomousDirectorConfig` / `EmotionPacingArc`（4 演出アーク）/ `EmotionCurveSample` / `DirectorCameraCue`（`Scene::autonomous_director` / `EditCommand::SetAutonomousDirector`）、視聴者感情曲線＆自動スイッチング／ピーク B-Roll キューシート生成 `synthesize_emotion_curve_and_cues`・1-Undo タイムラインマーカー一括配置 `build_autonomous_director_markers_command`、および感情曲線スパークライン＆アクティブカメラ HUD `apply_autonomous_director_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: AI & Collab Hub 内「🎬 自律マルチカム監督 AI ＆ 感情曲線ペーシング最適化 (#89)」タブ、MCP `direct_autonomous_multicam_pacing` ツール。
 
-### 90. プロシージャル 3D 世界・気象・群衆ジェネレータ 🗺 計画中
-- ノード＆テキストプロンプトから地形・都市ブロック・雨雪雷・群衆ボイド（Boids）を完全オフライン決定論生成し、3DGS/PBR カメラ空間へ即座に背景配置。
+### 90. ~~プロシージャル 3D 世界・気象・群衆ジェネレータ~~ ✅ 実装済み（v18.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ProceduralWorldConfig` / `WorldBiomePreset`（アルプス・サイバーパンク都市・砂漠渓谷・海洋群島）/ `WeatherCondition`（晴天・豪雨・吹雪・雷雨）（`Scene::procedural_world` / `EditCommand::SetProceduralWorld`）、日英オフラインプロンプト解析 `parse_world_prompt_to_config`、マルチオクターブ fBm フラクタル地形 `sample_procedural_fbm_height`、Craig Reynolds Boids 3 ルール群衆シミュレーション `simulate_crowd_boids_at_time`、および透過背景プロシージャル合成パス `apply_procedural_world_background_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🌍 プロシージャル 3D 世界・気象・群衆ジェネレータ (#90)」タブ、MCP `generate_procedural_3d_world_weather_crowd` ツール。
 
-### 91. SMPTE DCP ＆ IMF 劇場・配信マスタリングパッケージャー 🗺 計画中
-- XYZ D65 12-bit 変換・SMPTE CPL/PKL/ASSETMAP XML 生成・Dolby Atmos ADM BWF 連携を備えた劇場用 DCP ＆ 放送/配信用 IMF 互換マスタリング出力と準拠検証。
+### 91. ~~SMPTE DCP ＆ IMF 劇場・配信マスタリングパッケージャー~~ ✅ 実装済み（v18.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `CinemaMasteringPackageConfig` / `MasteringPackageFormat`（DCP 2K / DCP 4K / IMF App #2E）（`Scene::cinema_mastering` / `EditCommand::SetCinemaMastering`）、CIE 1931 XYZ D65 12-bit (2.6γ / DCI 48:52.37) 往復変換 `linear_srgb_to_xyz_d65_12bit` / `xyz_d65_12bit_to_linear_srgb`、SMPTE CPL/PKL/ASSETMAP XML 生成 `generate_smpte_cpl_xml` / `generate_smpte_pkl_xml` / `generate_smpte_assetmap_xml`、Dolby Atmos ADM 連携準拠監査 `audit_dcp_imf_compliance`、第 16 本目の組み込み WGSL Compute シェーダー `DCP_XYZ_D65_12BIT_V180_WGSL`（全 16 本 Naga 静的検証済）、および DCI Scope ガイド＆XYZ12 プレビュー `apply_dcp_imf_mastering_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🎞 SMPTE DCP ＆ IMF 劇場・配信マスタリングパッケージャー (#91)」タブ、MCP `package_smpte_dcp_imf_master` ツール。
 
-### 92. 耐量子署名 ＆ 自己修復パリティ付き長期保存アーカイブ 🗺 計画中
-- プロジェクト全資産・再現環境マニフェストに対し、ポスト量子ハッシュベース署名と Reed-Solomon 互換自己修復パリティブロックを付与する 50 年長期保存アーカイブ基盤。
+### 92. ~~耐量子署名 ＆ 自己修復パリティ付き長期保存アーカイブ~~ ✅ 実装済み（v18.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `PqArchiveConfig` / `PqSignatureScheme` / `ParityArchiveBundle`（`Scene::pq_archive` / `EditCommand::SetPqArchive`）、Pure-Rust ゼロ依存ポスト量子 Winternitz OTS+ (w=16, SHA-256 ハッシュチェーン＋チェックサム) 署名＆検証 `pq_wots_keygen_and_sign` / `pq_wots_verify`、Systematic Cauchy GF(2^8)（原始多項式 `0x11D`）Reed-Solomon 互換自己修復パリティ符号化＆任意シャード消失ガウス消去復元 `encode_gf256_rs_parity_archive` / `recover_gf256_rs_parity_archive`、50 年再現環境マニフェスト `build_50_year_repro_manifest_json`、および検証済みアーカイブシール HUD `apply_pq_archive_seal_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 耐量子署名（WOTS+）＆ 自己修復パリティ（GF(2^8) RS）50 年アーカイブ (#92)」タブ、MCP `seal_and_recover_pq_parity_archive` ツール（第 18 ドメイン `v180_cinema_archive`・**全 136 MCP ツール / 18 ドメイン・全 92/92 項目 100% 達成**）、およびゴールデン視覚回帰テスト `golden_v180_director_world_dcp_and_pq_archive`。
 
 ---
 
