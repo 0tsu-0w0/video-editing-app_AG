@@ -660,6 +660,22 @@ pub enum EditCommand {
     SetPqArchive {
         pq_archive: crate::v180_cinema_archive::PqArchiveConfig,
     },
+    /// v19.0 #93: アクティブシーンの Optical Flow 2.0 ＆ 120/240fps リタイム設定を更新する
+    SetOpticalFlowV2 {
+        optical_flow_v2: crate::v190_neural_icvfx::OpticalFlowV2Config,
+    },
+    /// v19.0 #94: アクティブシーンのバーチャルプロダクション ICVFX 設定を更新する
+    SetVirtualProdIcvfx {
+        virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig,
+    },
+    /// v19.0 #95: アクティブシーンのプロシージャル Foley ＆ 効果音設定を更新する
+    SetProceduralFoley {
+        procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig,
+    },
+    /// v19.0 #96: アクティブシーンのゼロ知識 C2PA 風来歴証明設定を更新する
+    SetZkProvenance {
+        zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -796,6 +812,10 @@ impl EditCommand {
             Self::SetProceduralWorld { .. } => "set_procedural_world",
             Self::SetCinemaMastering { .. } => "set_cinema_mastering",
             Self::SetPqArchive { .. } => "set_pq_archive",
+            Self::SetOpticalFlowV2 { .. } => "set_optical_flow_v2",
+            Self::SetVirtualProdIcvfx { .. } => "set_virtual_prod_icvfx",
+            Self::SetProceduralFoley { .. } => "set_procedural_foley",
+            Self::SetZkProvenance { .. } => "set_zk_provenance",
             Self::Batch { .. } => "batch_execute",
         }
     }

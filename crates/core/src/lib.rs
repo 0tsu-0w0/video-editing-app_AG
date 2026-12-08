@@ -53,6 +53,7 @@ pub mod v150_hyperreal;
 pub mod v160_cinema_vfx;
 pub mod v170_broadcast_mesh;
 pub mod v180_cinema_archive;
+pub mod v190_neural_icvfx;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -363,6 +364,16 @@ pub use v180_cinema_archive::{
     pq_wots_keygen_and_sign, pq_wots_verify, recover_gf256_rs_parity_archive,
     sample_procedural_fbm_height, simulate_crowd_boids_at_time, synthesize_emotion_curve_and_cues,
     xyz_d65_12bit_to_linear_srgb,
+};
+pub use v190_neural_icvfx::{
+    FoleyEventCue, FoleyEventKind, FoleySynthSummary, IcvfxFrustumReport, LedWallGeometry,
+    OpticalFlowField2D, OpticalFlowRetimeReport, OpticalFlowV2Config, ProceduralFoleyConfig,
+    ProvenanceClaimKind, ProvenanceEditStep, VirtualProdIcvfxConfig, ZkMerkleDisclosureProof,
+    ZkProvenanceConfig, analyze_optical_flow_retime, build_foley_markers_command,
+    build_zk_provenance_merkle_proof, commit_provenance_step, compute_icvfx_frustum_projection,
+    estimate_bidirectional_optical_flow, export_c2pa_compatible_manifest_json,
+    plan_foley_cues_for_duration, synthesize_interpolated_frame_rgba,
+    synthesize_procedural_foley_stereo_pcm, verify_zk_provenance_proof,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

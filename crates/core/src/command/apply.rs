@@ -307,6 +307,10 @@ pub(super) fn apply_command(
                 cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig::default(
                 ),
                 pq_archive: crate::v180_cinema_archive::PqArchiveConfig::default(),
+                optical_flow_v2: crate::v190_neural_icvfx::OpticalFlowV2Config::default(),
+                virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig::default(),
+                procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig::default(),
+                zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1833,6 +1837,53 @@ pub(super) fn apply_command(
             next.data_shards = next.data_shards.clamp(2, 16);
             next.parity_shards = next.parity_shards.clamp(1, 8);
             scene.pq_archive = next;
+            Ok(())
+        }
+        EditCommand::SetOpticalFlowV2 { optical_flow_v2 } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = optical_flow_v2.clone();
+            next.target_fps = next.target_fps.clamp(24.0, 240.0);
+            next.pyramid_levels = next.pyramid_levels.clamp(1, 4);
+            next.smoothness_alpha = next.smoothness_alpha.clamp(0.05, 10.0);
+            next.occlusion_threshold = next.occlusion_threshold.clamp(0.1, 16.0);
+            next.shutter_angle_deg = next.shutter_angle_deg.clamp(0.0, 360.0);
+            next.retime_factor = next.retime_factor.clamp(0.1, 4.0);
+            scene.optical_flow_v2 = next;
+            Ok(())
+        }
+        EditCommand::SetVirtualProdIcvfx { virtual_prod_icvfx } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = virtual_prod_icvfx.clone();
+            next.wall_radius_m = next.wall_radius_m.clamp(2.0, 30.0);
+            next.wall_width_m = next.wall_width_m.clamp(2.0, 60.0);
+            next.wall_height_m = next.wall_height_m.clamp(2.0, 20.0);
+            next.pixel_pitch_mm = next.pixel_pitch_mm.clamp(0.9, 10.0);
+            next.camera_fov_deg = next.camera_fov_deg.clamp(15.0, 110.0);
+            next.inner_frustum_overscan = next.inner_frustum_overscan.clamp(1.0, 1.5);
+            next.moire_lowpass_strength = next.moire_lowpass_strength.clamp(0.0, 1.0);
+            scene.virtual_prod_icvfx = next;
+            Ok(())
+        }
+        EditCommand::SetProceduralFoley { procedural_foley } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = procedural_foley.clone();
+            next.sample_rate = next.sample_rate.clamp(8_000, 96_000);
+            next.master_gain_db = next.master_gain_db.clamp(-36.0, 6.0);
+            next.room_reverb_mix = next.room_reverb_mix.clamp(0.0, 0.75);
+            scene.procedural_foley = next;
+            Ok(())
+        }
+        EditCommand::SetZkProvenance { zk_provenance } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.zk_provenance = zk_provenance.clone();
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

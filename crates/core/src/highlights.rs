@@ -388,6 +388,10 @@ pub fn build_shorts_clip_scene_command(
         procedural_world: crate::v180_cinema_archive::ProceduralWorldConfig::default(),
         cinema_mastering: crate::v180_cinema_archive::CinemaMasteringPackageConfig::default(),
         pq_archive: crate::v180_cinema_archive::PqArchiveConfig::default(),
+        optical_flow_v2: crate::v190_neural_icvfx::OpticalFlowV2Config::default(),
+        virtual_prod_icvfx: crate::v190_neural_icvfx::VirtualProdIcvfxConfig::default(),
+        procedural_foley: crate::v190_neural_icvfx::ProceduralFoleyConfig::default(),
+        zk_provenance: crate::v190_neural_icvfx::ZkProvenanceConfig::default(),
         layers: new_layers,
     };
 

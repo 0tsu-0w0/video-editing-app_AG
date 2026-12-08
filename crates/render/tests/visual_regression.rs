@@ -979,7 +979,7 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
 
     // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 16);
+    assert_eq!(stats.validated_shader_count, 17);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 16);
+    assert_eq!(checks.len(), 17);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 16);
+    assert_eq!(checks.len(), 17);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 16);
+    assert_eq!(checks.len(), 17);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1382,7 +1382,7 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
 
     // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 16);
+    assert_eq!(tel.validated_wgsl_count, 17);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 16);
+    assert_eq!(checks.len(), 17);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1569,7 +1569,7 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
 
     // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 16);
+    assert_eq!(checks.len(), 17);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1649,8 +1649,121 @@ fn golden_v180_director_world_dcp_and_pq_archive() {
     let back = ve_render::decode_dcp_xyz12_to_linear_image(&xyz12, 320, 180);
     assert_eq!(back.width, 320);
 
-    // 全 16 本 WGSL 検証
+    // 全 17 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 16);
+    assert_eq!(checks.len(), 17);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v190_optical_flow_icvfx_foley_and_zk_provenance() {
+    let mut proj = Project::new(
+        "GoldenV190",
+        ProjectSettings {
+            width: 320,
+            height: 180,
+            ..ProjectSettings::default()
+        },
+    );
+    let scene_id = proj.active_scene_id;
+    let mut bus = ve_core::CommandBus::new();
+
+    // 背景シェイプを追加して Optical Flow / ICVFX / Foley / ZK Provenance をすべて有効化
+    {
+        let scene = proj.active_scene_mut().unwrap();
+        scene.layers[0].items.push(TimelineItem::new(
+            "HeroStage",
+            RationalTime::from_seconds(0.0),
+            RationalTime::from_seconds(4.0),
+            ItemKind::Shape {
+                shape: ShapeKind::Rectangle,
+                width: 240.0,
+                height: 120.0,
+                color: RgbaColor {
+                    r: 0.25,
+                    g: 0.55,
+                    b: 0.92,
+                    a: 1.0,
+                },
+            },
+        ));
+    }
+
+    let flow_cfg = ve_core::OpticalFlowV2Config {
+        enabled: true,
+        target_fps: 240.0,
+        ..Default::default()
+    };
+    let icvfx_cfg = ve_core::VirtualProdIcvfxConfig {
+        enabled: true,
+        ..Default::default()
+    };
+    let mut foley_cfg = ve_core::ProceduralFoleyConfig {
+        enabled: true,
+        ..Default::default()
+    };
+    ve_core::plan_foley_cues_for_duration(&mut foley_cfg, 4.0);
+    let mut zk_cfg = ve_core::ZkProvenanceConfig {
+        enabled: true,
+        ..Default::default()
+    };
+    let proof = ve_core::build_zk_provenance_merkle_proof(&zk_cfg, 1);
+    assert!(ve_core::verify_zk_provenance_proof(
+        &proof,
+        &proof.merkle_root_hex
+    ));
+    zk_cfg.last_merkle_root_hex = proof.merkle_root_hex.clone();
+    zk_cfg.last_verified_ok = true;
+
+    for cmd in [
+        ve_core::EditCommand::SetOpticalFlowV2 {
+            optical_flow_v2: flow_cfg,
+        },
+        ve_core::EditCommand::SetVirtualProdIcvfx {
+            virtual_prod_icvfx: icvfx_cfg,
+        },
+        ve_core::EditCommand::SetProceduralFoley {
+            procedural_foley: foley_cfg.clone(),
+        },
+        ve_core::EditCommand::SetZkProvenance {
+            zk_provenance: zk_cfg,
+        },
+    ] {
+        bus.execute(&mut proj, cmd, ve_core::CommandSource::Gui, None)
+            .unwrap();
+    }
+
+    let t = RationalTime::from_seconds(0.75);
+    let mut g1 = RenderGraph::new();
+    let mut g2 = RenderGraph::new();
+    let (f1, rep1) = g1
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    let (f2, _) = g2
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .unwrap();
+    assert_eq!(f1.to_rgba8_srgb(), f2.to_rgba8_srgb());
+    for pass in [
+        "OpticalFlowV2",
+        "VirtualProdIcvfx",
+        "ProceduralFoleyHud",
+        "ZkProvenanceBadge",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    // 48kHz Foley 決定論 PCM 確認
+    let (l, r, summary) = ve_core::synthesize_procedural_foley_stereo_pcm(&foley_cfg, 1.0);
+    assert_eq!(l.len(), 48_000);
+    assert_eq!(r.len(), 48_000);
+    assert!(summary.peak_dbfs > -40.0);
+
+    // 全 17 本 WGSL 検証
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 17);
     assert!(checks.iter().all(|c| c.valid));
 }
