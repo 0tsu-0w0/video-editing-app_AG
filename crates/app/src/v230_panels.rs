@@ -37,7 +37,7 @@ impl Default for V230PanelsState {
     fn default() -> Self {
         Self {
             spatial_status:
-                "Spatial Video / MV-HEVC ステレオ視差＆コンフォート最適化（全 21 WGSL）待機中"
+                "Spatial Video / MV-HEVC ステレオ視差＆コンフォート最適化（全 22 WGSL）待機中"
                     .into(),
             ocio_preview: String::new(),
             ocio_status: "OpenColorIO v2 (.ocio) & ACES 2.0 JMh DRT 待機中".into(),
@@ -131,7 +131,7 @@ impl V230PanelsState {
             .changed();
 
         if ui
-            .button("🧪 コンフォートゾーン解析 ＆ MV-HEVC メタデータ生成 ＋ 全 21 WGSL 検証")
+            .button("🧪 コンフォートゾーン解析 ＆ MV-HEVC メタデータ生成 ＋ 全 22 WGSL 検証")
             .clicked()
         {
             let rep = analyze_spatial_video_comfort_zone(&cfg, w, h);

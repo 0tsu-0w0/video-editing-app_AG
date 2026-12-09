@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-08  
-> **v0.1〜v23.0 累計 112/124 項目完了！（全 156 MCP ツール / 23 ドメイン・全 21 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v22.0（108/108）完全達成に続き、次期ロードマップ **v23.0〜v26.0（#109〜#124）** へ拡張し、第一弾 **v23.0「Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab」（#109〜#112）**（第 21 本目 WGSL シェーダー `SPATIAL_STEREO_V230_WGSL` 含む）を実装しました！
+> **v0.1〜v24.0 累計 116/124 項目完了！（全 160 MCP ツール / 24 ドメイン・全 22 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v24.0「Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall」（#113〜#116）— Pure-Rust Alembic/FBX ASCII 往復・4/9/16 リアルタイムマルチビュー監視ウォール（第 22 本目 WGSL `MULTIVIEW_WALL_V240_WGSL`）・2D/3D タイポグラフィ物理・EBU-TT-D / TTML / IMSC 1.1 放送字幕（ルビ・縦書き準拠）** を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -34,7 +34,7 @@ flowchart LR
   V210["✅ v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット(19 WGSL)\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak(148 MCP)"]
   V220["✅ v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL統合"]
   V230["✅ v23.0 Spatial MV-HEVC & ACES 2.0 & 4-Stem & Film Lab\nMV-HEVC視差最適化(21 WGSL)・OCIO v2/ACES 2.0 DRT\n4-Stem音楽分離・16/35/65mmフィルムラボ(156 MCP)"]
-  V240["📋 v24.0 Pro Interchange 2.0 & Multi-View Wall\nAlembic/FBX往復・4/9/16マルチビュー(22 WGSL)\nタイポ物理・EBU-TT-D/TTML/IMSC1.1字幕"]
+  V240["✅ v24.0 Pro Interchange 2.0 & Multi-View Wall\nAlembic/FBX往復・4/9/16マルチビュー(22 WGSL)\nタイポ物理・EBU-TT-D/TTML/IMSC1.1字幕(160 MCP)"]
   V250["📋 v25.0 Autonomous Finishing & Control Surface 3.0\nColorChecker自動カラーマッチ(23 WGSL)・ローリングシャッター補正\nMIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ"]
   V260["📋 v26.0 Studio OS Ultra & Benchmark Certified\n24/7 SCTE-35プレイアウト(24 WGSL)・LTO/LTFSパリティ\n24 WGSLマイクロベンチ＆168 MCP完全認定(124/124)"]
 
@@ -74,7 +74,7 @@ flowchart LR
 | **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット＆19 WGSL・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | ✅ 完了 |
 | **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | ✅ 完了 |
 | **v23.0** | Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab（Spatial Video 視差＆コンフォート＆21 WGSL・OCIO v2/ACES 2.0 DRT・4-Stem 音楽分離・16/35/65mm フィルムラボ＆156 MCP） | **#109〜#112** | ✅ 完了 |
-| **v24.0** | Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（Alembic/FBX ASCII 往復・4/9/16 マルチビュー＆22 WGSL・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕） | **#113〜#116** | 📋 計画 |
+| **v24.0** | Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（Alembic/FBX ASCII 往復・4/9/16 マルチビュー＆22 WGSL・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕＆160 MCP） | **#113〜#116** | ✅ 完了 |
 | **v25.0** | Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（ColorChecker 24 パッチ自動カラーマッチ＆23 WGSL・ローリングシャッター＆ブリージング補正・MIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ） | **#117〜#120** | 📋 計画 |
 | **v26.0** | Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite（24/7 SCTE-35 プレイアウト＆24 WGSL・LTO/LTFS パリティ管理・24 WGSL マイクロベンチ＆168 MCP 完全認定） | **#121〜#124** | 📋 計画 |
 
@@ -787,12 +787,27 @@ flowchart LR
 
 ---
 
-## 📋 v24.0（計画）：Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（#113〜#116）
+## ✅ v24.0（実装済み）：Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（#113〜#116）
 
-- **#113**: Pure-Rust Alembic / FBX ASCII カメラ・メッシュアニメーション往復パーサ＆エクスポータ
-- **#114**: リアルタイムマルチビュー監視ウォール（4/9/16 分割＋赤/緑タリー＋音声 VU＋UMD ラベル＆第 22 WGSL）
-- **#115**: プロシージャル 2D/3D タイポグラフィ物理（文字単位重力・ばね・流体溶解・モーフィング）
-- **#116**: 放送規格サブタイトル EBU-TT-D / TTML / IMSC1.1 完全準拠入出力＆ルビ/縦書き変換
+### 113. ~~Pure-Rust Alembic / FBX ASCII カメラ・メッシュアニメーション往復パーサ＆エクスポータ~~ ✅ 実装済み（v24.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `AlembicFbxConfig` / `Interchange3DFormat`（FBX 7.4 ASCII / Alembic ASCII）/ `InterchangeCameraKey` / `InterchangeMeshNode` / `Interchange3DRoundtripReport`（`Scene::alembic_fbx_interchange` / `EditCommand::SetAlembicFbxInterchange`）、往復検証 `export_interchange_3d_ascii` / `parse_interchange_3d_ascii` / `verify_interchange_3d_roundtrip`、および 3D ワイヤーフレーム＆カメラ軌道投影 `apply_alembic_fbx_wireframe_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「📦 Pure-Rust Alembic / FBX ASCII 3D 相互運用 (#113)」タブ、MCP `roundtrip_alembic_fbx_ascii_scene` ツール。
+
+### 114. ~~リアルタイムマルチビュー監視ウォール（4/9/16 分割＋赤/緑タリー＋音声 VU＋UMD ラベル＆第 22 WGSL）~~ ✅ 実装済み（v24.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `MultiviewWallConfig` / `MultiviewGridLayout`（2×2 / 3×3 / 4×4）/ `MultiviewTileTally` / `MultiviewWallReport`（`Scene::multiview_wall` / `EditCommand::SetMultiviewWall`）、グリッド解析 `evaluate_multiview_wall_layout`、**第 22 本目の組み込み WGSL Compute シェーダー `MULTIVIEW_WALL_V240_WGSL`**（全 22 本 Naga 静的検証済）、およびマルチビュー描画パス `apply_multiview_wall_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「📺 リアルタイムマルチビュー監視ウォール (#114)」タブ、MCP `configure_multiview_monitoring_wall` ツール。
+
+### 115. ~~プロシージャル 2D/3D タイポグラフィ物理（文字単位重力・ばね・流体溶解・モーフィング）~~ ✅ 実装済み（v24.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `TypographyPhysicsConfig` / `TypographyPhysicsMode`（GravityBounce / SpringChainWave / FluidDissolve / HelixMorph3D）/ `GlyphPhysicsState`（`Scene::typography_physics` / `EditCommand::SetTypographyPhysics`）、文字単位決定論物理シミュレーション `simulate_typography_physics_glyphs` および描画パス `apply_typography_physics_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🔤 プロシージャル 2D/3D タイポグラフィ物理 (#115)」タブ、MCP `simulate_typography_physics_motion` ツール。
+
+### 116. ~~放送規格サブタイトル EBU-TT-D / TTML / IMSC1.1 完全準拠入出力＆ルビ/縦書き変換~~ ✅ 実装済み（v24.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `BroadcastSubtitleConfig` / `BroadcastSubtitleStandard`（EBU-TT-D / IMSC 1.1 Text / TTML2）/ `BroadcastSubtitleCue`（`Scene::broadcast_subtitles` / `EditCommand::SetBroadcastSubtitles`）、ルビ `tts:ruby`・縦書き `tbrl` 対応 XML 往復検証 `export_broadcast_ttml_xml` / `parse_broadcast_ttml_xml` / `verify_broadcast_subtitle_roundtrip`、およびセーフエリア HUD `apply_broadcast_subtitle_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「💬 放送規格サブタイトル EBU-TT-D / TTML / IMSC 1.1 (#116)」タブ、MCP `roundtrip_broadcast_ebuttd_imsc_subtitles` ツール（第 24 ドメイン `v240_interchange_multiview_typo_ttml`・**全 160 MCP ツール / 24 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v240_alembic_multiview_typo_physics_and_broadcast_ttml`。
 
 ---
 

@@ -187,8 +187,8 @@ fn handle_spatial_video_mv_hevc(args: &Value, guard: &mut EditorSession) -> Resu
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#109",
-        "version": "23.0.0",
-        "roadmap_completed": "112/124",
+        "version": "24.0.0",
+        "roadmap_completed": "116/124",
         "wgsl_21st_valid": wgsl_21st_valid,
         "validated_wgsl_count": all_wgsl.iter().filter(|c| c.valid).count(),
         "config": cfg,
@@ -241,8 +241,8 @@ fn handle_aces20_ocio_v2(args: &Value, guard: &mut EditorSession) -> Result<Valu
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#110",
-        "version": "23.0.0",
-        "roadmap_completed": "112/124",
+        "version": "24.0.0",
+        "roadmap_completed": "116/124",
         "config": cfg,
         "ocio_report": report
     }))
@@ -312,8 +312,8 @@ fn handle_remix_4_stem_music(args: &Value, guard: &mut EditorSession) -> Result<
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#111",
-        "version": "23.0.0",
-        "roadmap_completed": "112/124",
+        "version": "24.0.0",
+        "roadmap_completed": "116/124",
         "config": cfg,
         "stem_report": remix.report
     }))
@@ -365,8 +365,8 @@ fn handle_film_print_lab(args: &Value, guard: &mut EditorSession) -> Result<Valu
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#112",
-        "version": "23.0.0",
-        "roadmap_completed": "112/124",
+        "version": "24.0.0",
+        "roadmap_completed": "116/124",
         "config": cfg,
         "film_metrics": report
     }))

@@ -2089,6 +2089,18 @@ pub struct Scene {
     /// v23.0 #112: プロ映画ラボ（16mm/35mm/65mm フィルムグレイン・ハレーション・ゲートウィーブ）設定
     #[serde(default)]
     pub film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig,
+    /// v24.0 #113: Pure-Rust Alembic / FBX ASCII シーン相互運用設定
+    #[serde(default)]
+    pub alembic_fbx_interchange: crate::v240_interchange_multiview_typo_ttml::AlembicFbxConfig,
+    /// v24.0 #114: リアルタイムマルチビュー監視ウォール設定
+    #[serde(default)]
+    pub multiview_wall: crate::v240_interchange_multiview_typo_ttml::MultiviewWallConfig,
+    /// v24.0 #115: プロシージャル 2D/3D タイポグラフィ物理設定
+    #[serde(default)]
+    pub typography_physics: crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig,
+    /// v24.0 #116: 放送規格サブタイトル（EBU-TT-D / TTML / IMSC1.1）設定
+    #[serde(default)]
+    pub broadcast_subtitles: crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2161,6 +2173,14 @@ impl Scene {
             aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig::default(),
             music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig::default(),
             film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig::default(),
+            alembic_fbx_interchange:
+                crate::v240_interchange_multiview_typo_ttml::AlembicFbxConfig::default(),
+            multiview_wall:
+                crate::v240_interchange_multiview_typo_ttml::MultiviewWallConfig::default(),
+            typography_physics:
+                crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig::default(),
+            broadcast_subtitles:
+                crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

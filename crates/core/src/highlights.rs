@@ -409,6 +409,13 @@ pub fn build_shorts_clip_scene_command(
         aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig::default(),
         music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig::default(),
         film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig::default(),
+        alembic_fbx_interchange:
+            crate::v240_interchange_multiview_typo_ttml::AlembicFbxConfig::default(),
+        multiview_wall: crate::v240_interchange_multiview_typo_ttml::MultiviewWallConfig::default(),
+        typography_physics:
+            crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig::default(),
+        broadcast_subtitles:
+            crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig::default(),
         layers: new_layers,
     };
 

@@ -740,6 +740,22 @@ pub enum EditCommand {
     SetFilmPrintLab {
         film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig,
     },
+    /// v24.0 #113: アクティブシーンの Alembic / FBX ASCII シーン相互運用設定を更新する
+    SetAlembicFbxInterchange {
+        alembic_fbx_interchange: crate::v240_interchange_multiview_typo_ttml::AlembicFbxConfig,
+    },
+    /// v24.0 #114: アクティブシーンのマルチビュー監視ウォール設定を更新する
+    SetMultiviewWall {
+        multiview_wall: crate::v240_interchange_multiview_typo_ttml::MultiviewWallConfig,
+    },
+    /// v24.0 #115: アクティブシーンのプロシージャルタイポグラフィ物理設定を更新する
+    SetTypographyPhysics {
+        typography_physics: crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig,
+    },
+    /// v24.0 #116: アクティブシーンの放送規格サブタイトル（EBU-TT-D/TTML/IMSC1.1）設定を更新する
+    SetBroadcastSubtitles {
+        broadcast_subtitles: crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -896,6 +912,10 @@ impl EditCommand {
             Self::SetAces20Ocio { .. } => "set_aces20_ocio",
             Self::SetMusicStemMixer { .. } => "set_music_stem_mixer",
             Self::SetFilmPrintLab { .. } => "set_film_print_lab",
+            Self::SetAlembicFbxInterchange { .. } => "set_alembic_fbx_interchange",
+            Self::SetMultiviewWall { .. } => "set_multiview_wall",
+            Self::SetTypographyPhysics { .. } => "set_typography_physics",
+            Self::SetBroadcastSubtitles { .. } => "set_broadcast_subtitles",
             Self::Batch { .. } => "batch_execute",
         }
     }

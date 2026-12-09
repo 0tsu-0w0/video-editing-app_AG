@@ -330,6 +330,14 @@ pub(super) fn apply_command(
                 music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig::default(
                 ),
                 film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig::default(),
+                alembic_fbx_interchange:
+                    crate::v240_interchange_multiview_typo_ttml::AlembicFbxConfig::default(),
+                multiview_wall:
+                    crate::v240_interchange_multiview_typo_ttml::MultiviewWallConfig::default(),
+                typography_physics:
+                    crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig::default(),
+                broadcast_subtitles:
+                    crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2066,6 +2074,46 @@ pub(super) fn apply_command(
             let mut next = film_print_lab.clone();
             next.sanitize();
             scene.film_print_lab = next;
+            Ok(())
+        }
+        EditCommand::SetAlembicFbxInterchange {
+            alembic_fbx_interchange,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = alembic_fbx_interchange.clone();
+            next.sanitize();
+            scene.alembic_fbx_interchange = next;
+            Ok(())
+        }
+        EditCommand::SetMultiviewWall { multiview_wall } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = multiview_wall.clone();
+            next.sanitize();
+            scene.multiview_wall = next;
+            Ok(())
+        }
+        EditCommand::SetTypographyPhysics { typography_physics } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = typography_physics.clone();
+            next.sanitize();
+            scene.typography_physics = next;
+            Ok(())
+        }
+        EditCommand::SetBroadcastSubtitles {
+            broadcast_subtitles,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = broadcast_subtitles.clone();
+            next.sanitize();
+            scene.broadcast_subtitles = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

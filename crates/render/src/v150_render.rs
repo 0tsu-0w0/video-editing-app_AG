@@ -718,7 +718,7 @@ mod tests {
         assert!(tel.zero_copy_active);
         assert_eq!(tel.cpu_readback_bytes_per_frame, 0);
         assert_eq!(tel.dma_bytes_saved_pct, 100.0);
-        assert_eq!(tel.validated_wgsl_count, 21);
+        assert_eq!(tel.validated_wgsl_count, 22);
 
         // 2. #78 マルチスレッド非同期フィルムストリップ並列生成
         let mut proj = Project::new("V150Filmstrip", ProjectSettings::default());

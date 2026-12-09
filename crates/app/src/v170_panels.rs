@@ -185,7 +185,7 @@ impl V170PanelsState {
             }
 
             if ui
-                .button("🧪 UDP ループバック CRC-32 ＋ SDP ＋ 全 21 WGSL 検証")
+                .button("🧪 UDP ループバック CRC-32 ＋ SDP ＋ 全 22 WGSL 検証")
                 .clicked()
             {
                 let sample = LinearImage::new(

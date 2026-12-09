@@ -1407,6 +1407,72 @@ impl RenderGraph {
             }
         }
 
+        // v24.0 #113: Pure-Rust Alembic / FBX ASCII 3D ワイヤーフレーム投影
+        if depth == 0
+            && scene.alembic_fbx_interchange.enabled
+            && scene.alembic_fbx_interchange.show_interchange_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v240_render::apply_alembic_fbx_wireframe_pass(
+                &mut canvas,
+                &scene.alembic_fbx_interchange,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "AlembicFbxWireframe".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v24.0 #115: プロシージャル 2D/3D タイポグラフィ物理
+        if depth == 0 && scene.typography_physics.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v240_render::apply_typography_physics_pass(
+                &mut canvas,
+                &scene.typography_physics,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "TypographyPhysics".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v24.0 #116: 放送規格サブタイトル EBU-TT-D / TTML / IMSC 1.1 HUD
+        if depth == 0
+            && scene.broadcast_subtitles.enabled
+            && scene.broadcast_subtitles.show_subtitle_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v240_render::apply_broadcast_subtitle_hud_pass(
+                &mut canvas,
+                &scene.broadcast_subtitles,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "BroadcastSubtitleHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v24.0 #114: リアルタイムマルチビュー監視ウォール（第 22 WGSL）
+        if depth == 0 && scene.multiview_wall.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v240_render::apply_multiview_wall_pass(&mut canvas, &scene.multiview_wall);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "MultiviewWall".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project
