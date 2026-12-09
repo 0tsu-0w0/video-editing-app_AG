@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-08  
-> **v0.1〜v22.0 全 108/108 項目（100%）完全達成！（全 152 MCP ツール / 22 ドメイン・全 20 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: 最終マイルストーン **v22.0「Autonomous Story Engine, OpenUSD Native & Studio OS Complete」（#105〜#108）— Pure-Rust OpenUSD (`.usda`) ネイティブシーングラフ＆TimeSamples 往復・マルチエピソード番組バイブル一貫性監査 AI プロデューサー・決定論バイナリ差分パッチ（`.vepatch`・SHA-256 検証付き）＆ 3-Way タイムライン競合解決・Studio OS 統合診断コンソール（第 20 本目 WGSL シェーダー `STUDIO_OS_DIAGNOSTIC_V220_WGSL`・152 MCP 自己テスト）** を完全実装しました！
+> **v0.1〜v23.0 累計 112/124 項目完了！（全 156 MCP ツール / 23 ドメイン・全 21 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: v22.0（108/108）完全達成に続き、次期ロードマップ **v23.0〜v26.0（#109〜#124）** へ拡張し、第一弾 **v23.0「Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab」（#109〜#112）**（第 21 本目 WGSL シェーダー `SPATIAL_STEREO_V230_WGSL` 含む）を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -32,9 +32,13 @@ flowchart LR
   V190["✅ v19.0 Neural Optical Flow & ICVFX\nOptical Flow 2.0(17 WGSL)・ICVFX LEDウォール\nプロシージャルFoley・ZK C2PA来歴証明(140 MCP)"]
   V200["✅ v20.0 Neural Relight & 4DGS & Spatial Audio 2.0\n固有画像分解リライティング(18 WGSL)・4DGS彫刻\n物理音響レイトレーシングIR・一括QAオートパイロット(144 MCP)"]
   V210["✅ v21.0 Live Studio OS & QC Scopes\n分散LAN GPUレンダーファブリック・AR仮想セット(19 WGSL)\nOSC/MIDI/DMX512＆LTC同期・CIE 1931/3D LUT/TruePeak(148 MCP)"]
-  V220["✅ v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL完全統合"]
+  V220["✅ v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL統合"]
+  V230["✅ v23.0 Spatial MV-HEVC & ACES 2.0 & 4-Stem & Film Lab\nMV-HEVC視差最適化(21 WGSL)・OCIO v2/ACES 2.0 DRT\n4-Stem音楽分離・16/35/65mmフィルムラボ(156 MCP)"]
+  V240["📋 v24.0 Pro Interchange 2.0 & Multi-View Wall\nAlembic/FBX往復・4/9/16マルチビュー(22 WGSL)\nタイポ物理・EBU-TT-D/TTML/IMSC1.1字幕"]
+  V250["📋 v25.0 Autonomous Finishing & Control Surface 3.0\nColorChecker自動カラーマッチ(23 WGSL)・ローリングシャッター補正\nMIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ"]
+  V260["📋 v26.0 Studio OS Ultra & Benchmark Certified\n24/7 SCTE-35プレイアウト(24 WGSL)・LTO/LTFSパリティ\n24 WGSLマイクロベンチ＆168 MCP完全認定(124/124)"]
 
-  V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220
+  V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220 --> V230 --> V240 --> V250 --> V260
 ```
 
 | バージョン | テーマ | 含まれる項目 | ステータス |
@@ -69,6 +73,10 @@ flowchart LR
 | **v20.0** | Neural Relighting, 4DGS Volumetric Editing & Spatial Audio 2.0（固有画像分解リライティング＆18 WGSL・4DGS 彫刻＆再生・物理音響レイトレーシング室内 IR＆ドップラー・一括 QA オートパイロット＆144 MCP） | **#97〜#100** | ✅ 完了 |
 | **v21.0** | Collaborative Live Production Cloud-Free OS & Hardware Ecosystem 2.0（分散 LAN GPU レンダーファブリック・リアルタイム AR 仮想セット＆19 WGSL・OSC/MIDI/DMX512＆LTC 舞台同期・プロフェッショナル QC スコープ群＆148 MCP） | **#101〜#104** | ✅ 完了 |
 | **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | ✅ 完了 |
+| **v23.0** | Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab（Spatial Video 視差＆コンフォート＆21 WGSL・OCIO v2/ACES 2.0 DRT・4-Stem 音楽分離・16/35/65mm フィルムラボ＆156 MCP） | **#109〜#112** | ✅ 完了 |
+| **v24.0** | Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（Alembic/FBX ASCII 往復・4/9/16 マルチビュー＆22 WGSL・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕） | **#113〜#116** | 📋 計画 |
+| **v25.0** | Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（ColorChecker 24 パッチ自動カラーマッチ＆23 WGSL・ローリングシャッター＆ブリージング補正・MIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ） | **#117〜#120** | 📋 計画 |
+| **v26.0** | Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite（24/7 SCTE-35 プレイアウト＆24 WGSL・LTO/LTFS パリティ管理・24 WGSL マイクロベンチ＆168 MCP 完全認定） | **#121〜#124** | 📋 計画 |
 
 ---
 
@@ -752,6 +760,57 @@ flowchart LR
 - **実装内容**:
   - `ve-core` / `ve-render`: `StudioOsDiagnosticConfig` / `StudioOsHealthReport`（`Scene::studio_os_diagnostic` / `EditCommand::SetStudioOsDiagnostic`）、統合ヘルス証明書算出 `evaluate_studio_os_health`、**第 20 本目の組み込み WGSL Compute シェーダー `STUDIO_OS_DIAGNOSTIC_V220_WGSL`**（全 20 本 Naga 静的検証済）、および SMPTE 参照バー付き統合ヘルスコンソール HUD パス `apply_studio_os_health_console_hud_pass` を `RenderGraph` へ統合。
   - `ve-app` / `ve-mcp`: Deliver Hub 内「🏥 Studio OS 統合診断コンソール (#108)」タブ、MCP `run_studio_os_full_self_diagnostic` ツール（第 22 ドメイン `v220_usd_bible_os`・**全 152 MCP ツール / 22 ドメイン**・**全 108/108 ロードマップ項目 100% 完全達成**）、およびゴールデン視覚回帰テスト `golden_v220_openusd_bible_vepatch_and_studio_os_complete`。
+
+---
+
+## ✅ v23.0（実装済み）：Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab（#109〜#112）
+
+### 109. ~~Apple Vision Pro / Spatial Video（MV-HEVC / Stereo 視差＆コンフォートゾーン自動最適化）~~ ✅ 実装済み（v23.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `SpatialStereoMvHevcConfig` / `StereoProjectionLayout`（SideBySide / OverUnder / AnaglyphRedCyan / MvHevcSpatial）/ `SpatialComfortZoneReport`（`Scene::spatial_video_stereo` / `EditCommand::SetSpatialVideoStereo`）、Vergence-Accommodation 許容角（≤ 1.5°）自動解析＆安全 IPD/視差クランプ `analyze_spatial_video_comfort_zone`、MV-HEVC (`vexu`/`hfov`/`stri`) メタデータ JSON 生成 `build_mv_hevc_spatial_metadata_json`、**第 21 本目の組み込み WGSL Compute シェーダー `SPATIAL_STEREO_V230_WGSL`**（全 21 本 Naga 静的検証済）、およびステレオ合成＆視差 HUD パス `apply_spatial_video_stereo_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🥽 Spatial Video / MV-HEVC ステレオ視差＆コンフォート最適化 (#109)」タブ、MCP `configure_spatial_video_mv_hevc` ツール。
+
+### 110. ~~OpenColorIO v2（`.ocio`）＆ ACES 2.0 Output Transform（JMh 知覚色域圧縮 / DRT）ネイティブエンジン~~ ✅ 実装済み（v23.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `Aces20ColorConfig` / `Aces20OutputDevice`（SDR Rec.709 100nit / HDR PQ 1000・4000nit / DCI-P3 48nit / Rec.2020 HLG 1000nit）/ `OcioV2ProfileReport`（`Scene::aces20_ocio` / `EditCommand::SetAces20Ocio`）、Pure-Rust `.ocio` v2.3 コンフィグ往復生成＆検証 `export_ocio_v2_config` / `parse_ocio_v2_config` / `verify_ocio_v2_roundtrip`、JMh 知覚色域圧縮＋ハイライトロールオフ DRT `evaluate_aces20_drt_pixel`、および `apply_aces20_ocio_drt_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「🎨 OpenColorIO v2 (.ocio) ＆ ACES 2.0 Output Transform (#110)」タブ、MCP `configure_aces20_ocio_v2_transform` ツール。
+
+### 111. ~~オフライン 4-Stem 音楽分離ミキサー（Vocals / Drums / Bass / Other）＆ ビート同期リミックスエンジン~~ ✅ 実装済み（v23.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `MusicStemMixerConfig` / `StemRemixPreset`（OriginalMix / KaraokeVocalCut / DrumAndBassBoost / AmbientInstrumental / DialogueDuckBed）/ `StemSeparationReport`（`Scene::music_stem_mixer` / `EditCommand::SetMusicStemMixer`）、Pure-Rust 帯域＋Mid/Side＋HPSS トランジェント分離＆ピーク保護リミッター付き再合成 `separate_and_remix_4_stems`、および 4-Stem レベルメーター HUD `apply_music_stem_mixer_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🎚 オフライン 4-Stem 音楽分離ミキサー (#111)」タブ、MCP `remix_4_stem_music_offline` ツール。
+
+### 112. ~~プロ映画ラボ：アナログ 16mm/35mm/65mm フィルムグレイン・ハレーション・ゲートウィーブ物理シミュレータ~~ ✅ 実装済み（v23.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `FilmPrintLabConfig` / `FilmStockEmulation`（Kodak 5219 500T / Kodak 5207 250D / Fuji Eterna 500 / Ilford HP5+ 16mm B&W / IMAX 65mm 250D）/ `FilmLabMetricsReport`（`Scene::film_print_lab` / `EditCommand::SetFilmPrintLab`）、ゲートウィーブ変位算出 `compute_film_gate_weave_offset`、フレーム物理メトリクス `compute_film_lab_frame_metrics`、および 3 層乳剤グレイン・赤層ハレーション・光学ビネットパス `apply_film_print_lab_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「🎞 プロ映画ラボ (#112)」タブ、MCP `configure_film_print_lab_physics` ツール（第 23 ドメイン `v230_spatial_aces_stem_film`・**全 156 MCP ツール / 23 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v230_spatial_aces20_stem_mixer_and_film_print_lab`。
+
+---
+
+## 📋 v24.0（計画）：Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（#113〜#116）
+
+- **#113**: Pure-Rust Alembic / FBX ASCII カメラ・メッシュアニメーション往復パーサ＆エクスポータ
+- **#114**: リアルタイムマルチビュー監視ウォール（4/9/16 分割＋赤/緑タリー＋音声 VU＋UMD ラベル＆第 22 WGSL）
+- **#115**: プロシージャル 2D/3D タイポグラフィ物理（文字単位重力・ばね・流体溶解・モーフィング）
+- **#116**: 放送規格サブタイトル EBU-TT-D / TTML / IMSC1.1 完全準拠入出力＆ルビ/縦書き変換
+
+---
+
+## 📋 v25.0（計画）：Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（#117〜#120）
+
+- **#117**: マルチカメラ自動カラーマッチ AI（ColorChecker 24 パッチ自動検出＆3×3 CCM＋LUT 最小二乗生成＆第 23 WGSL）
+- **#118**: スマートローリングシャッター＆レンズブリージング自動補正（フレーム間ワープ場推定）
+- **#119**: オープン・コントロールサーフェス MIDI 2.0 / Mackie HUI / EuCon 互換モーターフェーダー自動化エンジン
+- **#120**: マルチリージョン自動ローカライズ・パッケージャ（音声吹替尺合わせ＋字幕＋タイトル差し替え一括ビルド）
+
+---
+
+## 📋 v26.0（計画）：Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite（#121〜#124）
+
+- **#121**: 24/7 無停止オートメーション・プレイアウト（SCTE-35 広告挿入マーカー＆フェイルセーフ緊急差し替え＆第 24 WGSL）
+- **#122**: LTO / LTFS テープ＆コールドストレージ向け TAR/Index マニフェスト＆自己修復パリティ管理
+- **#123**: GPU/CPU 全 24 WGSL パイプライン統合マイクロベンチマーク＆回帰トレースプロファイラ
+- **#124**: Studio OS v26.0 完全認定スイート（168 MCP ツール / 26 ドメイン・全 24 WGSL・全 124/124 項目自己認証）
 
 ---
 

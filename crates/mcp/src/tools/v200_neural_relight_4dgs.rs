@@ -225,8 +225,8 @@ fn tool_neural_relighting(guard: &mut EditorSession, args: &Value) -> Result<Val
 
     ok_json(json!({
         "ok": true,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108",
+        "version": "23.0.0",
+        "roadmap_completed": "112/124",
         "applied_to_scene": apply,
         "wgsl_v200_valid": wgsl_v200_valid,
         "total_builtin_wgsl_shaders": all_wgsl.len(),
@@ -302,8 +302,8 @@ fn tool_sculpt_4dgs(guard: &mut EditorSession, args: &Value) -> Result<Value, St
 
     ok_json(json!({
         "ok": true,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108",
+        "version": "23.0.0",
+        "roadmap_completed": "112/124",
         "applied_to_scene": apply,
         "evaluated_splat_count": splats.len(),
         "stroke_count": cfg.strokes.len(),
@@ -374,8 +374,8 @@ fn tool_acoustic_ray_room(guard: &mut EditorSession, args: &Value) -> Result<Val
 
     ok_json(json!({
         "ok": true,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108",
+        "version": "23.0.0",
+        "roadmap_completed": "112/124",
         "applied_to_scene": apply,
         "convolved_samples": conv_l.len(),
         "ir_report": ir_report,
@@ -454,8 +454,8 @@ fn tool_qa_autopilot(
 
     ok_json(json!({
         "ok": true,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108",
+        "version": "23.0.0",
+        "roadmap_completed": "112/124",
         "applied_to_scene": apply,
         "autofix_applied": apply && apply_fix && !report.findings.is_empty(),
         "qa_report": report,

@@ -240,7 +240,7 @@ impl V210PanelsState {
             .changed();
 
         if ui
-            .button("🧪 前景マット診断 ＆ 全 20 WGSL Naga 静的検証")
+            .button("🧪 前景マット診断 ＆ 全 21 WGSL Naga 静的検証")
             .clicked()
         {
             let (w, h) = (32usize, 18usize);

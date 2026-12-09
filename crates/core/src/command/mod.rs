@@ -724,6 +724,22 @@ pub enum EditCommand {
     SetStudioOsDiagnostic {
         studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig,
     },
+    /// v23.0 #109: アクティブシーンの Spatial Video / MV-HEVC ステレオ設定を更新する
+    SetSpatialVideoStereo {
+        spatial_video_stereo: crate::v230_spatial_aces_stem_film::SpatialStereoMvHevcConfig,
+    },
+    /// v23.0 #110: アクティブシーンの OpenColorIO v2 & ACES 2.0 設定を更新する
+    SetAces20Ocio {
+        aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig,
+    },
+    /// v23.0 #111: アクティブシーンの 4-Stem 音楽分離ミキサー設定を更新する
+    SetMusicStemMixer {
+        music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig,
+    },
+    /// v23.0 #112: アクティブシーンのプロ映画ラボ（フィルム物理シミュレータ）設定を更新する
+    SetFilmPrintLab {
+        film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -876,6 +892,10 @@ impl EditCommand {
             Self::SetSeriesBible { .. } => "set_series_bible",
             Self::SetVepatchCollab { .. } => "set_vepatch_collab",
             Self::SetStudioOsDiagnostic { .. } => "set_studio_os_diagnostic",
+            Self::SetSpatialVideoStereo { .. } => "set_spatial_video_stereo",
+            Self::SetAces20Ocio { .. } => "set_aces20_ocio",
+            Self::SetMusicStemMixer { .. } => "set_music_stem_mixer",
+            Self::SetFilmPrintLab { .. } => "set_film_print_lab",
             Self::Batch { .. } => "batch_execute",
         }
     }

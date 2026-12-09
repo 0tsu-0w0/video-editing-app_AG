@@ -280,8 +280,8 @@ fn call_configure_broadcast_lan_bus(
         "broadcast_wgsl_valid": wgsl_ok,
         "total_builtin_wgsl_shaders": all_wgsl.len(),
         "all_wgsl_valid": all_wgsl.iter().all(|w| w.valid),
-        "version": "22.0.0",
-        "roadmap_completed": "108/108"
+        "version": "23.0.0",
+        "roadmap_completed": "112/124"
     }))
 }
 
@@ -366,8 +366,8 @@ fn call_stream_live_multilingual_captions(
         "ingested_segment": ingested_segment,
         "exported_stream_idx": clamped_idx,
         "webvtt": webvtt,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108"
+        "version": "23.0.0",
+        "roadmap_completed": "112/124"
     }))
 }
 
@@ -492,8 +492,8 @@ fn call_sync_p2p_e2ee_mesh_and_voice(
         "e2ee_roundtrip_verified": e2ee_verified,
         "voice_vad_db": voice_vad_db,
         "voice_mulaw_frame_bytes": voice_encoded_bytes,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108"
+        "version": "23.0.0",
+        "roadmap_completed": "112/124"
     }))
 }
 
@@ -581,7 +581,7 @@ fn call_map_hardware_color_panel_surface(
         "tangent_xml_preview": tangent_xml,
         "eucon_feedback_packet_bytes": eucon_packet.len(),
         "eucon_feedback_json": eucon_decoded,
-        "version": "22.0.0",
-        "roadmap_completed": "108/108"
+        "version": "23.0.0",
+        "roadmap_completed": "112/124"
     }))
 }

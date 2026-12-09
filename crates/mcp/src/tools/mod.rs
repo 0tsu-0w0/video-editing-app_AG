@@ -22,6 +22,7 @@
 //! - `v200_neural_relight_4dgs`: 固有画像分解再ライティング・4DGS 彫刻/再生・物理音響レイトレーシング IR＆ドップラー・一括 QA オートパイロット
 //! - `v210_live_fabric_qc`: 分散型 LAN GPU レンダーファブリック・リアルタイム AR ライブスタジオ・双方向 OSC/MIDI/DMX512＆LTC 同期・Pro QC スコープ群
 //! - `v220_usd_bible_os`: Pure-Rust OpenUSD (.usda) 往復・マルチエピソード番組バイブル一貫性 AI・.vepatch 差分パッチ＆3-Way 競合解決・Studio OS 統合診断コンソール
+//! - `v230_spatial_aces_stem_film`: Spatial Video MV-HEVC・OpenColorIO v2 / ACES 2.0 DRT・4-Stem 音楽分離ミキサー・プロ映画ラボ（フィルム物理）
 
 mod ai_collab;
 mod audio_voice;
@@ -41,6 +42,7 @@ mod v190_neural_icvfx;
 mod v200_neural_relight_4dgs;
 mod v210_live_fabric_qc;
 mod v220_usd_bible_os;
+mod v230_spatial_aces_stem_film;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -259,6 +261,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v220_usd_bible_os::DOMAIN_LABEL,
             v220_usd_bible_os::definitions(),
         ),
+        (
+            v230_spatial_aces_stem_film::DOMAIN_ID,
+            v230_spatial_aces_stem_film::DOMAIN_LABEL,
+            v230_spatial_aces_stem_film::definitions(),
+        ),
     ];
 
     groups
@@ -275,9 +282,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 152 ツール / 22 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 156 ツール / 23 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(152);
+    let mut tools = Vec::with_capacity(156);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -300,6 +307,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v200_neural_relight_4dgs::definitions());
     tools.extend(v210_live_fabric_qc::definitions());
     tools.extend(v220_usd_bible_os::definitions());
+    tools.extend(v230_spatial_aces_stem_film::definitions());
     Value::Array(tools)
 }
 
@@ -378,6 +386,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v220_usd_bible_os::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v230_spatial_aces_stem_film::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

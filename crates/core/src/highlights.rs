@@ -404,6 +404,11 @@ pub fn build_shorts_clip_scene_command(
         series_bible: crate::v220_usd_bible_os::SeriesBibleConfig::default(),
         vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig::default(),
         studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig::default(),
+        spatial_video_stereo:
+            crate::v230_spatial_aces_stem_film::SpatialStereoMvHevcConfig::default(),
+        aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig::default(),
+        music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig::default(),
+        film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig::default(),
         layers: new_layers,
     };
 
