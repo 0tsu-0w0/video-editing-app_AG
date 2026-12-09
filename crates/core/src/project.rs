@@ -2077,6 +2077,18 @@ pub struct Scene {
     /// v22.0 #108: Studio OS 統合診断コンソール設定
     #[serde(default)]
     pub studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig,
+    /// v23.0 #109: Spatial Video / MV-HEVC ステレオ視差＆コンフォート最適化設定
+    #[serde(default)]
+    pub spatial_video_stereo: crate::v230_spatial_aces_stem_film::SpatialStereoMvHevcConfig,
+    /// v23.0 #110: OpenColorIO v2 (.ocio) & ACES 2.0 Output Transform 設定
+    #[serde(default)]
+    pub aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig,
+    /// v23.0 #111: オフライン 4-Stem 音楽分離ミキサー設定
+    #[serde(default)]
+    pub music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig,
+    /// v23.0 #112: プロ映画ラボ（16mm/35mm/65mm フィルムグレイン・ハレーション・ゲートウィーブ）設定
+    #[serde(default)]
+    pub film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2144,6 +2156,11 @@ impl Scene {
             series_bible: crate::v220_usd_bible_os::SeriesBibleConfig::default(),
             vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig::default(),
             studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig::default(),
+            spatial_video_stereo:
+                crate::v230_spatial_aces_stem_film::SpatialStereoMvHevcConfig::default(),
+            aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig::default(),
+            music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig::default(),
+            film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

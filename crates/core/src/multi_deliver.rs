@@ -274,6 +274,10 @@ pub fn build_reformatted_scene_command(
         series_bible: src.series_bible.clone(),
         vepatch_collab: src.vepatch_collab.clone(),
         studio_os_diagnostic: src.studio_os_diagnostic.clone(),
+        spatial_video_stereo: src.spatial_video_stereo.clone(),
+        aces20_ocio: src.aces20_ocio.clone(),
+        music_stem_mixer: src.music_stem_mixer.clone(),
+        film_print_lab: src.film_print_lab.clone(),
         layers: new_layers,
     };
 

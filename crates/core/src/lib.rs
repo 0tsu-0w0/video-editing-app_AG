@@ -57,6 +57,7 @@ pub mod v190_neural_icvfx;
 pub mod v200_neural_relight_4dgs;
 pub mod v210_live_fabric_qc;
 pub mod v220_usd_bible_os;
+pub mod v230_spatial_aces_stem_film;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -405,6 +406,15 @@ pub use v220_usd_bible_os::{
     apply_vepatch_binary, audit_project_against_series_bible, build_series_bible_autofix_command,
     build_vepatch_binary, evaluate_studio_os_health, export_openusd_usda, parse_openusd_usda,
     resolve_three_way_timeline_conflicts, verify_openusd_usda_roundtrip,
+};
+pub use v230_spatial_aces_stem_film::{
+    Aces20ColorConfig, Aces20OutputDevice, FilmLabMetricsReport, FilmPrintLabConfig,
+    FilmStockEmulation, MusicStemMixerConfig, OcioV2ProfileReport, SpatialComfortZoneReport,
+    SpatialStereoMvHevcConfig, StemRemixOutput, StemRemixPreset, StemSeparationReport,
+    StereoProjectionLayout, analyze_spatial_video_comfort_zone,
+    build_mv_hevc_spatial_metadata_json, compute_film_gate_weave_offset,
+    compute_film_lab_frame_metrics, evaluate_aces20_drt_pixel, export_ocio_v2_config,
+    parse_ocio_v2_config, separate_and_remix_4_stems, verify_ocio_v2_roundtrip,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

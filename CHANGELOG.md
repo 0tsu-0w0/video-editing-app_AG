@@ -1,5 +1,25 @@
 # Changelog
 
+## [23.0.0] - 2026-12-08
+
+ロードマップを **v23.0〜v26.0（#109〜#124）** へ拡張し、**v23.0「Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab」（#109〜#112）** を実装しました（**ロードマップ累計 112/124 項目完了・全 156 MCP ツール / 23 ドメイン・全 21 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #109 Apple Vision Pro / Spatial Video（MV-HEVC / Stereo 視差＆コンフォート最適化）
+* `ve-core` / `ve-render`: `v230_spatial_aces_stem_film` / `v230_render` モジュール — `SpatialStereoMvHevcConfig` / `StereoProjectionLayout`（SideBySide / OverUnder / AnaglyphRedCyan / MvHevcSpatial）/ `SpatialComfortZoneReport`（`Scene::spatial_video_stereo` / `EditCommand::SetSpatialVideoStereo`）、Vergence-Accommodation コンフォートゾーン（≤ 1.5°）自動解析＆安全 IPD/視差クランプ `analyze_spatial_video_comfort_zone`、MV-HEVC (`vexu`/`hfov`/`stri`) メタデータ生成 `build_mv_hevc_spatial_metadata_json`、**第 21 本目の組み込み WGSL Compute シェーダー `SPATIAL_STEREO_V230_WGSL`**（全 21 本 Naga 静的検証済）、およびステレオ合成＆視差 HUD パス `apply_spatial_video_stereo_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🥽 Spatial Video / MV-HEVC ステレオ視差＆コンフォート最適化 (#109)」タブ、MCP `configure_spatial_video_mv_hevc` ツールを追加
+
+### #110 OpenColorIO v2（`.ocio`）＆ ACES 2.0 Output Transform（JMh 知覚色域圧縮 / DRT）
+* `ve-core` / `ve-render`: `Aces20ColorConfig` / `Aces20OutputDevice`（SDR Rec.709 100nit / HDR PQ 1000・4000nit / DCI-P3 48nit / Rec.2020 HLG 1000nit）/ `OcioV2ProfileReport`（`Scene::aces20_ocio` / `EditCommand::SetAces20Ocio`）、Pure-Rust `.ocio` v2.3 往復生成・解析 `export_ocio_v2_config` / `parse_ocio_v2_config` / `verify_ocio_v2_roundtrip`、JMh 知覚色域圧縮＋ハイライトロールオフ評価 `evaluate_aces20_drt_pixel`、および `apply_aces20_ocio_drt_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🎨 OpenColorIO v2 (.ocio) ＆ ACES 2.0 Output Transform (#110)」タブ、MCP `configure_aces20_ocio_v2_transform` ツールを追加
+
+### #111 オフライン 4-Stem 音楽分離ミキサー（Vocals / Drums / Bass / Other）＆ ビート同期リミックス
+* `ve-core` / `ve-render`: `MusicStemMixerConfig` / `StemRemixPreset`（5 プリセット）/ `StemSeparationReport`（`Scene::music_stem_mixer` / `EditCommand::SetMusicStemMixer`）、Pure-Rust 帯域＋Mid/Side＋HPSS トランジェント分離＆ピーク保護リミッター付き再合成 `separate_and_remix_4_stems`、および 4-Stem レベルメーター HUD `apply_music_stem_mixer_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎚 オフライン 4-Stem 音楽分離ミキサー (#111)」タブ、MCP `remix_4_stem_music_offline` ツールを追加
+
+### #112 プロ映画ラボ：アナログ 16mm/35mm/65mm フィルムグレイン・ハレーション・ゲートウィーブ物理シミュレータ
+* `ve-core` / `ve-render`: `FilmPrintLabConfig` / `FilmStockEmulation`（Kodak 5219 500T / Kodak 5207 250D / Fuji Eterna 500 / Ilford HP5+ 16mm モノクロ / IMAX 65mm 250D）/ `FilmLabMetricsReport`（`Scene::film_print_lab` / `EditCommand::SetFilmPrintLab`）、ゲートウィーブ変位算出 `compute_film_gate_weave_offset`、フレーム物理メトリクス `compute_film_lab_frame_metrics`、および 3 層乳剤グレイン・赤層ハレーション・光学ビネットパス `apply_film_print_lab_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🎞 プロ映画ラボ (#112)」タブ、MCP `configure_film_print_lab_physics` ツール（第 23 ドメイン `v230_spatial_aces_stem_film`・**全 156 MCP ツール / 23 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v230_spatial_aces20_stem_mixer_and_film_print_lab` を追加
+
 ## [22.0.0] - 2026-12-08
 
 **v22.0「Autonomous Story Engine, OpenUSD Native & Studio OS Complete」（#105〜#108）** を実装し、**ロードマップ全 108/108 項目（100%）完全達成・全 152 MCP ツール / 22 ドメイン・全 20 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

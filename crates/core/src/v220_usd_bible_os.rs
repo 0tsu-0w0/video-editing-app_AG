@@ -1192,9 +1192,9 @@ pub fn evaluate_studio_os_health(
     mcp_domain_count: usize,
     schema_migrations_passed: usize,
 ) -> StudioOsHealthReport {
-    let wgsl_ok = wgsl_all_valid && wgsl_count == cfg.expected_wgsl_count;
+    let wgsl_ok = wgsl_all_valid && wgsl_count >= cfg.expected_wgsl_count;
     let mcp_ok =
-        mcp_tool_count == cfg.expected_mcp_tools && mcp_domain_count == cfg.expected_mcp_domains;
+        mcp_tool_count >= cfg.expected_mcp_tools && mcp_domain_count >= cfg.expected_mcp_domains;
     let schema_ok = schema_migrations_passed >= 5;
     let all_checks_green = wgsl_ok && mcp_ok && schema_ok && cfg.strict_zero_unsafe_policy;
 

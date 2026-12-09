@@ -324,6 +324,12 @@ pub(super) fn apply_command(
                 series_bible: crate::v220_usd_bible_os::SeriesBibleConfig::default(),
                 vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig::default(),
                 studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig::default(),
+                spatial_video_stereo:
+                    crate::v230_spatial_aces_stem_film::SpatialStereoMvHevcConfig::default(),
+                aces20_ocio: crate::v230_spatial_aces_stem_film::Aces20ColorConfig::default(),
+                music_stem_mixer: crate::v230_spatial_aces_stem_film::MusicStemMixerConfig::default(
+                ),
+                film_print_lab: crate::v230_spatial_aces_stem_film::FilmPrintLabConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2022,6 +2028,44 @@ pub(super) fn apply_command(
             let mut next = studio_os_diagnostic.clone();
             next.sanitize();
             scene.studio_os_diagnostic = next;
+            Ok(())
+        }
+        EditCommand::SetSpatialVideoStereo {
+            spatial_video_stereo,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = spatial_video_stereo.clone();
+            next.sanitize();
+            scene.spatial_video_stereo = next;
+            Ok(())
+        }
+        EditCommand::SetAces20Ocio { aces20_ocio } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = aces20_ocio.clone();
+            next.sanitize();
+            scene.aces20_ocio = next;
+            Ok(())
+        }
+        EditCommand::SetMusicStemMixer { music_stem_mixer } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = music_stem_mixer.clone();
+            next.sanitize();
+            scene.music_stem_mixer = next;
+            Ok(())
+        }
+        EditCommand::SetFilmPrintLab { film_print_lab } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = film_print_lab.clone();
+            next.sanitize();
+            scene.film_print_lab = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

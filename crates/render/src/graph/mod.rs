@@ -1348,6 +1348,65 @@ impl RenderGraph {
             }
         }
 
+        // v23.0 #110: OpenColorIO v2 & ACES 2.0 Output Transform (JMh DRT)
+        if depth == 0 && scene.aces20_ocio.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v230_render::apply_aces20_ocio_drt_pass(&mut canvas, &scene.aces20_ocio);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "Aces20OcioDrt".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v23.0 #112: プロ映画ラボ（16mm/35mm/65mm グレイン・ハレーション・ゲートウィーブ）
+        if depth == 0 && scene.film_print_lab.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            let frame_idx = (time.as_seconds().max(0.0) * scene.fps.as_f64()).round() as u64;
+            crate::v230_render::apply_film_print_lab_pass(
+                &mut canvas,
+                &scene.film_print_lab,
+                frame_idx,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "FilmPrintLab".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v23.0 #109: Spatial Video / MV-HEVC ステレオ視差＆コンフォート最適化
+        if depth == 0 && scene.spatial_video_stereo.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v230_render::apply_spatial_video_stereo_pass(
+                &mut canvas,
+                &scene.spatial_video_stereo,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "SpatialVideoStereo".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v23.0 #111: 4-Stem 音楽分離ミキサー HUD
+        if depth == 0 && scene.music_stem_mixer.enabled && scene.music_stem_mixer.show_stem_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v230_render::apply_music_stem_mixer_hud_pass(
+                &mut canvas,
+                &scene.music_stem_mixer,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "MusicStemMixerHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

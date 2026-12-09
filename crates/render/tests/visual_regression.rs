@@ -979,7 +979,7 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
 
     // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 20);
+    assert_eq!(stats.validated_shader_count, 21);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1382,7 +1382,7 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
 
     // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 20);
+    assert_eq!(tel.validated_wgsl_count, 21);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1569,7 +1569,7 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
 
     // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1651,7 +1651,7 @@ fn golden_v180_director_world_dcp_and_pq_archive() {
 
     // 全 17 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1764,7 +1764,7 @@ fn golden_v190_optical_flow_icvfx_foley_and_zk_provenance() {
 
     // 全 18 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1879,7 +1879,7 @@ fn golden_v200_relight_4dgs_acoustic_and_qa_autopilot() {
     assert!(ir_rep.rt60_sabine_sec > 0.2);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1987,7 +1987,7 @@ fn golden_v210_lan_fabric_ar_live_dmx_and_pro_qc_scopes() {
     assert_eq!(dmx_frame.artnet_packet_bytes.len(), 530);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2097,6 +2097,117 @@ fn golden_v220_openusd_bible_vepatch_and_studio_os_complete() {
     );
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 20);
+    assert_eq!(checks.len(), 21);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v230_spatial_aces20_stem_mixer_and_film_print_lab() {
+    let mut proj = Project::new("GoldenV230", ProjectSettings::default());
+    let scene_id = proj.active_scene_id;
+    let mut bus = ve_core::CommandBus::new();
+
+    if let Some(sc) = proj.active_scene_mut() {
+        sc.width = 320;
+        sc.height = 180;
+        let rect = TimelineItem::new(
+            "HeroNeonCard",
+            RationalTime::from_seconds(0.0),
+            RationalTime::from_seconds(4.0),
+            ItemKind::Shape {
+                shape: ShapeKind::Rectangle,
+                width: 140.0,
+                height: 84.0,
+                color: RgbaColor {
+                    r: 1.25,
+                    g: 0.72,
+                    b: 0.35,
+                    a: 1.0,
+                },
+            },
+        );
+        sc.layers[0].items.push(rect);
+    }
+
+    let spatial = ve_core::SpatialStereoMvHevcConfig {
+        enabled: true,
+        layout: ve_core::StereoProjectionLayout::AnaglyphRedCyan,
+        ..Default::default()
+    };
+    let aces20 = ve_core::Aces20ColorConfig {
+        enabled: true,
+        output_device: ve_core::Aces20OutputDevice::HdrPq1000nit,
+        ..Default::default()
+    };
+    let stems = ve_core::MusicStemMixerConfig {
+        enabled: true,
+        preset: ve_core::StemRemixPreset::DrumAndBassBoost,
+        vocals_gain: 0.75,
+        drums_gain: 1.35,
+        bass_gain: 1.30,
+        other_gain: 0.85,
+        ..Default::default()
+    };
+    let film = ve_core::FilmPrintLabConfig {
+        enabled: true,
+        stock: ve_core::FilmStockEmulation::Kodak5219_500T,
+        ..Default::default()
+    };
+
+    for cmd in [
+        ve_core::EditCommand::SetSpatialVideoStereo {
+            spatial_video_stereo: spatial.clone(),
+        },
+        ve_core::EditCommand::SetAces20Ocio {
+            aces20_ocio: aces20.clone(),
+        },
+        ve_core::EditCommand::SetMusicStemMixer {
+            music_stem_mixer: stems.clone(),
+        },
+        ve_core::EditCommand::SetFilmPrintLab {
+            film_print_lab: film.clone(),
+        },
+    ] {
+        bus.execute(&mut proj, cmd, ve_core::CommandSource::Mcp, None)
+            .expect("v23.0 command must execute cleanly");
+    }
+
+    let mut graph = RenderGraph::new();
+    let t = RationalTime::from_seconds(1.0);
+    let (img1, rep1) = graph
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .expect("v23.0 render pass 1");
+    let (img2, _rep2) = graph
+        .render_project_scene_profiled(&proj, scene_id, t, 320, 180, false, 1)
+        .expect("v23.0 render pass 2");
+
+    assert_eq!(
+        img1.pixels, img2.pixels,
+        "v23.0 render must be bit-for-bit deterministic"
+    );
+    for pass in [
+        "Aces20OcioDrt",
+        "FilmPrintLab",
+        "SpatialVideoStereo",
+        "MusicStemMixerHud",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    let spatial_rep = ve_core::analyze_spatial_video_comfort_zone(&spatial, 320, 180);
+    assert!(spatial_rep.mv_hevc_metadata_json.contains("MV-HEVC-Stereo"));
+
+    let ocio_rep = ve_core::verify_ocio_v2_roundtrip(&aces20);
+    assert!(ocio_rep.roundtrip_exact);
+
+    let film_rep = ve_core::compute_film_lab_frame_metrics(&film, 30);
+    assert_eq!(film_rep.gauge_mm, 35);
+
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 21);
     assert!(checks.iter().all(|c| c.valid));
 }
