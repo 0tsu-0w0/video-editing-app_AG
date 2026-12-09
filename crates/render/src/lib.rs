@@ -31,6 +31,7 @@ pub mod v200_render;
 pub mod v210_render;
 pub mod v220_render;
 pub mod v230_render;
+pub mod v240_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -167,6 +168,10 @@ pub use v220_render::{
 pub use v230_render::{
     SPATIAL_STEREO_V230_WGSL, apply_aces20_ocio_drt_pass, apply_film_print_lab_pass,
     apply_music_stem_mixer_hud_pass, apply_spatial_video_stereo_pass,
+};
+pub use v240_render::{
+    MULTIVIEW_WALL_V240_WGSL, apply_alembic_fbx_wireframe_pass, apply_broadcast_subtitle_hud_pass,
+    apply_multiview_wall_pass, apply_typography_physics_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

@@ -1,5 +1,25 @@
 # Changelog
 
+## [24.0.0] - 2026-12-08
+
+**v24.0「Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall」（#113〜#116）** を実装し、**ロードマップ累計 116/124 項目完了・全 160 MCP ツール / 24 ドメイン・全 22 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #113 Pure-Rust Alembic / FBX ASCII カメラ・メッシュアニメーション往復パーサ＆エクスポータ
+* `ve-core` / `ve-render`: `v240_interchange_multiview_typo_ttml` / `v240_render` モジュール — `AlembicFbxConfig` / `Interchange3DFormat`（FBX 7.4 ASCII / Alembic ASCII）/ `InterchangeCameraKey` / `InterchangeMeshNode`（`Scene::alembic_fbx_interchange` / `EditCommand::SetAlembicFbxInterchange`）、往復検証 `export_interchange_3d_ascii` / `parse_interchange_3d_ascii` / `verify_interchange_3d_roundtrip`、および 3D ワイヤーフレーム＆カメラ軌道投影 `apply_alembic_fbx_wireframe_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「📦 Pure-Rust Alembic / FBX ASCII 3D 相互運用 (#113)」タブ、MCP `roundtrip_alembic_fbx_ascii_scene` ツールを追加
+
+### #114 リアルタイムマルチビュー監視ウォール（4/9/16 分割＋赤/緑タリー＋音声 VU＋UMD ラベル＆第 22 WGSL）
+* `ve-core` / `ve-render`: `MultiviewWallConfig` / `MultiviewGridLayout`（2×2 / 3×3 / 4×4）/ `MultiviewTileTally`（`Scene::multiview_wall` / `EditCommand::SetMultiviewWall`）、レイアウト解析 `evaluate_multiview_wall_layout`、**第 22 本目の組み込み WGSL Compute シェーダー `MULTIVIEW_WALL_V240_WGSL`**（全 22 本 Naga 静的検証済）、およびマルチビュー描画パス `apply_multiview_wall_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📺 リアルタイムマルチビュー監視ウォール (#114)」タブ、MCP `configure_multiview_monitoring_wall` ツールを追加
+
+### #115 プロシージャル 2D/3D タイポグラフィ物理（文字単位重力・ばね・流体溶解・モーフィング）
+* `ve-core` / `ve-render`: `TypographyPhysicsConfig` / `TypographyPhysicsMode`（GravityBounce / SpringChainWave / FluidDissolve / HelixMorph3D）/ `GlyphPhysicsState`（`Scene::typography_physics` / `EditCommand::SetTypographyPhysics`）、文字単位決定論シミュレーション `simulate_typography_physics_glyphs` および描画パス `apply_typography_physics_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🔤 プロシージャル 2D/3D タイポグラフィ物理 (#115)」タブ、MCP `simulate_typography_physics_motion` ツールを追加
+
+### #116 放送規格サブタイトル EBU-TT-D / TTML / IMSC 1.1 完全準拠入出力＆ルビ/縦書き変換
+* `ve-core` / `ve-render`: `BroadcastSubtitleConfig` / `BroadcastSubtitleStandard`（EBU-TT-D / IMSC 1.1 Text / TTML2）/ `BroadcastSubtitleCue`（`Scene::broadcast_subtitles` / `EditCommand::SetBroadcastSubtitles`）、ルビ `tts:ruby`・縦書き `tbrl` 対応 XML 往復検証 `export_broadcast_ttml_xml` / `parse_broadcast_ttml_xml` / `verify_broadcast_subtitle_roundtrip`、およびセーフエリア HUD `apply_broadcast_subtitle_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「💬 放送規格サブタイトル EBU-TT-D / TTML / IMSC 1.1 (#116)」タブ、MCP `roundtrip_broadcast_ebuttd_imsc_subtitles` ツール（第 24 ドメイン `v240_interchange_multiview_typo_ttml`・**全 160 MCP ツール / 24 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v240_alembic_multiview_typo_physics_and_broadcast_ttml` を追加
+
 ## [23.0.0] - 2026-12-08
 
 ロードマップを **v23.0〜v26.0（#109〜#124）** へ拡張し、**v23.0「Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab」（#109〜#112）** を実装しました（**ロードマップ累計 112/124 項目完了・全 156 MCP ツール / 23 ドメイン・全 21 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

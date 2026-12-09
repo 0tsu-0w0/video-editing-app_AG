@@ -278,6 +278,10 @@ pub fn build_reformatted_scene_command(
         aces20_ocio: src.aces20_ocio.clone(),
         music_stem_mixer: src.music_stem_mixer.clone(),
         film_print_lab: src.film_print_lab.clone(),
+        alembic_fbx_interchange: src.alembic_fbx_interchange.clone(),
+        multiview_wall: src.multiview_wall.clone(),
+        typography_physics: src.typography_physics.clone(),
+        broadcast_subtitles: src.broadcast_subtitles.clone(),
         layers: new_layers,
     };
 

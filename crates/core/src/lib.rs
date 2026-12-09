@@ -58,6 +58,7 @@ pub mod v200_neural_relight_4dgs;
 pub mod v210_live_fabric_qc;
 pub mod v220_usd_bible_os;
 pub mod v230_spatial_aces_stem_film;
+pub mod v240_interchange_multiview_typo_ttml;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -415,6 +416,16 @@ pub use v230_spatial_aces_stem_film::{
     build_mv_hevc_spatial_metadata_json, compute_film_gate_weave_offset,
     compute_film_lab_frame_metrics, evaluate_aces20_drt_pixel, export_ocio_v2_config,
     parse_ocio_v2_config, separate_and_remix_4_stems, verify_ocio_v2_roundtrip,
+};
+pub use v240_interchange_multiview_typo_ttml::{
+    AlembicFbxConfig, BroadcastSubtitleConfig, BroadcastSubtitleCue, BroadcastSubtitleReport,
+    BroadcastSubtitleStandard, GlyphPhysicsState, Interchange3DFormat,
+    Interchange3DRoundtripReport, InterchangeCameraKey, InterchangeMeshNode, MultiviewGridLayout,
+    MultiviewTileSpec, MultiviewTileTally, MultiviewWallConfig, MultiviewWallReport,
+    TypographyPhysicsConfig, TypographyPhysicsMode, TypographyPhysicsReport,
+    evaluate_multiview_wall_layout, export_broadcast_ttml_xml, export_interchange_3d_ascii,
+    parse_broadcast_ttml_xml, parse_interchange_3d_ascii, simulate_typography_physics_glyphs,
+    verify_broadcast_subtitle_roundtrip, verify_interchange_3d_roundtrip,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{
