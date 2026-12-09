@@ -144,8 +144,8 @@ fn tool_openusd_stage(guard: &mut EditorSession, args: &Value) -> Result<Value, 
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#105 Pure-Rust OpenUSD (.usda) Native Scene Graph",
         "roundtrip_report": report,
         "usda_preview": usda.lines().take(18).collect::<Vec<_>>().join("\n"),
@@ -208,8 +208,8 @@ fn tool_series_bible(
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#106 Multi-Episode Series Bible AI Producer",
         "autofix_applied": autofix_applied,
         "audit_report": report,
@@ -284,8 +284,8 @@ fn tool_vepatch_merge(guard: &mut EditorSession, args: &Value) -> Result<Value, 
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#107 Deterministic .vepatch Delta & 3-Way Timeline Conflict Merge",
         "patch_roundtrip_bit_exact": patch_roundtrip_bit_exact,
         "vepatch_report": patch_report,
@@ -338,8 +338,8 @@ fn tool_studio_os_diagnostic(guard: &mut EditorSession, args: &Value) -> Result<
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#108 Studio OS Complete Integrated Self-Diagnostic Suite",
         "wgsl_v220_valid": wgsl_v220_valid,
         "total_builtin_wgsl_shaders": all_wgsl.len(),

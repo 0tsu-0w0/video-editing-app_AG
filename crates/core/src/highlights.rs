@@ -416,6 +416,14 @@ pub fn build_shorts_clip_scene_command(
             crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig::default(),
         broadcast_subtitles:
             crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig::default(),
+        colorchecker_match:
+            crate::v250_finishing_shutter_surface_localize::ColorCheckerMatchConfig::default(),
+        rolling_shutter_fix:
+            crate::v250_finishing_shutter_surface_localize::RollingShutterBreathingConfig::default(),
+        control_surface_v3:
+            crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config::default(),
+        multi_region_localize:
+            crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig::default(),
         layers: new_layers,
     };
 

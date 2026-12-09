@@ -29,6 +29,7 @@ use crate::v210_panels::V210PanelsState;
 use crate::v220_panels::V220PanelsState;
 use crate::v230_panels::V230PanelsState;
 use crate::v240_panels::V240PanelsState;
+use crate::v250_panels::V250PanelsState;
 use egui::{Color32, Context, RichText, Ui};
 use std::collections::BTreeMap;
 use ve_core::{
@@ -445,6 +446,7 @@ impl V70StudioHubState {
         v220_panels: &mut V220PanelsState,
         v230_panels: &mut V230PanelsState,
         v240_panels: &mut V240PanelsState,
+        v250_panels: &mut V250PanelsState,
         outcome: &mut StudioHubFrameOutcome,
     ) {
         if !self.show_hub_window {
@@ -453,7 +455,7 @@ impl V70StudioHubState {
 
         let mut open = self.show_hub_window;
         let title = format!(
-            "🎛 Unified Studio Hub — {} (v24.0)",
+            "🎛 Unified Studio Hub — {} (v25.0)",
             self.active_hub.button_label(lang)
         );
         egui::Window::new(title)
@@ -799,6 +801,12 @@ impl V70StudioHubState {
                                 outcome.clear_ram_preview = true;
                             }
                         }
+                        "hub.vfx.rolling_shutter_breathing" => {
+                            if v250_panels.ui_rolling_shutter_breathing_tab(ui, session) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
 
                         // ===== Color Hub =====
                         "hub.color.primary_lut" => {
@@ -883,10 +891,22 @@ impl V70StudioHubState {
                                 outcome.clear_ram_preview = true;
                             }
                         }
+                        "hub.color.colorchecker_ccm_23wgsl" => {
+                            if v250_panels.ui_colorchecker_ccm_tab(ui, session) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
 
                         // ===== Audio Hub =====
                         "hub.audio.music_stem_mixer" => {
                             if v230_panels.ui_music_stem_mixer_tab(ui, session) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
+                        "hub.audio.control_surface_midi2_hui" => {
+                            if v250_panels.ui_control_surface_v3_tab(ui, session) {
                                 outcome.preview_dirty = true;
                                 outcome.clear_ram_preview = true;
                             }
@@ -1079,6 +1099,12 @@ impl V70StudioHubState {
                         }
                         "hub.deliver.broadcast_ebuttd_imsc" => {
                             if v240_panels.ui_broadcast_ebuttd_imsc_tab(ui, session) {
+                                outcome.preview_dirty = true;
+                                outcome.clear_ram_preview = true;
+                            }
+                        }
+                        "hub.deliver.multi_region_packager" => {
+                            if v250_panels.ui_multi_region_localize_tab(ui, session) {
                                 outcome.preview_dirty = true;
                                 outcome.clear_ram_preview = true;
                             }
@@ -1414,7 +1440,7 @@ impl V70StudioHubState {
                 let checks = CACHED_CHECKS
                     .get_or_init(ve_render::validate_all_builtin_wgsl_shaders);
                 if ui
-                    .button("⚡ 全 22 WGSL シェーダー検証 ＋ 360° GPU/CPU ベンチ実行")
+                    .button("⚡ 全 23 WGSL シェーダー検証 ＋ 360° GPU/CPU ベンチ実行")
                     .clicked()
                 {
                     let rep = ve_render::benchmark_v100_gpu_or_cpu(640, 360);
@@ -1796,12 +1822,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn studio_hub_state_maps_all_six_hubs_and_160_mcp_tools() {
+    fn studio_hub_state_maps_all_six_hubs_and_164_mcp_tools() {
         let mut hub = V70StudioHubState::default();
         assert_eq!(hub.hub_active_tool.len(), 6);
         let total_mcp: usize = hub.mcp_catalog_cache.iter().map(|d| d.tool_count).sum();
-        assert_eq!(total_mcp, 160);
-        assert_eq!(hub.mcp_catalog_cache.len(), 24);
+        assert_eq!(total_mcp, 164);
+        assert_eq!(hub.mcp_catalog_cache.len(), 25);
 
         let catalog = studio_palette_catalog();
         for id in [
@@ -1861,10 +1887,14 @@ mod tests {
             "hub.deliver.multiview_wall_22wgsl",
             "hub.vfx.typography_physics_sim",
             "hub.deliver.broadcast_ebuttd_imsc",
+            "hub.color.colorchecker_ccm_23wgsl",
+            "hub.vfx.rolling_shutter_breathing",
+            "hub.audio.control_surface_midi2_hui",
+            "hub.deliver.multi_region_packager",
         ] {
             assert!(
                 catalog.iter().any(|e| e.id == id),
-                "missing v11.0..v24.0 palette entry: {id}"
+                "missing v11.0..v25.0 palette entry: {id}"
             );
         }
 

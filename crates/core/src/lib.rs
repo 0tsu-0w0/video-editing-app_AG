@@ -59,6 +59,7 @@ pub mod v210_live_fabric_qc;
 pub mod v220_usd_bible_os;
 pub mod v230_spatial_aces_stem_film;
 pub mod v240_interchange_multiview_typo_ttml;
+pub mod v250_finishing_shutter_surface_localize;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -426,6 +427,16 @@ pub use v240_interchange_multiview_typo_ttml::{
     evaluate_multiview_wall_layout, export_broadcast_ttml_xml, export_interchange_3d_ascii,
     parse_broadcast_ttml_xml, parse_interchange_3d_ascii, simulate_typography_physics_glyphs,
     verify_broadcast_subtitle_roundtrip, verify_interchange_3d_roundtrip,
+};
+pub use v250_finishing_shutter_surface_localize::{
+    ColorChartStandard, ColorCheckerMatchConfig, ColorCheckerMatchReport, ControlSurfaceProtocol,
+    ControlSurfaceSyncReport, ControlSurfaceV3Config, MotorFaderChannel, MultiRegionLocalizeConfig,
+    MultiRegionPackageReport, RegionLocaleTarget, RegionPackageEntry,
+    RollingShutterBreathingConfig, RollingShutterCorrectionReport, SensorReadoutDirection,
+    analyze_rolling_shutter_and_breathing, colorchecker_24_reference_linear,
+    encode_mackie_hui_fader_packet, encode_midi2_ump_fader_packet,
+    evaluate_control_surface_automation, export_ccm_cube_lut_3d,
+    plan_multi_region_localization_packages, solve_colorchecker_3x3_ccm,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

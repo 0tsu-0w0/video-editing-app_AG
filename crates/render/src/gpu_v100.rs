@@ -328,6 +328,11 @@ pub fn validate_all_builtin_wgsl_shaders() -> Vec<WgslValidationSummary> {
             "v24.0",
             crate::v240_render::MULTIVIEW_WALL_V240_WGSL,
         ),
+        (
+            "colorchecker_ccm_v250.wgsl",
+            "v25.0",
+            crate::v250_render::COLORCHECKER_CCM_V250_WGSL,
+        ),
     ];
 
     shaders
@@ -870,9 +875,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn all_twenty_two_builtin_wgsl_shaders_from_v02_to_v240_pass_naga_validation() {
+    fn all_twenty_three_builtin_wgsl_shaders_from_v02_to_v250_pass_naga_validation() {
         let checks = validate_all_builtin_wgsl_shaders();
-        assert_eq!(checks.len(), 22);
+        assert_eq!(checks.len(), 23);
         for c in &checks {
             assert!(
                 c.valid,
@@ -885,7 +890,7 @@ mod tests {
     #[test]
     fn v100_spatial_360_gpu_or_cpu_fallback_and_benchmark_work_cleanly() {
         let rep = benchmark_v100_gpu_or_cpu(160, 90);
-        assert_eq!(rep.validated_shader_count, 22);
+        assert_eq!(rep.validated_shader_count, 23);
         assert!(rep.all_shaders_valid);
         assert!(rep.spatial_360_ms >= 0.0 && rep.spatial_360_ms.is_finite());
     }

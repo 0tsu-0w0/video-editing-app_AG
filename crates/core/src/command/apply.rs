@@ -338,6 +338,18 @@ pub(super) fn apply_command(
                     crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig::default(),
                 broadcast_subtitles:
                     crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig::default(),
+                colorchecker_match:
+                    crate::v250_finishing_shutter_surface_localize::ColorCheckerMatchConfig::default(
+                    ),
+                rolling_shutter_fix:
+                    crate::v250_finishing_shutter_surface_localize::RollingShutterBreathingConfig::default(
+                    ),
+                control_surface_v3:
+                    crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config::default(
+                    ),
+                multi_region_localize:
+                    crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig::default(
+                    ),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2114,6 +2126,46 @@ pub(super) fn apply_command(
             let mut next = broadcast_subtitles.clone();
             next.sanitize();
             scene.broadcast_subtitles = next;
+            Ok(())
+        }
+        EditCommand::SetColorCheckerMatch { colorchecker_match } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = colorchecker_match.clone();
+            next.sanitize();
+            scene.colorchecker_match = next;
+            Ok(())
+        }
+        EditCommand::SetRollingShutterFix {
+            rolling_shutter_fix,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = rolling_shutter_fix.clone();
+            next.sanitize();
+            scene.rolling_shutter_fix = next;
+            Ok(())
+        }
+        EditCommand::SetControlSurfaceV3 { control_surface_v3 } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = control_surface_v3.clone();
+            next.sanitize();
+            scene.control_surface_v3 = next;
+            Ok(())
+        }
+        EditCommand::SetMultiRegionLocalize {
+            multi_region_localize,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = multi_region_localize.clone();
+            next.sanitize();
+            scene.multi_region_localize = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {
