@@ -400,6 +400,10 @@ pub fn build_shorts_clip_scene_command(
         ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig::default(),
         stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig::default(),
         pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig::default(),
+        openusd_stage: crate::v220_usd_bible_os::OpenUsdStageConfig::default(),
+        series_bible: crate::v220_usd_bible_os::SeriesBibleConfig::default(),
+        vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig::default(),
+        studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig::default(),
         layers: new_layers,
     };
 

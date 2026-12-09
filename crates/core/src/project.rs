@@ -2065,6 +2065,18 @@ pub struct Scene {
     /// v21.0 #104: プロフェッショナル QC スコープ群（CIE 1931/LUT/位相/4x True Peak）設定
     #[serde(default)]
     pub pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig,
+    /// v22.0 #105: Pure-Rust OpenUSD (.usda) ネイティブシーングラフ設定
+    #[serde(default)]
+    pub openusd_stage: crate::v220_usd_bible_os::OpenUsdStageConfig,
+    /// v22.0 #106: マルチエピソード番組バイブル一貫性監査設定
+    #[serde(default)]
+    pub series_bible: crate::v220_usd_bible_os::SeriesBibleConfig,
+    /// v22.0 #107: 決定論バイナリ差分パッチ（.vepatch）＆ 3-Way マージ設定
+    #[serde(default)]
+    pub vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig,
+    /// v22.0 #108: Studio OS 統合診断コンソール設定
+    #[serde(default)]
+    pub studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2128,6 +2140,10 @@ impl Scene {
             ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig::default(),
             stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig::default(),
             pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig::default(),
+            openusd_stage: crate::v220_usd_bible_os::OpenUsdStageConfig::default(),
+            series_bible: crate::v220_usd_bible_os::SeriesBibleConfig::default(),
+            vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig::default(),
+            studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

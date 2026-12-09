@@ -56,6 +56,7 @@ pub mod v180_cinema_archive;
 pub mod v190_neural_icvfx;
 pub mod v200_neural_relight_4dgs;
 pub mod v210_live_fabric_qc;
+pub mod v220_usd_bible_os;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -395,6 +396,15 @@ pub use v210_live_fabric_qc::{
     format_ltc_smpte_timecode, generate_dmx_artnet_and_osc_frame, is_cie_xy_in_gamut,
     linear_srgb_to_cie1931_xy, measure_4x_true_peak_and_phase, schedule_lan_render_tiles,
     synthesize_smpte_ltc_pcm, verify_tile_reassembly_sha256,
+};
+pub use v220_usd_bible_os::{
+    BibleAuditFinding, BibleCharacterRule, BibleViolationKind, ConflictResolutionStrategy,
+    OpenUsdStageConfig, SeriesBibleAuditReport, SeriesBibleConfig, StudioOsDiagnosticConfig,
+    StudioOsHealthReport, ThreeWayConflictItem, ThreeWayMergeVisualReport, UsdPrimKind,
+    UsdPrimSpec, UsdRoundtripReport, UsdTimeSample, VepatchCollabConfig, VepatchHeaderReport,
+    apply_vepatch_binary, audit_project_against_series_bible, build_series_bible_autofix_command,
+    build_vepatch_binary, evaluate_studio_os_health, export_openusd_usda, parse_openusd_usda,
+    resolve_three_way_timeline_conflicts, verify_openusd_usda_roundtrip,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

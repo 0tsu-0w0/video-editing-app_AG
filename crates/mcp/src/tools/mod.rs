@@ -1,4 +1,4 @@
-//! v7.0 #46〜v21.0 #101〜#104: ドメイン別に分割整理された内蔵 MCP ツール群（全 148 ツール / 21 ドメイン）
+//! v7.0 #46〜v22.0 #105〜#108: ドメイン別に分割整理された内蔵 MCP ツール群（全 152 ツール / 22 ドメイン・108/108 完全達成）
 //!
 //! - `edit_nle`: タイムライン基本操作・マルチカム・テキスト編集・キネティック字幕・スピードランプ＆カット検出
 //! - `vfx_motion`: エフェクト・マスク・エクスプレッション・テンプレート・ノード合成・3D/glTF・物理・2D IK・チャート・VFX ペイント
@@ -21,6 +21,7 @@
 //! - `v190_neural_icvfx`: Optical Flow 2.0＆120/240fps 補間・バーチャルプロダクション ICVFX・決定論プロシージャル Foley・ゼロ知識 C2PA 風来歴証明
 //! - `v200_neural_relight_4dgs`: 固有画像分解再ライティング・4DGS 彫刻/再生・物理音響レイトレーシング IR＆ドップラー・一括 QA オートパイロット
 //! - `v210_live_fabric_qc`: 分散型 LAN GPU レンダーファブリック・リアルタイム AR ライブスタジオ・双方向 OSC/MIDI/DMX512＆LTC 同期・Pro QC スコープ群
+//! - `v220_usd_bible_os`: Pure-Rust OpenUSD (.usda) 往復・マルチエピソード番組バイブル一貫性 AI・.vepatch 差分パッチ＆3-Way 競合解決・Studio OS 統合診断コンソール
 
 mod ai_collab;
 mod audio_voice;
@@ -39,6 +40,7 @@ mod v180_cinema_archive;
 mod v190_neural_icvfx;
 mod v200_neural_relight_4dgs;
 mod v210_live_fabric_qc;
+mod v220_usd_bible_os;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -252,6 +254,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v210_live_fabric_qc::DOMAIN_LABEL,
             v210_live_fabric_qc::definitions(),
         ),
+        (
+            v220_usd_bible_os::DOMAIN_ID,
+            v220_usd_bible_os::DOMAIN_LABEL,
+            v220_usd_bible_os::definitions(),
+        ),
     ];
 
     groups
@@ -268,9 +275,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 148 ツール / 21 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 152 ツール / 22 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(148);
+    let mut tools = Vec::with_capacity(152);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -292,6 +299,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v190_neural_icvfx::definitions());
     tools.extend(v200_neural_relight_4dgs::definitions());
     tools.extend(v210_live_fabric_qc::definitions());
+    tools.extend(v220_usd_bible_os::definitions());
     Value::Array(tools)
 }
 
@@ -367,6 +375,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v210_live_fabric_qc::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v220_usd_bible_os::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

@@ -320,6 +320,10 @@ pub(super) fn apply_command(
                 ar_live_studio: crate::v210_live_fabric_qc::ArLiveStudioConfig::default(),
                 stage_lighting_sync: crate::v210_live_fabric_qc::StageLightingSyncConfig::default(),
                 pro_qc_scopes: crate::v210_live_fabric_qc::ProQcScopeConfig::default(),
+                openusd_stage: crate::v220_usd_bible_os::OpenUsdStageConfig::default(),
+                series_bible: crate::v220_usd_bible_os::SeriesBibleConfig::default(),
+                vepatch_collab: crate::v220_usd_bible_os::VepatchCollabConfig::default(),
+                studio_os_diagnostic: crate::v220_usd_bible_os::StudioOsDiagnosticConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -1980,6 +1984,44 @@ pub(super) fn apply_command(
             let mut next = pro_qc_scopes.clone();
             next.sanitize();
             scene.pro_qc_scopes = next;
+            Ok(())
+        }
+        EditCommand::SetOpenUsdStage { openusd_stage } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = openusd_stage.clone();
+            next.sanitize();
+            scene.openusd_stage = next;
+            Ok(())
+        }
+        EditCommand::SetSeriesBible { series_bible } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = series_bible.clone();
+            next.sanitize();
+            scene.series_bible = next;
+            Ok(())
+        }
+        EditCommand::SetVepatchCollab { vepatch_collab } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = vepatch_collab.clone();
+            next.sanitize();
+            scene.vepatch_collab = next;
+            Ok(())
+        }
+        EditCommand::SetStudioOsDiagnostic {
+            studio_os_diagnostic,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = studio_os_diagnostic.clone();
+            next.sanitize();
+            scene.studio_os_diagnostic = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

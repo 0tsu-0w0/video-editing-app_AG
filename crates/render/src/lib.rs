@@ -29,6 +29,7 @@ pub mod v180_render;
 pub mod v190_render;
 pub mod v200_render;
 pub mod v210_render;
+pub mod v220_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -156,6 +157,11 @@ pub use v200_render::{
 pub use v210_render::{
     AR_LIVE_STUDIO_V210_WGSL, apply_ar_live_studio_pass, apply_lan_fabric_hud_pass,
     apply_pro_qc_scopes_hud_pass, apply_stage_dmx_ltc_hud_pass,
+};
+pub use v220_render::{
+    STUDIO_OS_DIAGNOSTIC_V220_WGSL, apply_openusd_stage_wireframe_pass,
+    apply_series_bible_hud_pass, apply_studio_os_health_console_hud_pass,
+    apply_vepatch_merge_hud_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{
