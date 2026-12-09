@@ -2101,6 +2101,20 @@ pub struct Scene {
     /// v24.0 #116: 放送規格サブタイトル（EBU-TT-D / TTML / IMSC1.1）設定
     #[serde(default)]
     pub broadcast_subtitles: crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig,
+    /// v25.0 #117: ColorChecker 24 パッチ自動カラーマッチ AI 設定
+    #[serde(default)]
+    pub colorchecker_match: crate::v250_finishing_shutter_surface_localize::ColorCheckerMatchConfig,
+    /// v25.0 #118: スマートローリングシャッター＆レンズブリージング補正設定
+    #[serde(default)]
+    pub rolling_shutter_fix:
+        crate::v250_finishing_shutter_surface_localize::RollingShutterBreathingConfig,
+    /// v25.0 #119: MIDI 2.0 / Mackie HUI / EuCon コントロールサーフェス 3.0 設定
+    #[serde(default)]
+    pub control_surface_v3: crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config,
+    /// v25.0 #120: マルチリージョン自動ローカライズ・パッケージャ設定
+    #[serde(default)]
+    pub multi_region_localize:
+        crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2181,6 +2195,15 @@ impl Scene {
                 crate::v240_interchange_multiview_typo_ttml::TypographyPhysicsConfig::default(),
             broadcast_subtitles:
                 crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig::default(),
+            colorchecker_match:
+                crate::v250_finishing_shutter_surface_localize::ColorCheckerMatchConfig::default(),
+            rolling_shutter_fix:
+                crate::v250_finishing_shutter_surface_localize::RollingShutterBreathingConfig::default(
+                ),
+            control_surface_v3:
+                crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config::default(),
+            multi_region_localize:
+                crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

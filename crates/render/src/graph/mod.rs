@@ -1473,6 +1473,67 @@ impl RenderGraph {
             }
         }
 
+        // v25.0 #118: スマートローリングシャッター＆レンズブリージング補正
+        if depth == 0 && scene.rolling_shutter_fix.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v250_render::apply_rolling_shutter_breathing_pass(
+                &mut canvas,
+                &scene.rolling_shutter_fix,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "RollingShutterBreathing".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v25.0 #117: ColorChecker 24 パッチ 3x3 CCM カラーマッチ（第 23 WGSL）
+        if depth == 0 && scene.colorchecker_match.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v250_render::apply_colorchecker_ccm_pass(&mut canvas, &scene.colorchecker_match);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ColorCheckerCcm".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v25.0 #119: コントロールサーフェス 3.0 モーターフェーダー HUD
+        if depth == 0 && scene.control_surface_v3.enabled && scene.control_surface_v3.show_fader_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v250_render::apply_control_surface_v3_hud_pass(
+                &mut canvas,
+                &scene.control_surface_v3,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ControlSurfaceV3Hud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v25.0 #120: マルチリージョン自動ローカライズ・パッケージャ HUD
+        if depth == 0
+            && scene.multi_region_localize.enabled
+            && scene.multi_region_localize.show_localize_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v250_render::apply_multi_region_localize_hud_pass(
+                &mut canvas,
+                &scene.multi_region_localize,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "MultiRegionLocalizeHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

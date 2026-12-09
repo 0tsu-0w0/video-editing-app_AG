@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-08  
-> **v0.1〜v24.0 累計 116/124 項目完了！（全 160 MCP ツール / 24 ドメイン・全 22 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v24.0「Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall」（#113〜#116）— Pure-Rust Alembic/FBX ASCII 往復・4/9/16 リアルタイムマルチビュー監視ウォール（第 22 本目 WGSL `MULTIVIEW_WALL_V240_WGSL`）・2D/3D タイポグラフィ物理・EBU-TT-D / TTML / IMSC 1.1 放送字幕（ルビ・縦書き準拠）** を実装しました！
+> **v0.1〜v25.0 累計 120/124 項目完了！（全 164 MCP ツール / 25 ドメイン・全 23 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v25.0「Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0」（#117〜#120）— ColorChecker 24 パッチ最小二乗 3×3 CCM＋`.cube` 3D LUT（第 23 本目 WGSL `COLORCHECKER_CCM_V250_WGSL`）・スマートローリングシャッター＆レンズブリージング補正・MIDI 2.0 UMP / Mackie HUI / EuCon コントロールサーフェス 3.0・マルチリージョン自動ローカライズパッケージャ** を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -35,7 +35,7 @@ flowchart LR
   V220["✅ v22.0 OpenUSD Native & Studio OS Complete\nPure-Rust OpenUSD(.usda)・番組バイブル一貫性AI\nバイナリ差分パッチ(.vepatch)・152 MCP＆20 WGSL統合"]
   V230["✅ v23.0 Spatial MV-HEVC & ACES 2.0 & 4-Stem & Film Lab\nMV-HEVC視差最適化(21 WGSL)・OCIO v2/ACES 2.0 DRT\n4-Stem音楽分離・16/35/65mmフィルムラボ(156 MCP)"]
   V240["✅ v24.0 Pro Interchange 2.0 & Multi-View Wall\nAlembic/FBX往復・4/9/16マルチビュー(22 WGSL)\nタイポ物理・EBU-TT-D/TTML/IMSC1.1字幕(160 MCP)"]
-  V250["📋 v25.0 Autonomous Finishing & Control Surface 3.0\nColorChecker自動カラーマッチ(23 WGSL)・ローリングシャッター補正\nMIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ"]
+  V250["✅ v25.0 Autonomous Finishing & Control Surface 3.0\nColorChecker自動カラーマッチ(23 WGSL)・ローリングシャッター補正\nMIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ(164 MCP)"]
   V260["📋 v26.0 Studio OS Ultra & Benchmark Certified\n24/7 SCTE-35プレイアウト(24 WGSL)・LTO/LTFSパリティ\n24 WGSLマイクロベンチ＆168 MCP完全認定(124/124)"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220 --> V230 --> V240 --> V250 --> V260
@@ -75,7 +75,7 @@ flowchart LR
 | **v22.0** | Autonomous Story Engine, OpenUSD Native & Studio OS Complete（Pure-Rust OpenUSD `.usda` 往復・マルチエピソード番組バイブル一貫性 AI・バイナリ差分パッチ `.vepatch`・152 MCP＆20 WGSL 統合診断スイート） | **#105〜#108** | ✅ 完了 |
 | **v23.0** | Immersive Spatial MV-HEVC, ACES 2.0/OCIO v2, 4-Stem Music Mixer & Film Print Lab（Spatial Video 視差＆コンフォート＆21 WGSL・OCIO v2/ACES 2.0 DRT・4-Stem 音楽分離・16/35/65mm フィルムラボ＆156 MCP） | **#109〜#112** | ✅ 完了 |
 | **v24.0** | Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（Alembic/FBX ASCII 往復・4/9/16 マルチビュー＆22 WGSL・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕＆160 MCP） | **#113〜#116** | ✅ 完了 |
-| **v25.0** | Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（ColorChecker 24 パッチ自動カラーマッチ＆23 WGSL・ローリングシャッター＆ブリージング補正・MIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ） | **#117〜#120** | 📋 計画 |
+| **v25.0** | Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（ColorChecker 24 パッチ自動カラーマッチ＆23 WGSL・ローリングシャッター＆ブリージング補正・MIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ＆164 MCP） | **#117〜#120** | ✅ 完了 |
 | **v26.0** | Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite（24/7 SCTE-35 プレイアウト＆24 WGSL・LTO/LTFS パリティ管理・24 WGSL マイクロベンチ＆168 MCP 完全認定） | **#121〜#124** | 📋 計画 |
 
 ---
@@ -811,12 +811,27 @@ flowchart LR
 
 ---
 
-## 📋 v25.0（計画）：Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（#117〜#120）
+## ✅ v25.0（実装済み）：Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（#117〜#120）
 
-- **#117**: マルチカメラ自動カラーマッチ AI（ColorChecker 24 パッチ自動検出＆3×3 CCM＋LUT 最小二乗生成＆第 23 WGSL）
-- **#118**: スマートローリングシャッター＆レンズブリージング自動補正（フレーム間ワープ場推定）
-- **#119**: オープン・コントロールサーフェス MIDI 2.0 / Mackie HUI / EuCon 互換モーターフェーダー自動化エンジン
-- **#120**: マルチリージョン自動ローカライズ・パッケージャ（音声吹替尺合わせ＋字幕＋タイトル差し替え一括ビルド）
+### 117. ~~マルチカメラ自動カラーマッチ AI（ColorChecker 24 パッチ 3×3 CCM＋`.cube` 3D LUT＆第 23 WGSL）~~ ✅ 実装済み（v25.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ColorCheckerMatchConfig` / `ColorChartStandard`（X-Rite Classic 24 / SG 24-Core / SpyderCheckr 24）/ `ColorCheckerMatchReport`（`Scene::colorchecker_match` / `EditCommand::SetColorCheckerMatch`）、24 パッチ観測 RGB からのリッジ回帰最小二乗 3×3 CCM 解決 `solve_colorchecker_3x3_ccm`、Adobe `.cube` 3D LUT 決定論出力 `export_ccm_cube_lut_3d`、**第 23 本目の組み込み WGSL Compute シェーダー `COLORCHECKER_CCM_V250_WGSL`**（全 23 本 Naga 静的検証済）、および CCM 適用＆24 パッチ HUD パス `apply_colorchecker_ccm_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「🎨 マルチカメラ ColorChecker 24 CCM 自動マッチ (#117)」タブ、MCP `match_multicam_colorchecker_ccm` ツール。
+
+### 118. ~~スマートローリングシャッター＆レンズブリージング自動補正（フレーム間ワープ場推定）~~ ✅ 実装済み（v25.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `RollingShutterBreathingConfig` / `SensorReadoutDirection`（TopToBottom / BottomToTop / LeftToRight）/ `RollingShutterCorrectionReport`（`Scene::rolling_shutter_fix` / `EditCommand::SetRollingShutterFix`）、スキュー角＆オートクロップズーム算出 `analyze_rolling_shutter_and_breathing`、およびサブピクセル双線形逆ワープ補正パス `apply_rolling_shutter_breathing_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「📷 スマートローリングシャッター＆レンズブリージング補正 (#118)」タブ、MCP `correct_rolling_shutter_and_breathing` ツール。
+
+### 119. ~~オープン・コントロールサーフェス 3.0（MIDI 2.0 UMP / Mackie HUI / EuCon モーターフェーダー）~~ ✅ 実装済み（v25.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ControlSurfaceV3Config` / `ControlSurfaceProtocol`（MIDI 2.0 UMP 32-bit / Mackie HUI 14-bit / EuCon）/ `MotorFaderChannel` / `ControlSurfaceSyncReport`（`Scene::control_surface_v3` / `EditCommand::SetControlSurfaceV3`）、64-bit UMP パケット生成 `encode_midi2_ump_fader_packet`、14-bit HUI パケット生成 `encode_mackie_hui_fader_packet`、8ch 同期ハッシュ評価 `evaluate_control_surface_automation`、およびフェーダーバンク HUD パス `apply_control_surface_v3_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🎚 コントロールサーフェス 3.0 (#119)」タブ、MCP `sync_control_surface_midi2_hui` ツール。
+
+### 120. ~~マルチリージョン自動ローカライズ・パッケージャ（音声吹替尺合わせ＋字幕＋タイトル一括ビルド）~~ ✅ 実装済み（v25.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `MultiRegionLocalizeConfig` / `RegionLocaleTarget` / `RegionPackageEntry` / `MultiRegionPackageReport`（`Scene::multi_region_localize` / `EditCommand::SetMultiRegionLocalize`）、吹替テンポ比率・自然伸縮レンジ検証＆一括納品マニフェスト生成 `plan_multi_region_localization_packages`、および納品バッジ HUD パス `apply_multi_region_localize_hud_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🌍 マルチリージョン自動ローカライズ・パッケージャ (#120)」タブ、MCP `package_multi_region_localizations` ツール（第 25 ドメイン `v250_finishing_shutter_surface_localize`・**全 164 MCP ツール / 25 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v250_colorchecker_rolling_surface_and_multiregion`。
 
 ---
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## [25.0.0] - 2026-12-08
+
+**v25.0「Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0」（#117〜#120）** を実装し、**ロードマップ累計 120/124 項目完了・全 164 MCP ツール / 25 ドメイン・全 23 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #117 マルチカメラ自動カラーマッチ AI（ColorChecker 24 パッチ 3×3 CCM＋`.cube` 3D LUT＆第 23 WGSL）
+* `ve-core` / `ve-render`: `v250_finishing_shutter_surface_localize` / `v250_render` モジュール — `ColorCheckerMatchConfig` / `ColorChartStandard`（X-Rite Classic 24 / SG 24-Core / SpyderCheckr 24）/ `ColorCheckerMatchReport`（`Scene::colorchecker_match` / `EditCommand::SetColorCheckerMatch`）、リッジ回帰最小二乗 3×3 CCM 解決 `solve_colorchecker_3x3_ccm`、Adobe `.cube` 3D LUT 決定論出力 `export_ccm_cube_lut_3d`、**第 23 本目の組み込み WGSL Compute シェーダー `COLORCHECKER_CCM_V250_WGSL`**（全 23 本 Naga 静的検証済）、および CCM 適用＆24 パッチ HUD パス `apply_colorchecker_ccm_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🎨 マルチカメラ ColorChecker 24 CCM 自動マッチ (#117)」タブ、MCP `match_multicam_colorchecker_ccm` ツールを追加
+
+### #118 スマートローリングシャッター＆レンズブリージング自動補正（フレーム間ワープ場推定）
+* `ve-core` / `ve-render`: `RollingShutterBreathingConfig` / `SensorReadoutDirection`（TopToBottom / BottomToTop / LeftToRight）/ `RollingShutterCorrectionReport`（`Scene::rolling_shutter_fix` / `EditCommand::SetRollingShutterFix`）、スキュー角＆オートクロップズーム算出 `analyze_rolling_shutter_and_breathing`、およびサブピクセル双線形逆ワープ補正パス `apply_rolling_shutter_breathing_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「📷 スマートローリングシャッター＆レンズブリージング補正 (#118)」タブ、MCP `correct_rolling_shutter_and_breathing` ツールを追加
+
+### #119 オープン・コントロールサーフェス 3.0（MIDI 2.0 UMP / Mackie HUI / EuCon 互換モーターフェーダー）
+* `ve-core` / `ve-render`: `ControlSurfaceV3Config` / `ControlSurfaceProtocol`（MIDI 2.0 UMP 32-bit / Mackie HUI 14-bit / EuCon）/ `MotorFaderChannel` / `ControlSurfaceSyncReport`（`Scene::control_surface_v3` / `EditCommand::SetControlSurfaceV3`）、64-bit UMP パケット生成 `encode_midi2_ump_fader_packet`、14-bit HUI 生成 `encode_mackie_hui_fader_packet`、8ch ストリーム整合ハッシュ検証 `evaluate_control_surface_automation`、およびフェーダーバンク HUD パス `apply_control_surface_v3_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎚 コントロールサーフェス 3.0 (#119)」タブ、MCP `sync_control_surface_midi2_hui` ツールを追加
+
+### #120 マルチリージョン自動ローカライズ・パッケージャ（吹替尺合わせ＋字幕＋タイトル一括ビルド）
+* `ve-core` / `ve-render`: `MultiRegionLocalizeConfig` / `RegionLocaleTarget` / `RegionPackageEntry` / `MultiRegionPackageReport`（`Scene::multi_region_localize` / `EditCommand::SetMultiRegionLocalize`）、吹替テンポ比率・自然伸縮レンジ検証＆一括納品マニフェスト生成 `plan_multi_region_localization_packages`、および納品バッジ HUD パス `apply_multi_region_localize_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🌍 マルチリージョン自動ローカライズ・パッケージャ (#120)」タブ、MCP `package_multi_region_localizations` ツール（第 25 ドメイン `v250_finishing_shutter_surface_localize`・**全 164 MCP ツール / 25 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v250_colorchecker_rolling_surface_and_multiregion` を追加
+
 ## [24.0.0] - 2026-12-08
 
 **v24.0「Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall」（#113〜#116）** を実装し、**ロードマップ累計 116/124 項目完了・全 160 MCP ツール / 24 ドメイン・全 22 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

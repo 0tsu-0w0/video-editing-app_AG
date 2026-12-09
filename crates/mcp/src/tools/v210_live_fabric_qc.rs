@@ -176,8 +176,8 @@ fn tool_lan_render_fabric(guard: &mut EditorSession, args: &Value) -> Result<Val
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#101 Distributed LAN Multi-Machine GPU Render Fabric",
         "active_nodes": plan.active_nodes,
         "offline_nodes": plan.offline_nodes,
@@ -257,8 +257,8 @@ fn tool_ar_live_studio(guard: &mut EditorSession, args: &Value) -> Result<Value,
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#102 Realtime AR Live Studio (Keyless Matte + 3D Virtual Set)",
         "wgsl_v210_valid": wgsl_v210_valid,
         "total_builtin_wgsl_shaders": all_wgsl.len(),
@@ -312,8 +312,8 @@ fn tool_stage_lighting_ltc(guard: &mut EditorSession, args: &Value) -> Result<Va
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#103 Bidirectional OSC/MIDI/DMX512 & SMPTE LTC Sync",
         "smpte_tc": dmx.smpte_tc,
         "artnet_packet_bytes_len": dmx.artnet_packet_bytes.len(),
@@ -383,8 +383,8 @@ fn tool_pro_qc_scopes(guard: &mut EditorSession, args: &Value) -> Result<Value, 
 
     ok_json(json!({
         "ok": true,
-        "version": "24.0.0",
-        "roadmap_completed": "116/124",
+        "version": "25.0.0",
+        "roadmap_completed": "120/124",
         "feature": "#104 Pro QC Scopes (CIE 1931 / 3D LUT / Phase / 4x True Peak)",
         "qc_report": report,
         "pro_qc_scopes": cfg,

@@ -282,6 +282,10 @@ pub fn build_reformatted_scene_command(
         multiview_wall: src.multiview_wall.clone(),
         typography_physics: src.typography_physics.clone(),
         broadcast_subtitles: src.broadcast_subtitles.clone(),
+        colorchecker_match: src.colorchecker_match.clone(),
+        rolling_shutter_fix: src.rolling_shutter_fix.clone(),
+        control_surface_v3: src.control_surface_v3.clone(),
+        multi_region_localize: src.multi_region_localize.clone(),
         layers: new_layers,
     };
 

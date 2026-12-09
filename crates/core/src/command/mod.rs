@@ -756,6 +756,24 @@ pub enum EditCommand {
     SetBroadcastSubtitles {
         broadcast_subtitles: crate::v240_interchange_multiview_typo_ttml::BroadcastSubtitleConfig,
     },
+    /// v25.0 #117: アクティブシーンの ColorChecker 24 自動カラーマッチ設定を更新する
+    SetColorCheckerMatch {
+        colorchecker_match: crate::v250_finishing_shutter_surface_localize::ColorCheckerMatchConfig,
+    },
+    /// v25.0 #118: アクティブシーンのローリングシャッター＆レンズブリージング補正設定を更新する
+    SetRollingShutterFix {
+        rolling_shutter_fix:
+            crate::v250_finishing_shutter_surface_localize::RollingShutterBreathingConfig,
+    },
+    /// v25.0 #119: アクティブシーンの MIDI 2.0 / Mackie HUI / EuCon サーフェス設定を更新する
+    SetControlSurfaceV3 {
+        control_surface_v3: crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config,
+    },
+    /// v25.0 #120: アクティブシーンのマルチリージョン自動ローカライズ設定を更新する
+    SetMultiRegionLocalize {
+        multi_region_localize:
+            crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -916,6 +934,10 @@ impl EditCommand {
             Self::SetMultiviewWall { .. } => "set_multiview_wall",
             Self::SetTypographyPhysics { .. } => "set_typography_physics",
             Self::SetBroadcastSubtitles { .. } => "set_broadcast_subtitles",
+            Self::SetColorCheckerMatch { .. } => "set_colorchecker_match",
+            Self::SetRollingShutterFix { .. } => "set_rolling_shutter_fix",
+            Self::SetControlSurfaceV3 { .. } => "set_control_surface_v3",
+            Self::SetMultiRegionLocalize { .. } => "set_multi_region_localize",
             Self::Batch { .. } => "batch_execute",
         }
     }

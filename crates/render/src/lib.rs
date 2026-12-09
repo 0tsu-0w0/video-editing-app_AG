@@ -32,6 +32,7 @@ pub mod v210_render;
 pub mod v220_render;
 pub mod v230_render;
 pub mod v240_render;
+pub mod v250_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -172,6 +173,10 @@ pub use v230_render::{
 pub use v240_render::{
     MULTIVIEW_WALL_V240_WGSL, apply_alembic_fbx_wireframe_pass, apply_broadcast_subtitle_hud_pass,
     apply_multiview_wall_pass, apply_typography_physics_pass,
+};
+pub use v250_render::{
+    COLORCHECKER_CCM_V250_WGSL, apply_colorchecker_ccm_pass, apply_control_surface_v3_hud_pass,
+    apply_multi_region_localize_hud_pass, apply_rolling_shutter_breathing_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{
