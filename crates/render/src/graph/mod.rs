@@ -1534,6 +1534,64 @@ impl RenderGraph {
             }
         }
 
+        // v26.0 #121: 24/7 無停止オートメーション・プレイアウト＆SCTE-35（第 24 WGSL）
+        if depth == 0 && scene.live_playout.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v260_render::apply_playout_scte35_pass(
+                &mut canvas,
+                &scene.live_playout,
+                time.as_seconds(),
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "LivePlayoutScte35".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v26.0 #122: LTO / LTFS コールドアーカイブ検証 HUD
+        if depth == 0 && scene.lto_ltfs_vault.enabled && scene.lto_ltfs_vault.show_vault_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v260_render::apply_ltfs_vault_hud_pass(&mut canvas, &scene.lto_ltfs_vault);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "LtfsVaultHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v26.0 #123: 全 24 WGSL 統合マイクロベンチマーク HUD
+        if depth == 0 && scene.wgsl_bench_suite.enabled && scene.wgsl_bench_suite.show_bench_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v260_render::apply_wgsl_bench_hud_pass(&mut canvas, &scene.wgsl_bench_suite);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "WgslBenchHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v26.0 #124: Studio OS v26.0 Ultra 完全認定シール HUD
+        if depth == 0
+            && scene.studio_os_v26_certified.enabled
+            && scene.studio_os_v26_certified.show_certificate_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v260_render::apply_studio_os_v26_certified_hud_pass(
+                &mut canvas,
+                &scene.studio_os_v26_certified,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "StudioOsV26CertifiedHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

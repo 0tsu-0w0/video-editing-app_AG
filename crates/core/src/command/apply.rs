@@ -350,6 +350,13 @@ pub(super) fn apply_command(
                 multi_region_localize:
                     crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig::default(
                     ),
+                live_playout: crate::v260_playout_lto_bench_certified::LivePlayoutConfig::default(),
+                lto_ltfs_vault:
+                    crate::v260_playout_lto_bench_certified::LtoLtfsVaultConfig::default(),
+                wgsl_bench_suite:
+                    crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig::default(),
+                studio_os_v26_certified:
+                    crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2166,6 +2173,44 @@ pub(super) fn apply_command(
             let mut next = multi_region_localize.clone();
             next.sanitize();
             scene.multi_region_localize = next;
+            Ok(())
+        }
+        EditCommand::SetLivePlayout { live_playout } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = live_playout.clone();
+            next.sanitize();
+            scene.live_playout = next;
+            Ok(())
+        }
+        EditCommand::SetLtoLtfsVault { lto_ltfs_vault } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = lto_ltfs_vault.clone();
+            next.sanitize();
+            scene.lto_ltfs_vault = next;
+            Ok(())
+        }
+        EditCommand::SetWgslBenchSuite { wgsl_bench_suite } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = wgsl_bench_suite.clone();
+            next.sanitize();
+            scene.wgsl_bench_suite = next;
+            Ok(())
+        }
+        EditCommand::SetStudioOsV26Certified {
+            studio_os_v26_certified,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            let mut next = studio_os_v26_certified.clone();
+            next.sanitize();
+            scene.studio_os_v26_certified = next;
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

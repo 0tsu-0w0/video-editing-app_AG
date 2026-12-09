@@ -226,8 +226,8 @@ fn tool_analyze_optical_flow_v2(
 
     ok_json(json!({
         "ok": true,
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "applied_to_scene": apply,
         "wgsl_v190_valid": wgsl_valid,
         "total_builtin_wgsl_shaders": all_wgsl.len(),
@@ -308,8 +308,8 @@ fn tool_configure_icvfx(guard: &mut EditorSession, args: &Value) -> Result<Value
 
     ok_json(json!({
         "ok": true,
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "applied_to_scene": apply,
         "frustum_report": report,
         "config": cfg,
@@ -382,8 +382,8 @@ fn tool_synthesize_foley(
 
     ok_json(json!({
         "ok": true,
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "applied_to_scene": apply,
         "markers_placed": apply && place_markers,
         "planned_cue_count": cue_count,
@@ -458,8 +458,8 @@ fn tool_build_zk_provenance(guard: &mut EditorSession, args: &Value) -> Result<V
 
     ok_json(json!({
         "ok": true,
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "applied_to_scene": apply,
         "verified": verified,
         "total_steps": cfg.steps.len(),

@@ -25,6 +25,7 @@
 //! - `v230_spatial_aces_stem_film`: Spatial Video MV-HEVC・OpenColorIO v2 / ACES 2.0 DRT・4-Stem 音楽分離ミキサー・プロ映画ラボ（フィルム物理）
 //! - `v240_interchange_multiview_typo_ttml`: Alembic/FBX ASCII 往復・4/9/16 マルチビュー監視ウォール・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕
 //! - `v250_finishing_shutter_surface_localize`: ColorChecker 24 CCM・ローリングシャッター＆ブリージング補正・MIDI 2.0/HUI サーフェス・マルチリージョン自動ローカライズ
+//! - `v260_playout_lto_bench_certified`: 24/7 SCTE-35 プレイアウト・LTO/LTFS Vault・全 24 WGSL ベンチ・Studio OS v26.0 完全認定
 
 mod ai_collab;
 mod audio_voice;
@@ -47,6 +48,7 @@ mod v220_usd_bible_os;
 mod v230_spatial_aces_stem_film;
 mod v240_interchange_multiview_typo_ttml;
 mod v250_finishing_shutter_surface_localize;
+mod v260_playout_lto_bench_certified;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -280,6 +282,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v250_finishing_shutter_surface_localize::DOMAIN_LABEL,
             v250_finishing_shutter_surface_localize::definitions(),
         ),
+        (
+            v260_playout_lto_bench_certified::DOMAIN_ID,
+            v260_playout_lto_bench_certified::DOMAIN_LABEL,
+            v260_playout_lto_bench_certified::definitions(),
+        ),
     ];
 
     groups
@@ -296,9 +303,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 164 ツール / 25 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 168 ツール / 26 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(164);
+    let mut tools = Vec::with_capacity(168);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -324,6 +331,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v230_spatial_aces_stem_film::definitions());
     tools.extend(v240_interchange_multiview_typo_ttml::definitions());
     tools.extend(v250_finishing_shutter_surface_localize::definitions());
+    tools.extend(v260_playout_lto_bench_certified::definitions());
     Value::Array(tools)
 }
 
@@ -413,6 +421,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
     if let Some(res) =
         v250_finishing_shutter_surface_localize::try_call(&mut guard, fps, name, args)
     {
+        return res;
+    }
+    if let Some(res) = v260_playout_lto_bench_certified::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

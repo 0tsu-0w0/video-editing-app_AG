@@ -1,5 +1,25 @@
 # Changelog
 
+## [26.0.0] - 2026-12-08
+
+**v26.0「Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite」（#121〜#124）** を実装し、**ロードマップ全 124/124 項目（100%）完全達成・全 168 MCP ツール / 26 ドメイン・全 24 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。
+
+### #121 24/7 無停止オートメーション・プレイアウト（SCTE-35 広告挿入＆フェイルセーフ緊急差し替え＆第 24 WGSL）
+* `ve-core` / `ve-render`: `v260_playout_lto_bench_certified` / `v260_render` モジュール — `LivePlayoutConfig` / `PlayoutFailoverMode`（EmergencySlate / HoldLastGoodFrame / BackupPlaylistLoop）/ `Scte35SpliceEvent` / `PlayoutScheduleReport`（`Scene::live_playout` / `EditCommand::SetLivePlayout`）、ANSI/SCTE-35 `splice_insert` バイナリセクション＋MPEG-2 CRC-32 生成 `encode_scte35_splice_insert_packet` / `crc32_mpeg2` / `evaluate_playout_automation_schedule`、**第 24 本目の組み込み WGSL Compute シェーダー `PLAYOUT_SCTE35_V260_WGSL`**（全 24 本 Naga 静的検証済）、および緊急スレート＆ON-AIR HUD パス `apply_playout_scte35_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📡 24/7 無停止オートメーション・プレイアウト (#121)」タブ、MCP `configure_live_playout_scte35` ツールを追加
+
+### #122 LTO / LTFS テープ＆コールドストレージ向け TAR/Index マニフェスト＆自己修復パリティ管理
+* `ve-core` / `ve-render`: `LtoLtfsVaultConfig` / `LtoGeneration`（LTO-8 12TB / LTO-9 18TB / LTO-10 36TB）/ `LtfsTapeFileEntry` / `LtfsVaultArchiveReport`（`Scene::lto_ltfs_vault` / `EditCommand::SetLtoLtfsVault`）、512B POSIX USTAR TAR ヘッダ生成 `build_ustar_header_block`・LTFS Index v2.5 XML 生成 `export_ltfs_index_xml`・往復検証 `verify_ltfs_vault_archive_roundtrip`、および検証 HUD パス `apply_ltfs_vault_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📼 LTO / LTFS コールドアーカイブ Vault 2.0 (#122)」タブ、MCP `archive_lto_ltfs_vault_manifest` ツールを追加
+
+### #123 GPU/CPU 全 24 WGSL パイプライン統合マイクロベンチマーク＆回帰トレースプロファイラ
+* `ve-core` / `ve-render`: `WgslBenchmarkSuiteConfig` / `BenchmarkResolutionTier`（1080p / 4K / 8K）/ `WgslShaderMicroBenchEntry` / `WgslBenchmarkSuiteReport`（`Scene::wgsl_bench_suite` / `EditCommand::SetWgslBenchSuite`）、全 24 WGSL 帯域＆フレーム予算評価 `evaluate_wgsl_pipeline_micro_benchmark` およびプロファイラ HUD パス `apply_wgsl_bench_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「⏱ 全 24 WGSL パイプライン統合マイクロベンチマーク (#123)」タブ、MCP `run_wgsl_24_pipeline_microbench` ツールを追加
+
+### #124 Studio OS v26.0 Ultra 完全認定スイート（168 MCP ツール / 26 ドメイン・全 24 WGSL・全 124/124 項目自己認証）
+* `ve-core` / `ve-render`: `StudioOsV26CertifiedConfig` / `CertificationChecklistItem` / `StudioOsV26CertificationReport`（`Scene::studio_os_v26_certified` / `EditCommand::SetStudioOsV26Certified`）、最終自己認定証明書発行 `evaluate_studio_os_v26_certification`、およびゴールド認定シール HUD パス `apply_studio_os_v26_certified_hud_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🏆 Studio OS v26.0 Ultra 完全認定スイート (#124)」タブ、MCP `certify_studio_os_v26_complete` ツール（第 26 ドメイン `v260_playout_lto_bench_certified`・**全 168 MCP ツール / 26 ドメイン**・**124/124 完全達成**）、およびゴールデン視覚回帰テスト `golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified` を追加
+
 ## [25.0.0] - 2026-12-08
 
 **v25.0「Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0」（#117〜#120）** を実装し、**ロードマップ累計 120/124 項目完了・全 164 MCP ツール / 25 ドメイン・全 23 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

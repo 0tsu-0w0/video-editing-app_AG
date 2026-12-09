@@ -286,6 +286,10 @@ pub fn build_reformatted_scene_command(
         rolling_shutter_fix: src.rolling_shutter_fix.clone(),
         control_surface_v3: src.control_surface_v3.clone(),
         multi_region_localize: src.multi_region_localize.clone(),
+        live_playout: src.live_playout.clone(),
+        lto_ltfs_vault: src.lto_ltfs_vault.clone(),
+        wgsl_bench_suite: src.wgsl_bench_suite.clone(),
+        studio_os_v26_certified: src.studio_os_v26_certified.clone(),
         layers: new_layers,
     };
 
