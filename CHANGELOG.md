@@ -1,5 +1,16 @@
 # Changelog
 
+## [26.1.0] - 2026-12-09
+
+**v26.1「UI/UX Overhaul」** — 実機運用時の視認性・操作性・多言語対応を全面的に改善しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。
+
+* **日本語 / CJK システムフォント自動登録 (`setup_cjk_system_fonts`)**: Windows 11（Yu Gothic / Meiryo）・macOS（Hiragino Sans）・Linux（Noto Sans CJK / IPA）標準フォントを `egui::FontDefinitions` へ自動フォールバック登録し、日本語 UI の文字化け（豆腐表示）を解消
+* **Studio Hub 2 カラム Master-Detail 刷新 (`v70_studio_hub`)**: デフォルトサイズを `1040×700` へ拡張し、左サイドバー（Hub 内リアルタイム絞り込み検索＋縦スクロール一覧・件数バッジ）＋右フル高さ詳細ペイン構成へ刷新（VFX 38 ツール・Deliver 26 ツールでも見切れゼロ）
+* **翻訳キー欠落修正 ＆ 日英 i18n 拡充 (`ve-core/settings`, `ve-app`)**: 空ボタン化していた `mixer_title` / `delivery_title` / `registry_title` を補完し、トップバー・ドックタブ・MCP パネルを含む全主要 UI キーの日英テストを整備
+* **トップバー整理 ＆ 下部スリムステータスバー新設 (`main.rs`)**: プロジェクト操作を `📁 ファイル` メニューへ集約し、プロキシ・RAM 先読み・フレームプール・MCP 稼働状態を下部ステータスバーへ分離して編集キャンバス面積を拡大
+* **`Ctrl+S` 保存 ＆ `EditorKeymap` タイムライン完全連動 (`timeline/mod.rs`, `v70_studio_hub.rs`)**: `Ctrl+S` 保存・`Ctrl+Shift+S` スコープ切替を追加し、AviUtl2 / Premiere / DaVinci / AfterEffects / カスタム JSON キーマップをタイムライン操作へ動的反映（Premiere プリセットの `Ctrl+K` 分割とコマンドパレット競合も自動回避）
+* **インスペクタ MCP 欄の折り畳み化 ＆ バージョン表記統一**: `Pane::Inspector` 最上部の MCP 接続情報を `CollapsingHeader`（既定閉）へ変更し、アプリタイトル・ツールチップを `v26.1.0 Ultra` へ統一
+
 ## [26.0.0] - 2026-12-08
 
 **v26.0「Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite」（#121〜#124）** を実装し、**ロードマップ全 124/124 項目（100%）完全達成・全 168 MCP ツール / 26 ドメイン・全 24 本組み込み WGSL シェーダー** へ到達しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更・完全オフライン完結）。

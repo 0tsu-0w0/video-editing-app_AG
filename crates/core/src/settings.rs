@@ -291,30 +291,58 @@ impl Default for EditorUserSettings {
 /// 簡易多言語辞書ルックアップ（日本語 / 英語）
 pub fn tr(lang: UiLanguage, key: &str) -> &'static str {
     match (lang, key) {
-        (UiLanguage::Japanese, "workspace.main") => "メイン編集空間 (AviUtl2)",
-        (UiLanguage::English, "workspace.main") => "Main Edit Space (NLE)",
-        (UiLanguage::Japanese, "workspace.motion") => "モーション合成空間 (AE)",
-        (UiLanguage::English, "workspace.motion") => "Motion Composite (AE)",
-        (UiLanguage::Japanese, "pane.preview") => "プレビュー",
-        (UiLanguage::English, "pane.preview") => "Preview",
+        (UiLanguage::Japanese, "workspace.main") => "🎬 メイン編集空間 (AviUtl2)",
+        (UiLanguage::English, "workspace.main") => "🎬 Main Edit (NLE)",
+        (UiLanguage::Japanese, "workspace.motion") => "✨ モーション合成空間 (AE)",
+        (UiLanguage::English, "workspace.motion") => "✨ Motion Composite (AE)",
+        (UiLanguage::Japanese, "workspace.node") => "🔀 ノード合成空間 (Fusion/Nuke)",
+        (UiLanguage::English, "workspace.node") => "🔀 Node Composite (Fusion/Nuke)",
+        (UiLanguage::Japanese, "pane.preview") => "プレビュー (wgpu Linear f16)",
+        (UiLanguage::English, "pane.preview") => "Preview (wgpu Linear f16)",
         (UiLanguage::Japanese, "pane.timeline") => "タイムライン",
         (UiLanguage::English, "pane.timeline") => "Timeline",
         (UiLanguage::Japanese, "pane.inspector") => "インスペクタ",
         (UiLanguage::English, "pane.inspector") => "Inspector",
-        (UiLanguage::Japanese, "pane.graph") => "グラフエディタ",
-        (UiLanguage::English, "pane.graph") => "Graph Editor",
-        (UiLanguage::Japanese, "pane.assets") => "アセット",
-        (UiLanguage::English, "pane.assets") => "Assets",
-        (UiLanguage::Japanese, "pane.audio_ai") => "音声・AI・3D・マルチカム",
-        (UiLanguage::English, "pane.audio_ai") => "Audio / AI / 3D / Multicam",
+        (UiLanguage::Japanese, "pane.inspector_motion") => "AEモーション・エフェクト・マット",
+        (UiLanguage::English, "pane.inspector_motion") => "AE Motion / Effects / Matte",
+        (UiLanguage::Japanese, "pane.inspector_node") => "ノード合成インスペクタ",
+        (UiLanguage::English, "pane.inspector_node") => "Node Graph Inspector",
+        (UiLanguage::Japanese, "pane.graph") => "グラフエディタ (値 / 速度)",
+        (UiLanguage::English, "pane.graph") => "Graph Editor (Value / Speed)",
+        (UiLanguage::Japanese, "pane.node_graph") => "🔀 ノード合成グラフ (Fusion/Nuke)",
+        (UiLanguage::English, "pane.node_graph") => "🔀 Node Composite Graph",
+        (UiLanguage::Japanese, "pane.assets") => "🗂 アセット・エイリアス・監視",
+        (UiLanguage::English, "pane.assets") => "🗂 Assets / Aliases / Watch",
+        (UiLanguage::Japanese, "pane.audio_ai") => "🎙 音声自動化・立ち絵・3D",
+        (UiLanguage::English, "pane.audio_ai") => "🎙 Audio / AI / 3D / Avatar",
+        (UiLanguage::Japanese, "menu.file") => "📁 ファイル",
+        (UiLanguage::English, "menu.file") => "📁 File",
+        (UiLanguage::Japanese, "btn.new_project") => "新規作成",
+        (UiLanguage::English, "btn.new_project") => "New Project",
+        (UiLanguage::Japanese, "btn.open_project") => "開く",
+        (UiLanguage::English, "btn.open_project") => "Open",
+        (UiLanguage::Japanese, "btn.collect_assets") => "📦 素材収集",
+        (UiLanguage::English, "btn.collect_assets") => "📦 Collect Assets",
+        (UiLanguage::Japanese, "btn.autosave") => "自動保存",
+        (UiLanguage::English, "btn.autosave") => "Auto-Save",
+        (UiLanguage::Japanese, "btn.proxy") => "軽量プロキシ",
+        (UiLanguage::English, "btn.proxy") => "Proxies",
         (UiLanguage::Japanese, "btn.scopes") => "📊 スコープ",
         (UiLanguage::English, "btn.scopes") => "📊 Scopes",
+        (UiLanguage::Japanese, "btn.ab_compare") => "🌓 A/B",
+        (UiLanguage::English, "btn.ab_compare") => "🌓 A/B",
         (UiLanguage::Japanese, "btn.multicam") | (UiLanguage::Japanese, "multicam_title") => {
             "🎥 マルチカム"
         }
         (UiLanguage::English, "btn.multicam") | (UiLanguage::English, "multicam_title") => {
             "🎥 Multicam"
         }
+        (UiLanguage::Japanese, "mixer_title") => "🎚 オーディオミキサー",
+        (UiLanguage::English, "mixer_title") => "🎚 Audio Mixer",
+        (UiLanguage::Japanese, "delivery_title") => "📦 納品検証 & ZIP",
+        (UiLanguage::English, "delivery_title") => "📦 Delivery & ZIP",
+        (UiLanguage::Japanese, "registry_title") => "🧩 拡張レジストリ",
+        (UiLanguage::English, "registry_title") => "🧩 Extension Registry",
         (UiLanguage::Japanese, "btn.settings") | (UiLanguage::Japanese, "settings_title") => {
             "⚙ 設定"
         }
@@ -325,6 +353,8 @@ pub fn tr(lang: UiLanguage, key: &str) -> &'static str {
         (UiLanguage::English, "btn.palette") => "🔍 Ctrl+K",
         (UiLanguage::Japanese, "btn.save") => "💾 保存",
         (UiLanguage::English, "btn.save") => "💾 Save",
+        (UiLanguage::Japanese, "panel.mcp_server") => "🤖 内蔵 MCP サーバー接続 (Streamable HTTP)",
+        (UiLanguage::English, "panel.mcp_server") => "🤖 Built-in MCP Server (Streamable HTTP)",
         _ => "",
     }
 }
@@ -347,5 +377,49 @@ mod tests {
 
         assert_eq!(tr(UiLanguage::English, "pane.timeline"), "Timeline");
         assert_eq!(tr(UiLanguage::Japanese, "pane.timeline"), "タイムライン");
+    }
+
+    #[test]
+    fn all_ui_translation_keys_return_non_empty_labels_in_ja_and_en() {
+        let keys = [
+            "workspace.main",
+            "workspace.motion",
+            "workspace.node",
+            "pane.preview",
+            "pane.timeline",
+            "pane.inspector",
+            "pane.inspector_motion",
+            "pane.inspector_node",
+            "pane.graph",
+            "pane.node_graph",
+            "pane.assets",
+            "pane.audio_ai",
+            "menu.file",
+            "btn.new_project",
+            "btn.open_project",
+            "btn.collect_assets",
+            "btn.autosave",
+            "btn.proxy",
+            "btn.scopes",
+            "btn.ab_compare",
+            "multicam_title",
+            "mixer_title",
+            "delivery_title",
+            "registry_title",
+            "settings_title",
+            "btn.palette",
+            "btn.save",
+            "panel.mcp_server",
+        ];
+        for key in keys {
+            assert!(
+                !tr(UiLanguage::Japanese, key).is_empty(),
+                "missing Japanese translation for {key}"
+            );
+            assert!(
+                !tr(UiLanguage::English, key).is_empty(),
+                "missing English translation for {key}"
+            );
+        }
     }
 }

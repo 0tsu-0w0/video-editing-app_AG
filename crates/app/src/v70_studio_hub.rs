@@ -75,6 +75,8 @@ pub struct V70StudioHubState {
     pub active_hub: StudioHubId,
     /// 各 Hub で最後に開いていたサブツール command_id
     pub hub_active_tool: BTreeMap<StudioHubId, String>,
+    /// v26.1: 左サイドバーの Hub 内インクリメンタル絞り込みクエリ
+    pub hub_filter_query: String,
 
     // --- #45 `Ctrl+K` ファジー検索コマンドパレット ---
     pub show_palette: bool,
@@ -118,6 +120,7 @@ impl Default for V70StudioHubState {
             show_hub_window: false,
             active_hub: StudioHubId::Edit,
             hub_active_tool,
+            hub_filter_query: String::new(),
             show_palette: false,
             palette_query: String::new(),
             palette_selected_idx: 0,
@@ -152,12 +155,18 @@ impl V70StudioHubState {
         if self.show_hub_window && self.active_hub == hub {
             self.show_hub_window = false;
         } else {
+            if self.active_hub != hub {
+                self.hub_filter_query.clear();
+            }
             self.active_hub = hub;
             self.show_hub_window = true;
         }
     }
 
     pub fn open_hub_tool(&mut self, hub: StudioHubId, command_id: &str) {
+        if self.active_hub != hub {
+            self.hub_filter_query.clear();
+        }
         self.active_hub = hub;
         self.hub_active_tool.insert(hub, command_id.to_string());
         self.show_hub_window = true;
@@ -176,20 +185,28 @@ impl V70StudioHubState {
         self.recent_command_ids.truncate(12);
     }
 
-    /// グローバルショートカット検知（`Ctrl+K` / `Ctrl+Shift+P` でコマンドパレット、`Alt+W` で A/B 比較トグル、`F1`/`F2`/`F3` で 3 空間切替）
+    /// グローバルショートカット検知（`Ctrl+K`/`Ctrl+Shift+P` コマンドパレット、`Ctrl+S` 保存、`Ctrl+Shift+S` スコープ、`Alt+W` A/B 比較、`F1`〜`F3` 3 空間切替）
     pub fn handle_global_shortcuts(
         &mut self,
         ctx: &Context,
         session: &SharedEditorSession,
+        keymap: &ve_core::EditorKeymap,
         outcome: &mut StudioHubFrameOutcome,
     ) {
         let wants_kb = ctx.egui_wants_keyboard_input();
-        let (open_palette_key, toggle_ab_key, ws_key) = ctx.input(|i| {
+        // Premiere プリセットでは Ctrl+K がクリップ分割に割り当てられるため、パレット競合を回避する
+        let ctrl_k_reserved_for_split = keymap
+            .binding_for(ve_core::EditorAction::SplitClip)
+            .eq_ignore_ascii_case("Ctrl+K");
+
+        let (open_palette_key, save_key, scopes_key, toggle_ab_key, ws_key) = ctx.input(|i| {
             let cmd = i.modifiers.command;
             let shift = i.modifiers.shift;
             let alt = i.modifiers.alt;
-            let pal = (cmd && !shift && i.key_pressed(egui::Key::K))
+            let pal = (!ctrl_k_reserved_for_split && cmd && !shift && i.key_pressed(egui::Key::K))
                 || (cmd && shift && i.key_pressed(egui::Key::P));
+            let save = cmd && !shift && !alt && i.key_pressed(egui::Key::S);
+            let scopes = cmd && shift && !alt && i.key_pressed(egui::Key::S);
             let ab = !wants_kb && alt && !cmd && i.key_pressed(egui::Key::W);
             let ws = if !wants_kb && !cmd && !alt {
                 if i.key_pressed(egui::Key::F1) {
@@ -204,7 +221,7 @@ impl V70StudioHubState {
             } else {
                 None
             };
-            (pal, ab, ws)
+            (pal, save, scopes, ab, ws)
         });
 
         if open_palette_key {
@@ -213,6 +230,12 @@ impl V70StudioHubState {
             } else {
                 self.open_palette();
             }
+        }
+        if save_key {
+            outcome.trigger_save = true;
+        }
+        if scopes_key {
+            outcome.toggle_scopes = true;
         }
         if let Some(w_idx) = ws_key {
             outcome.switch_workspace_idx = Some(w_idx);
@@ -457,36 +480,43 @@ impl V70StudioHubState {
 
         let mut open = self.show_hub_window;
         let title = format!(
-            "🎛 Unified Studio Hub — {} (v26.0 Ultra)",
+            "🎛 Unified Studio Hub — {} (v26.1 Ultra)",
             self.active_hub.button_label(lang)
         );
         egui::Window::new(title)
             .id(egui::Id::NULL.with("v70_unified_studio_hub_window"))
             .open(&mut open)
-            .default_width(760.0)
-            .default_height(650.0)
+            .default_width(1040.0)
+            .default_height(700.0)
+            .min_width(720.0)
+            .min_height(460.0)
             .resizable(true)
             .show(ctx, |ui| {
-                // 上段: 6 スタジオ Hub スイッチャー
+                // 上段: 6 スタジオ Hub スイッチャー（各 Hub のツール件数バッジ表示）
                 ui.horizontal_wrapped(|ui| {
                     for &hub in StudioHubId::ALL {
+                        let cnt = commands_for_hub(hub).len();
+                        let label = format!("{} ({cnt})", hub.button_label(lang));
                         if ui
-                            .selectable_label(self.active_hub == hub, hub.button_label(lang))
+                            .selectable_label(self.active_hub == hub, label)
                             .on_hover_text(hub.summary(lang))
                             .clicked()
                         {
+                            if self.active_hub != hub {
+                                self.hub_filter_query.clear();
+                            }
                             self.active_hub = hub;
                         }
                     }
                     ui.separator();
-                    if ui.small_button("🔍 Ctrl+K 検索").clicked() {
+                    if ui.small_button("🔍 Ctrl+K").clicked() {
                         self.open_palette();
                     }
                 });
                 ui.weak(self.active_hub.summary(lang));
                 ui.separator();
 
-                // 中段: 選択中 Hub に属する全ツールサブタブ（機能ゼロ欠落）
+                // 2 カラム Master-Detail: 左サイドバー（検索＋縦スクロール一覧）＋右ペイン（本体）
                 let hub_cmds = commands_for_hub(self.active_hub);
                 let active_cmd_id = self
                     .hub_active_tool
@@ -500,729 +530,882 @@ impl V70StudioHubState {
                     .clone();
                 let mut next_cmd_id = active_cmd_id.clone();
 
-                ui.horizontal_wrapped(|ui| {
-                    for entry in &hub_cmds {
-                        let short_label = format!("{} ({})", entry.title(lang), entry.roadmap_tag);
-                        if ui
-                            .selectable_label(active_cmd_id == entry.id, short_label)
-                            .clicked()
-                        {
-                            next_cmd_id = entry.id.to_string();
-                        }
-                    }
-                });
-                if next_cmd_id != active_cmd_id {
-                    self.hub_active_tool
-                        .insert(self.active_hub, next_cmd_id.clone());
-                }
-                ui.separator();
+                let avail_h = ui.available_height().max(320.0);
+                let sidebar_w = (ui.available_width() * 0.27).clamp(220.0, 290.0);
 
-                // 下段: アクティブツールの本体パネルをインライン描画
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    match next_cmd_id.as_str() {
-                        // ===== Edit Hub =====
-                        "hub.edit.multicam" => {
-                            let mut sess = session.lock().unwrap();
-                            if v10_panels.show_multicam_tab(ui, &mut sess) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.edit.speed_ramp" => {
-                            if v50_panels.show_speed_ramp_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.edit.kinetic_sub" => {
-                            if v21_panels.show_kinetic_localize_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.edit.templates" => {
-                            let mut sess = session.lock().unwrap();
-                            let act = v09_panels.show_template_gallery_ui(ui, &mut sess);
-                            if let Some(proj) = act.replaced_project {
-                                outcome.replaced_project = Some(proj);
-                            }
-                            if act.dirty {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.edit.conform_index" => {
-                            self.show_interval_index_and_conform_ui(ui, session, outcome);
-                        }
-                        "hub.edit.smart_dam" => {
-                            if v90_panels.ui_smart_dam_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.edit.filmstrip_waveform_pyramid" => {
-                            if v150_panels.ui_filmstrip_waveform_pyramid_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.edit.adaptive_prerender" => {
-                            if v110_panels.ui_adaptive_prerender_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
+                ui.horizontal_top(|ui| {
+                    // 左ペイン: 絞り込み検索＋縦スクロールツール一覧（VFX 38 件・Deliver 26 件でも見切れゼロ）
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(sidebar_w, avail_h),
+                        egui::Layout::top_down(egui::Align::LEFT),
+                        |ui| {
+                            ui.horizontal(|ui| {
+                                ui.add(
+                                    egui::TextEdit::singleline(&mut self.hub_filter_query)
+                                        .desired_width((sidebar_w - 42.0).max(120.0))
+                                        .hint_text(match lang {
+                                            UiLanguage::Japanese => {
+                                                "🔍 Hub内を絞り込み (#番号/名前)..."
+                                            }
+                                            UiLanguage::English => {
+                                                "🔍 Filter Hub tools (#tag/name)..."
+                                            }
+                                        }),
+                                );
+                                if !self.hub_filter_query.is_empty()
+                                    && ui.small_button("✖").clicked()
+                                {
+                                    self.hub_filter_query.clear();
+                                }
+                            });
 
-                        // ===== VFX & Motion Hub =====
-                        "hub.vfx.stabilize_pin" => {
-                            if v21_panels.show_vfx_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.paint_inpaint" => {
-                            if v60_panels.ui_vfx_paint_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.scene3d" => {
-                            if v30_panels.show_scene3d_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.rig2d_ik" => {
-                            if v50_panels.show_rig_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.physics2d" => {
-                            if v40_panels.show_physics_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.data_chart" => {
-                            if v60_panels.ui_dataviz_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.generative_bg_foley" => {
-                            if v40_panels.show_generative_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.lighting_mblur" => {
-                            let mut sess = session.lock().unwrap();
-                            if V09PanelsState::show_scene_lighting_and_motion_blur_ui(ui, &mut sess)
-                            {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.gpu_pool" => {
-                            self.show_gpu_v70_frame_pool_ui(ui, render_graph);
+                            let q = self.hub_filter_query.trim().to_lowercase();
+                            let filtered: Vec<_> = hub_cmds
+                                .iter()
+                                .filter(|entry| {
+                                    if q.is_empty() {
+                                        return true;
+                                    }
+                                    entry.title_ja.to_lowercase().contains(&q)
+                                        || entry.title_en.to_lowercase().contains(&q)
+                                        || entry.roadmap_tag.to_lowercase().contains(&q)
+                                        || entry
+                                            .keywords
+                                            .iter()
+                                            .any(|k| k.to_lowercase().contains(&q))
+                                })
+                                .collect();
+
+                            ui.weak(format!("{} / {} tools", filtered.len(), hub_cmds.len()));
                             ui.separator();
-                            ui.collapsing(
+
+                            egui::ScrollArea::vertical()
+                                .id_salt(("hub_sidebar_scroll", self.active_hub))
+                                .auto_shrink([false, false])
+                                .max_height((avail_h - 54.0).max(200.0))
+                                .show(ui, |ui| {
+                                    ui.set_width(sidebar_w - 14.0);
+                                    for entry in &filtered {
+                                        let is_sel = active_cmd_id == entry.id;
+                                        let full_title = entry.title(lang);
+                                        let row_label =
+                                            format!("[{}] {}", entry.roadmap_tag, full_title);
+                                        let resp = ui
+                                            .add(
+                                                egui::Button::selectable(is_sel, row_label)
+                                                    .wrap_mode(egui::TextWrapMode::Truncate)
+                                                    .min_size(egui::vec2(sidebar_w - 18.0, 24.0)),
+                                            )
+                                            .on_hover_text(format!(
+                                                "{full_title} ({})",
+                                                entry.roadmap_tag
+                                            ));
+                                        if resp.clicked() {
+                                            next_cmd_id = entry.id.to_string();
+                                        }
+                                    }
+                                    if filtered.is_empty() {
+                                        ui.weak(match lang {
+                                            UiLanguage::Japanese => "該当ツールなし",
+                                            UiLanguage::English => "No matching tools",
+                                        });
+                                    }
+                                });
+                        },
+                    );
+
+                    if next_cmd_id != active_cmd_id {
+                        self.hub_active_tool
+                            .insert(self.active_hub, next_cmd_id.clone());
+                    }
+
+                    ui.separator();
+
+                    // 右ペイン: アクティブツールの本体パネルをフル高さでインライン描画
+                    ui.vertical(|ui| {
+                        egui::ScrollArea::vertical()
+                            .id_salt("hub_detail_panel_scroll")
+                            .auto_shrink([false, false])
+                            .max_height(avail_h)
+                            .show(ui, |ui| {
+                                match next_cmd_id.as_str() {
+                                    // ===== Edit Hub =====
+                                    "hub.edit.multicam" => {
+                                        let mut sess = session.lock().unwrap();
+                                        if v10_panels.show_multicam_tab(ui, &mut sess) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.edit.speed_ramp" => {
+                                        if v50_panels.show_speed_ramp_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.edit.kinetic_sub" => {
+                                        if v21_panels.show_kinetic_localize_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.edit.templates" => {
+                                        let mut sess = session.lock().unwrap();
+                                        let act =
+                                            v09_panels.show_template_gallery_ui(ui, &mut sess);
+                                        if let Some(proj) = act.replaced_project {
+                                            outcome.replaced_project = Some(proj);
+                                        }
+                                        if act.dirty {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.edit.conform_index" => {
+                                        self.show_interval_index_and_conform_ui(
+                                            ui, session, outcome,
+                                        );
+                                    }
+                                    "hub.edit.smart_dam" => {
+                                        if v90_panels.ui_smart_dam_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.edit.filmstrip_waveform_pyramid" => {
+                                        if v150_panels
+                                            .ui_filmstrip_waveform_pyramid_tab(ui, session)
+                                        {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.edit.adaptive_prerender" => {
+                                        if v110_panels.ui_adaptive_prerender_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+
+                                    // ===== VFX & Motion Hub =====
+                                    "hub.vfx.stabilize_pin" => {
+                                        if v21_panels.show_vfx_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.paint_inpaint" => {
+                                        if v60_panels.ui_vfx_paint_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.scene3d" => {
+                                        if v30_panels.show_scene3d_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.rig2d_ik" => {
+                                        if v50_panels.show_rig_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.physics2d" => {
+                                        if v40_panels.show_physics_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.data_chart" => {
+                                        if v60_panels.ui_dataviz_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.generative_bg_foley" => {
+                                        if v40_panels.show_generative_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.lighting_mblur" => {
+                                        let mut sess = session.lock().unwrap();
+                                        if V09PanelsState::show_scene_lighting_and_motion_blur_ui(
+                                            ui, &mut sess,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.gpu_pool" => {
+                                        self.show_gpu_v70_frame_pool_ui(ui, render_graph);
+                                        ui.separator();
+                                        ui.collapsing(
                                 "⚡ v3.0 GPU カラー＆原子ヒストグラム ベンチマーク (#29)",
                                 |ui| {
                                     v30_panels.show_gpu_tab(ui);
                                 },
                             );
-                        }
-                        "hub.vfx.planar_roto" => {
-                            if v80_panels.ui_planar_roto_tab(
-                                ui,
-                                session,
-                                selected_item,
-                                render_graph,
-                            ) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.motion_foundry" => {
-                            if v80_panels.ui_motion_foundry_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.optical_vfx" => {
-                            if v80_panels.ui_optical_vfx_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.vtuber_mesh" => {
-                            if v90_panels.ui_vtuber_mesh_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.spatial_360" => {
-                            if v100_panels.ui_spatial_360_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.fluid_cloth_ibl" => {
-                            if v100_panels.ui_fluid_cloth_ibl_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.mocap_retarget" => {
-                            if v100_panels.ui_mocap_retarget_tab(
-                                ui,
-                                session,
-                                selected_item,
-                                render_graph,
-                            ) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.gpu_graph_v110" => {
-                            if v110_panels.ui_gpu_render_graph_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.typography_v2_repeater" => {
-                            if v120_panels.ui_typography_v2_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.skinned_3d_char" => {
-                            if v130_panels.ui_skinned_3d_char_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.volumetric_shader_graph" => {
-                            if v130_panels.ui_volumetric_shader_graph_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.voronoi_fracture_coupled" => {
-                            if v130_panels.ui_voronoi_fracture_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.exr_relight_3d" => {
-                            if v130_panels.ui_exr_relight_3d_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.gaussian_splat_nerf" => {
-                            if v150_panels.ui_gaussian_splat_nerf_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.inpaint_roto_matte2" => {
-                            if v160_panels.ui_inpaint_roto_matte2_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.deep_compositing" => {
-                            if v160_panels.ui_deep_compositing_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.slam_6dof_ar" => {
-                            if v160_panels.ui_slam_6dof_ar_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.procedural_3d_world_crowd" => {
-                            if v180_panels.ui_procedural_world_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.optical_flow_v2_retime" => {
-                            if v190_panels.ui_optical_flow_v2_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.virtual_prod_icvfx" => {
-                            if v190_panels.ui_icvfx_led_wall_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.neural_relight_intrinsic" => {
-                            if v200_panels.ui_neural_relight_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.volumetric_4dgs_sculpt" => {
-                            if v200_panels.ui_volumetric_4dgs_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.ar_live_studio_3d_set" => {
-                            if v210_panels.ui_ar_live_studio_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.openusd_usda_native" => {
-                            if v220_panels.ui_openusd_stage_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.spatial_video_stereo" => {
-                            if v230_panels.ui_spatial_video_stereo_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.alembic_fbx_interchange" => {
-                            if v240_panels.ui_alembic_fbx_interchange_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.typography_physics_sim" => {
-                            if v240_panels.ui_typography_physics_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.rolling_shutter_breathing" => {
-                            if v250_panels.ui_rolling_shutter_breathing_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.vfx.wgsl_24_microbench_profiler" => {
-                            if v260_panels.ui_wgsl_24_microbench_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
+                                    }
+                                    "hub.vfx.planar_roto" => {
+                                        if v80_panels.ui_planar_roto_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                            render_graph,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.motion_foundry" => {
+                                        if v80_panels.ui_motion_foundry_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.optical_vfx" => {
+                                        if v80_panels.ui_optical_vfx_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.vtuber_mesh" => {
+                                        if v90_panels.ui_vtuber_mesh_tab(ui, session, selected_item)
+                                        {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.spatial_360" => {
+                                        if v100_panels.ui_spatial_360_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.fluid_cloth_ibl" => {
+                                        if v100_panels.ui_fluid_cloth_ibl_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.mocap_retarget" => {
+                                        if v100_panels.ui_mocap_retarget_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                            render_graph,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.gpu_graph_v110" => {
+                                        if v110_panels.ui_gpu_render_graph_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.typography_v2_repeater" => {
+                                        if v120_panels.ui_typography_v2_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.skinned_3d_char" => {
+                                        if v130_panels.ui_skinned_3d_char_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.volumetric_shader_graph" => {
+                                        if v130_panels.ui_volumetric_shader_graph_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.voronoi_fracture_coupled" => {
+                                        if v130_panels.ui_voronoi_fracture_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.exr_relight_3d" => {
+                                        if v130_panels.ui_exr_relight_3d_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.gaussian_splat_nerf" => {
+                                        if v150_panels.ui_gaussian_splat_nerf_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.inpaint_roto_matte2" => {
+                                        if v160_panels.ui_inpaint_roto_matte2_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.deep_compositing" => {
+                                        if v160_panels.ui_deep_compositing_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.slam_6dof_ar" => {
+                                        if v160_panels.ui_slam_6dof_ar_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.procedural_3d_world_crowd" => {
+                                        if v180_panels.ui_procedural_world_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.optical_flow_v2_retime" => {
+                                        if v190_panels.ui_optical_flow_v2_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.virtual_prod_icvfx" => {
+                                        if v190_panels.ui_icvfx_led_wall_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.neural_relight_intrinsic" => {
+                                        if v200_panels.ui_neural_relight_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.volumetric_4dgs_sculpt" => {
+                                        if v200_panels.ui_volumetric_4dgs_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.ar_live_studio_3d_set" => {
+                                        if v210_panels.ui_ar_live_studio_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.openusd_usda_native" => {
+                                        if v220_panels.ui_openusd_stage_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.spatial_video_stereo" => {
+                                        if v230_panels.ui_spatial_video_stereo_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.alembic_fbx_interchange" => {
+                                        if v240_panels.ui_alembic_fbx_interchange_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.typography_physics_sim" => {
+                                        if v240_panels.ui_typography_physics_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.rolling_shutter_breathing" => {
+                                        if v250_panels.ui_rolling_shutter_breathing_tab(ui, session)
+                                        {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.vfx.wgsl_24_microbench_profiler" => {
+                                        if v260_panels.ui_wgsl_24_microbench_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
 
-                        // ===== Color Hub =====
-                        "hub.color.primary_lut" => {
-                            ui.horizontal(|ui| {
-                                if ui
-                                    .toggle_value(
-                                        &mut color_scopes.show_scopes,
-                                        "📊 リアルタイムビデオスコープ表示",
-                                    )
-                                    .changed()
-                                    && color_scopes.show_scopes
-                                {
-                                    outcome.preview_dirty = true;
+                                    // ===== Color Hub =====
+                                    "hub.color.primary_lut" => {
+                                        ui.horizontal(|ui| {
+                                            if ui
+                                                .toggle_value(
+                                                    &mut color_scopes.show_scopes,
+                                                    "📊 リアルタイムビデオスコープ表示",
+                                                )
+                                                .changed()
+                                                && color_scopes.show_scopes
+                                            {
+                                                outcome.preview_dirty = true;
+                                            }
+                                        });
+                                        let mut sess = session.lock().unwrap();
+                                        if color_scopes.show_color_grading_ui(ui, &mut sess) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.curves_hsl_match" => {
+                                        if v21_panels.show_pro_color_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.aces_ocio" => {
+                                        if v40_panels.show_aces_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.cinema_finishing" => {
+                                        if v50_panels.show_finishing_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.ab_compare" => {
+                                        self.show_ab_compare_ui(ui, session, outcome);
+                                    }
+                                    "hub.color.hdr_mastering" => {
+                                        if v120_panels.ui_hdr_mastering_tab(
+                                            ui,
+                                            session,
+                                            render_graph,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.power_window_warper" => {
+                                        if v120_panels.ui_pro_colorist_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.camera_raw_debayer" => {
+                                        if v160_panels.ui_camera_raw_debayer_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.hardware_color_panel" => {
+                                        if v170_panels.ui_hardware_color_panel_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.pro_qc_scopes_cie_peak" => {
+                                        if v210_panels.ui_pro_qc_scopes_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.aces20_ocio_v2" => {
+                                        if v230_panels.ui_aces20_ocio_v2_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.film_print_lab" => {
+                                        if v230_panels.ui_film_print_lab_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.color.colorchecker_ccm_23wgsl" => {
+                                        if v250_panels.ui_colorchecker_ccm_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+
+                                    // ===== Audio Hub =====
+                                    "hub.audio.music_stem_mixer" => {
+                                        if v230_panels.ui_music_stem_mixer_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.control_surface_midi2_hui" => {
+                                        if v250_panels.ui_control_surface_v3_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.dmx_osc_midi_ltc_sync" => {
+                                        if v210_panels.ui_stage_dmx_ltc_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.acoustic_ray_reverb_doppler" => {
+                                        if v200_panels.ui_acoustic_ray_room_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.procedural_foley_synth" => {
+                                        if v190_panels.ui_procedural_foley_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.mixer_nr_stems" => {
+                                        let mut sess = session.lock().unwrap();
+                                        if v10_panels.show_audio_mixer_tab(ui, &mut sess) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.audio.spatial_master" => {
+                                        if v21_panels.show_spatial_master_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.audio.bgm_composer" => {
+                                        if v50_panels.show_bgm_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.audio.offline_dubbing" => {
+                                        if v30_panels.show_dubbing_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.podcast_director" => {
+                                        if v60_panels.ui_podcast_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.restoration_adr" => {
+                                        if v80_panels.ui_audio_restoration_adr_tab(
+                                            ui,
+                                            session,
+                                            selected_item,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.pro_daw_eq_vocoder" => {
+                                        if v120_panels.ui_pro_daw_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.audio.spatial_atmos_adm" => {
+                                        if v150_panels.ui_spatial_atmos_adm_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+
+                                    // ===== AI & Collab Hub =====
+                                    "hub.ai.series_bible_producer" => {
+                                        if v220_panels.ui_series_bible_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.vepatch_branch_merge" => {
+                                        if v220_panels.ui_vepatch_merge_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.local_vision" => {
+                                        let mut sess = session.lock().unwrap();
+                                        if v20_panels.ui_ai_vision_tab(ui, &mut sess) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.director_recipe" => {
+                                        if v20_panels.ui_director_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.collab_diff_review" => {
+                                        let mut sess = session.lock().unwrap();
+                                        if v20_panels.ui_collab_review_tab(ui, &mut sess) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.crdt_lan" => {
+                                        if v30_panels.show_crdt_tab(ui, session, selected_item) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.ai.mcp_inspector" => {
+                                        self.show_mcp_catalog_inspector_ui(ui, mcp_server);
+                                    }
+                                    "hub.ai.hardware_ctrl" => {
+                                        if v90_panels.ui_hardware_ctrl_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.cinema_producer" => {
+                                        if v100_panels.ui_cinema_producer_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.brand_design_system" => {
+                                        if v140_panels.ui_brand_design_system_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.swarm_style_verifier" => {
+                                        if v140_panels.ui_swarm_style_verifier_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.p2p_e2ee_mesh_voice" => {
+                                        if v170_panels.ui_p2p_e2ee_mesh_voice_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.ai.autonomous_multicam_director" => {
+                                        if v180_panels.ui_autonomous_director_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+
+                                    // ===== Deliver Hub =====
+                                    "hub.deliver.smpte_dcp_imf_master" => {
+                                        if v180_panels.ui_smpte_dcp_imf_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.pq_parity_long_term_archive" => {
+                                        if v180_panels.ui_pq_parity_archive_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.zk_c2pa_provenance" => {
+                                        if v190_panels.ui_zk_provenance_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.multiscene_qa_autopilot" => {
+                                        if v200_panels.ui_qa_autopilot_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.lan_gpu_render_fabric" => {
+                                        if v210_panels.ui_lan_render_fabric_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.studio_os_diagnostic_console" => {
+                                        if v220_panels.ui_studio_os_diagnostic_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.multiview_wall_22wgsl" => {
+                                        if v240_panels.ui_multiview_wall_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.broadcast_ebuttd_imsc" => {
+                                        if v240_panels.ui_broadcast_ebuttd_imsc_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.multi_region_packager" => {
+                                        if v250_panels.ui_multi_region_localize_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.live_playout_scte35_24wgsl" => {
+                                        if v260_panels.ui_live_playout_scte35_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.lto_ltfs_cold_vault" => {
+                                        if v260_panels.ui_lto_ltfs_vault_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.studio_os_v26_certified" => {
+                                        if v260_panels.ui_studio_os_v26_certified_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.broadcast_lan_bus" => {
+                                        if v170_panels.ui_broadcast_lan_bus_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.live_multilingual_captions" => {
+                                        if v170_panels
+                                            .ui_live_multilingual_captions_tab(ui, session)
+                                        {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.gpu_surface_present" => {
+                                        if v150_panels.ui_gpu_surface_present_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.deliver.wasm_ecosystem_v2" => {
+                                        if v140_panels.ui_wasm_ecosystem_v2_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.enterprise_wcag_aaa" => {
+                                        if v140_panels.ui_enterprise_wcag_aaa_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.profiler_hud" => {
+                                        if v110_panels.ui_profiler_hud_tab(
+                                            ui,
+                                            session,
+                                            render_graph,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.deliver.memory_fastbin" => {
+                                        if v110_panels.ui_memory_fastbin_tab(
+                                            ui,
+                                            session,
+                                            render_graph,
+                                        ) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.render_farm" => {
+                                        if v100_panels.ui_render_farm_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.deliver.live_switcher" => {
+                                        if v90_panels.ui_live_switcher_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.multi_packager" => {
+                                        if v60_panels.ui_multi_deliver_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.deliver.broadcast_qc_html" => {
+                                        v40_panels.show_qc_tab(ui, session);
+                                    }
+                                    "hub.deliver.edl_fcpxml" => {
+                                        if v50_panels.show_finishing_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                        }
+                                    }
+                                    "hub.deliver.validate_zip" => {
+                                        let mut sess = session.lock().unwrap();
+                                        v10_panels.show_delivery_zip_tab(ui, &mut sess);
+                                    }
+                                    "hub.deliver.render_queue" => {
+                                        ui.heading("📋 バッチ連続書き出しレンダーキュー (#7)");
+                                        ui.label(format!(
+                                            "登録ジョブ数: {} 件 | 実行中: {}",
+                                            render_queue.jobs.len(),
+                                            if render_queue.running {
+                                                "はい"
+                                            } else {
+                                                "待機中"
+                                            }
+                                        ));
+                                        if ui
+                                            .button("🚀 レンダーキュー専用ウィンドウを開く")
+                                            .clicked()
+                                        {
+                                            outcome.open_render_queue = true;
+                                        }
+                                    }
+                                    _ => {
+                                        ui.weak("左サイドバーから機能を選択してください。");
+                                    }
                                 }
                             });
-                            let mut sess = session.lock().unwrap();
-                            if color_scopes.show_color_grading_ui(ui, &mut sess) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.curves_hsl_match" => {
-                            if v21_panels.show_pro_color_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.aces_ocio" => {
-                            if v40_panels.show_aces_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.cinema_finishing" => {
-                            if v50_panels.show_finishing_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.ab_compare" => {
-                            self.show_ab_compare_ui(ui, session, outcome);
-                        }
-                        "hub.color.hdr_mastering" => {
-                            if v120_panels.ui_hdr_mastering_tab(ui, session, render_graph) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.power_window_warper" => {
-                            if v120_panels.ui_pro_colorist_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.camera_raw_debayer" => {
-                            if v160_panels.ui_camera_raw_debayer_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.hardware_color_panel" => {
-                            if v170_panels.ui_hardware_color_panel_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.pro_qc_scopes_cie_peak" => {
-                            if v210_panels.ui_pro_qc_scopes_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.aces20_ocio_v2" => {
-                            if v230_panels.ui_aces20_ocio_v2_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.film_print_lab" => {
-                            if v230_panels.ui_film_print_lab_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.color.colorchecker_ccm_23wgsl" => {
-                            if v250_panels.ui_colorchecker_ccm_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-
-                        // ===== Audio Hub =====
-                        "hub.audio.music_stem_mixer" => {
-                            if v230_panels.ui_music_stem_mixer_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.control_surface_midi2_hui" => {
-                            if v250_panels.ui_control_surface_v3_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.dmx_osc_midi_ltc_sync" => {
-                            if v210_panels.ui_stage_dmx_ltc_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.acoustic_ray_reverb_doppler" => {
-                            if v200_panels.ui_acoustic_ray_room_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.procedural_foley_synth" => {
-                            if v190_panels.ui_procedural_foley_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.mixer_nr_stems" => {
-                            let mut sess = session.lock().unwrap();
-                            if v10_panels.show_audio_mixer_tab(ui, &mut sess) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.audio.spatial_master" => {
-                            if v21_panels.show_spatial_master_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.audio.bgm_composer" => {
-                            if v50_panels.show_bgm_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.audio.offline_dubbing" => {
-                            if v30_panels.show_dubbing_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.podcast_director" => {
-                            if v60_panels.ui_podcast_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.restoration_adr" => {
-                            if v80_panels.ui_audio_restoration_adr_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.pro_daw_eq_vocoder" => {
-                            if v120_panels.ui_pro_daw_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.audio.spatial_atmos_adm" => {
-                            if v150_panels.ui_spatial_atmos_adm_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-
-                        // ===== AI & Collab Hub =====
-                        "hub.ai.series_bible_producer" => {
-                            if v220_panels.ui_series_bible_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.vepatch_branch_merge" => {
-                            if v220_panels.ui_vepatch_merge_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.local_vision" => {
-                            let mut sess = session.lock().unwrap();
-                            if v20_panels.ui_ai_vision_tab(ui, &mut sess) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.director_recipe" => {
-                            if v20_panels.ui_director_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.collab_diff_review" => {
-                            let mut sess = session.lock().unwrap();
-                            if v20_panels.ui_collab_review_tab(ui, &mut sess) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.crdt_lan" => {
-                            if v30_panels.show_crdt_tab(ui, session, selected_item) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.ai.mcp_inspector" => {
-                            self.show_mcp_catalog_inspector_ui(ui, mcp_server);
-                        }
-                        "hub.ai.hardware_ctrl" => {
-                            if v90_panels.ui_hardware_ctrl_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.cinema_producer" => {
-                            if v100_panels.ui_cinema_producer_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.brand_design_system" => {
-                            if v140_panels.ui_brand_design_system_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.swarm_style_verifier" => {
-                            if v140_panels.ui_swarm_style_verifier_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.p2p_e2ee_mesh_voice" => {
-                            if v170_panels.ui_p2p_e2ee_mesh_voice_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.ai.autonomous_multicam_director" => {
-                            if v180_panels.ui_autonomous_director_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-
-                        // ===== Deliver Hub =====
-                        "hub.deliver.smpte_dcp_imf_master" => {
-                            if v180_panels.ui_smpte_dcp_imf_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.pq_parity_long_term_archive" => {
-                            if v180_panels.ui_pq_parity_archive_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.zk_c2pa_provenance" => {
-                            if v190_panels.ui_zk_provenance_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.multiscene_qa_autopilot" => {
-                            if v200_panels.ui_qa_autopilot_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.lan_gpu_render_fabric" => {
-                            if v210_panels.ui_lan_render_fabric_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.studio_os_diagnostic_console" => {
-                            if v220_panels.ui_studio_os_diagnostic_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.multiview_wall_22wgsl" => {
-                            if v240_panels.ui_multiview_wall_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.broadcast_ebuttd_imsc" => {
-                            if v240_panels.ui_broadcast_ebuttd_imsc_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.multi_region_packager" => {
-                            if v250_panels.ui_multi_region_localize_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.live_playout_scte35_24wgsl" => {
-                            if v260_panels.ui_live_playout_scte35_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.lto_ltfs_cold_vault" => {
-                            if v260_panels.ui_lto_ltfs_vault_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.studio_os_v26_certified" => {
-                            if v260_panels.ui_studio_os_v26_certified_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.broadcast_lan_bus" => {
-                            if v170_panels.ui_broadcast_lan_bus_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.live_multilingual_captions" => {
-                            if v170_panels.ui_live_multilingual_captions_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.gpu_surface_present" => {
-                            if v150_panels.ui_gpu_surface_present_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.deliver.wasm_ecosystem_v2" => {
-                            if v140_panels.ui_wasm_ecosystem_v2_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.enterprise_wcag_aaa" => {
-                            if v140_panels.ui_enterprise_wcag_aaa_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.profiler_hud" => {
-                            if v110_panels.ui_profiler_hud_tab(ui, session, render_graph) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.deliver.memory_fastbin" => {
-                            if v110_panels.ui_memory_fastbin_tab(ui, session, render_graph) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.render_farm" => {
-                            if v100_panels.ui_render_farm_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.deliver.live_switcher" => {
-                            if v90_panels.ui_live_switcher_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                                outcome.clear_ram_preview = true;
-                            }
-                        }
-                        "hub.deliver.multi_packager" => {
-                            if v60_panels.ui_multi_deliver_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.deliver.broadcast_qc_html" => {
-                            v40_panels.show_qc_tab(ui, session);
-                        }
-                        "hub.deliver.edl_fcpxml" => {
-                            if v50_panels.show_finishing_tab(ui, session) {
-                                outcome.preview_dirty = true;
-                            }
-                        }
-                        "hub.deliver.validate_zip" => {
-                            let mut sess = session.lock().unwrap();
-                            v10_panels.show_delivery_zip_tab(ui, &mut sess);
-                        }
-                        "hub.deliver.render_queue" => {
-                            ui.heading("📋 バッチ連続書き出しレンダーキュー (#7)");
-                            ui.label(format!(
-                                "登録ジョブ数: {} 件 | 実行中: {}",
-                                render_queue.jobs.len(),
-                                if render_queue.running {
-                                    "はい"
-                                } else {
-                                    "待機中"
-                                }
-                            ));
-                            if ui.button("🚀 レンダーキュー専用ウィンドウを開く").clicked()
-                            {
-                                outcome.open_render_queue = true;
-                            }
-                        }
-                        _ => {
-                            ui.weak("左上のツールタブから機能を選択してください。");
-                        }
-                    }
+                    });
                 });
             });
 

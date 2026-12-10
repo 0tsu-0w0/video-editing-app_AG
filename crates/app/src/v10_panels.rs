@@ -1607,3 +1607,77 @@ pub fn apply_user_visuals(ctx: &Context, settings: &EditorUserSettings) {
     );
     ctx.set_style_of(egui_theme, style);
 }
+
+/// OS 標準の日本語 / CJK システムフォント探索候補パス一覧
+pub fn candidate_cjk_font_paths() -> &'static [&'static str] {
+    #[cfg(target_os = "windows")]
+    {
+        &[
+            r"C:\Windows\Fonts\YuGothM.ttc",
+            r"C:\Windows\Fonts\YuGothR.ttc",
+            r"C:\Windows\Fonts\meiryo.ttc",
+            r"C:\Windows\Fonts\BIZ-UDGothicR.ttc",
+            r"C:\Windows\Fonts\msgothic.ttc",
+        ]
+    }
+    #[cfg(target_os = "macos")]
+    {
+        &[
+            "/System/Library/Fonts/ヒラギノ角ゴシック W4.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/Library/Fonts/Osaka.ttf",
+            "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+        ]
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        &[
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf",
+            "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
+            "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf",
+        ]
+    }
+}
+
+/// v26.1 UI/UX: OS 標準の日本語 / CJK フォントを `egui::FontDefinitions` へフォールバック登録する
+///
+/// `egui` 標準フォントには CJK グリフが含まれないため、起動時に 1 回だけ呼び出すことで
+/// Windows 11 / macOS / Linux 全環境で日本語 UI の文字化け（豆腐 `□□□`）を防ぐ。
+pub fn setup_cjk_system_fonts(ctx: &Context) -> Option<String> {
+    for &path in candidate_cjk_font_paths() {
+        if let Ok(bytes) = std::fs::read(path)
+            && !bytes.is_empty()
+        {
+            let mut fonts = egui::FontDefinitions::default();
+            fonts.font_data.insert(
+                "cjk_system_fallback".to_owned(),
+                std::sync::Arc::new(egui::FontData::from_owned(bytes)),
+            );
+            for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+                let entry = fonts.families.entry(family).or_default();
+                let insert_pos = usize::from(!entry.is_empty());
+                entry.insert(insert_pos, "cjk_system_fallback".to_owned());
+            }
+            ctx.set_fonts(fonts);
+            return Some(path.to_owned());
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod cjk_font_tests {
+    use super::*;
+
+    #[test]
+    fn cjk_font_candidates_are_non_empty_and_setup_is_safe_headless() {
+        let paths = candidate_cjk_font_paths();
+        assert!(!paths.is_empty());
+        let ctx = egui::Context::default();
+        // ヘッドレス環境でフォント有無に関わらずパニックしないことを保証
+        let _ = setup_cjk_system_fonts(&ctx);
+    }
+}
