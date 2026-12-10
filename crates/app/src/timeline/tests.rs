@@ -66,3 +66,54 @@ fn copy_paste_duplicate_and_select_all_preserve_offsets_and_undo() {
         2
     );
 }
+
+#[test]
+fn keymap_binding_parser_supports_all_four_editor_presets() {
+    use ve_core::{EditorAction, EditorKeymap, KeymapPreset};
+
+    assert_eq!(
+        parse_key_binding("S"),
+        Some((false, false, false, egui::Key::S))
+    );
+    assert_eq!(
+        parse_key_binding("Ctrl+K"),
+        Some((true, false, false, egui::Key::K))
+    );
+    assert_eq!(
+        parse_key_binding("Ctrl+Shift+D"),
+        Some((true, true, false, egui::Key::D))
+    );
+    assert_eq!(
+        parse_key_binding("Shift+Delete"),
+        Some((false, true, false, egui::Key::Delete))
+    );
+
+    for preset in [
+        KeymapPreset::AviUtl2,
+        KeymapPreset::Premiere,
+        KeymapPreset::DaVinci,
+        KeymapPreset::AfterEffects,
+    ] {
+        let km = EditorKeymap::for_preset(preset);
+        for action in [
+            EditorAction::SplitClip,
+            EditorAction::Undo,
+            EditorAction::Redo,
+            EditorAction::Copy,
+            EditorAction::Paste,
+            EditorAction::Duplicate,
+            EditorAction::SelectAll,
+            EditorAction::Delete,
+            EditorAction::RippleDelete,
+            EditorAction::AddMarker,
+            EditorAction::GroupSelection,
+            EditorAction::UnlinkSelection,
+        ] {
+            let b = km.binding_for(action);
+            assert!(
+                parse_key_binding(b).is_some(),
+                "failed to parse binding '{b}' for {preset:?}/{action:?}"
+            );
+        }
+    }
+}

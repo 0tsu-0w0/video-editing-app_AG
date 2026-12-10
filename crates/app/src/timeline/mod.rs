@@ -217,6 +217,87 @@ struct TimelineShortcutInput {
     shuttle: Option<TimelinePlaybackAction>,
 }
 
+/// 文字列形式のショートカット定義（例: `"Ctrl+K"`, `"Ctrl+Shift+D"`, `"S"`, `"Shift+Delete"`）を
+/// `egui::InputState` と照合する決定論パーサ
+pub(crate) fn parse_key_name(token: &str) -> Option<egui::Key> {
+    match token.trim().to_ascii_uppercase().as_str() {
+        "A" => Some(egui::Key::A),
+        "B" => Some(egui::Key::B),
+        "C" => Some(egui::Key::C),
+        "D" => Some(egui::Key::D),
+        "E" => Some(egui::Key::E),
+        "F" => Some(egui::Key::F),
+        "G" => Some(egui::Key::G),
+        "H" => Some(egui::Key::H),
+        "I" => Some(egui::Key::I),
+        "J" => Some(egui::Key::J),
+        "K" => Some(egui::Key::K),
+        "L" => Some(egui::Key::L),
+        "M" => Some(egui::Key::M),
+        "N" => Some(egui::Key::N),
+        "O" => Some(egui::Key::O),
+        "P" => Some(egui::Key::P),
+        "Q" => Some(egui::Key::Q),
+        "R" => Some(egui::Key::R),
+        "S" => Some(egui::Key::S),
+        "T" => Some(egui::Key::T),
+        "U" => Some(egui::Key::U),
+        "V" => Some(egui::Key::V),
+        "W" => Some(egui::Key::W),
+        "X" => Some(egui::Key::X),
+        "Y" => Some(egui::Key::Y),
+        "Z" => Some(egui::Key::Z),
+        "SPACE" => Some(egui::Key::Space),
+        "DELETE" | "DEL" => Some(egui::Key::Delete),
+        "BACKSPACE" => Some(egui::Key::Backspace),
+        "HOME" => Some(egui::Key::Home),
+        "END" => Some(egui::Key::End),
+        "LEFT" | "ARROWLEFT" => Some(egui::Key::ArrowLeft),
+        "RIGHT" | "ARROWRIGHT" => Some(egui::Key::ArrowRight),
+        "F1" => Some(egui::Key::F1),
+        "F2" => Some(egui::Key::F2),
+        "F3" => Some(egui::Key::F3),
+        "*" => Some(egui::Key::Num8),
+        _ => None,
+    }
+}
+
+/// ショートカット文字列を `(need_cmd, need_shift, need_alt, key)` へ分解する
+pub(crate) fn parse_key_binding(binding: &str) -> Option<(bool, bool, bool, egui::Key)> {
+    let trimmed = binding.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let mut need_cmd = false;
+    let mut need_shift = false;
+    let mut need_alt = false;
+    let mut key = None;
+    for part in trimmed.split('+') {
+        match part.trim().to_ascii_lowercase().as_str() {
+            "ctrl" | "cmd" | "command" => need_cmd = true,
+            "shift" => need_shift = true,
+            "alt" | "option" => need_alt = true,
+            other => {
+                if other == "*" {
+                    need_shift = true;
+                }
+                key = parse_key_name(other);
+            }
+        }
+    }
+    key.map(|k| (need_cmd, need_shift, need_alt, k))
+}
+
+pub(crate) fn key_binding_pressed(i: &egui::InputState, binding: &str) -> bool {
+    let Some((need_cmd, need_shift, need_alt, key)) = parse_key_binding(binding) else {
+        return false;
+    };
+    i.modifiers.command == need_cmd
+        && i.modifiers.shift == need_shift
+        && i.modifiers.alt == need_alt
+        && i.key_pressed(key)
+}
+
 impl TimelineState {
     pub fn show(
         &mut self,
@@ -224,17 +305,18 @@ impl TimelineState {
         session: &mut EditorSession,
         waveforms: &BTreeMap<Uuid, WaveformPeaks>,
         ram_cached_ranges: &[(i64, i64)],
+        keymap: &ve_core::EditorKeymap,
     ) -> TimelinePlaybackAction {
         let fps = session.project.settings.fps;
         let mut playback_action = TimelinePlaybackAction::None;
 
-        // ショートカット:
-        // Ctrl+Z/Y, Ctrl+C/V/D/A/G, Ctrl+Shift+G, Ctrl+F, Delete/Backspace (+Shift=リップル), S, M, Home/End, ←→(Shift=10f), J/K/L
+        // v26.1: カスタムキーマップ（AviUtl2 / Premiere / DaVinci / AfterEffects / JSON）連動ショートカット
         // テキスト入力フォーカス中はすべて抑止する
         let text_editing = ui.ctx().egui_wants_keyboard_input();
         let keys = if text_editing {
             TimelineShortcutInput::default()
         } else {
+            use ve_core::EditorAction as EA;
             ui.input(|i| {
                 let cmd = i.modifiers.command;
                 let shift = i.modifiers.shift;
@@ -247,30 +329,33 @@ impl TimelineState {
                 } else {
                     0
                 };
-                let shuttle = if !cmd && i.key_pressed(egui::Key::J) {
+                let shuttle = if key_binding_pressed(i, keymap.binding_for(EA::ShuttleReverse)) {
                     Some(TimelinePlaybackAction::ShuttleReverse)
-                } else if !cmd && i.key_pressed(egui::Key::K) {
+                } else if key_binding_pressed(i, keymap.binding_for(EA::ShuttlePause)) {
                     Some(TimelinePlaybackAction::ShuttlePause)
-                } else if !cmd && i.key_pressed(egui::Key::L) {
+                } else if key_binding_pressed(i, keymap.binding_for(EA::ShuttleForward)) {
                     Some(TimelinePlaybackAction::ShuttleForward)
                 } else {
                     None
                 };
                 TimelineShortcutInput {
-                    undo: cmd && !shift && i.key_pressed(egui::Key::Z),
-                    redo: (cmd && i.key_pressed(egui::Key::Y))
+                    undo: key_binding_pressed(i, keymap.binding_for(EA::Undo)),
+                    redo: key_binding_pressed(i, keymap.binding_for(EA::Redo))
+                        || (cmd && i.key_pressed(egui::Key::Y))
                         || (cmd && shift && i.key_pressed(egui::Key::Z)),
-                    split: !cmd && i.key_pressed(egui::Key::S),
-                    delete: del_pressed && !shift,
-                    ripple_delete: del_pressed && shift,
+                    split: key_binding_pressed(i, keymap.binding_for(EA::SplitClip)),
+                    delete: key_binding_pressed(i, keymap.binding_for(EA::Delete))
+                        || (del_pressed && !cmd && !shift),
+                    ripple_delete: key_binding_pressed(i, keymap.binding_for(EA::RippleDelete))
+                        || (del_pressed && !cmd && shift),
                     find: cmd && i.key_pressed(egui::Key::F),
-                    marker: !cmd && i.key_pressed(egui::Key::M),
-                    copy: cmd && !shift && i.key_pressed(egui::Key::C),
-                    paste: cmd && !shift && i.key_pressed(egui::Key::V),
-                    duplicate: cmd && !shift && i.key_pressed(egui::Key::D),
-                    select_all: cmd && !shift && i.key_pressed(egui::Key::A),
-                    group: cmd && !shift && i.key_pressed(egui::Key::G),
-                    unlink: cmd && shift && i.key_pressed(egui::Key::G),
+                    marker: key_binding_pressed(i, keymap.binding_for(EA::AddMarker)),
+                    copy: key_binding_pressed(i, keymap.binding_for(EA::Copy)),
+                    paste: key_binding_pressed(i, keymap.binding_for(EA::Paste)),
+                    duplicate: key_binding_pressed(i, keymap.binding_for(EA::Duplicate)),
+                    select_all: key_binding_pressed(i, keymap.binding_for(EA::SelectAll)),
+                    group: key_binding_pressed(i, keymap.binding_for(EA::GroupSelection)),
+                    unlink: key_binding_pressed(i, keymap.binding_for(EA::UnlinkSelection)),
                     jump_home: !cmd && i.key_pressed(egui::Key::Home),
                     jump_end: !cmd && i.key_pressed(egui::Key::End),
                     step_frames,
@@ -342,6 +427,7 @@ impl TimelineState {
         }
 
         // ===== 1. メイン編集ツールバー =====
+        let split_hint = keymap.binding_for(ve_core::EditorAction::SplitClip);
         ui.horizontal_wrapped(|ui| {
             if ui
                 .add_enabled(session.bus.can_undo(), egui::Button::new("↶ Undo"))
@@ -359,7 +445,7 @@ impl TimelineState {
             }
             ui.separator();
 
-            if ui.button("✂ 分割 (S)").clicked() || keys.split {
+            if ui.button(format!("✂ 分割 ({split_hint})")).clicked() || keys.split {
                 self.split_selected_at_playhead(session);
             }
             if ui

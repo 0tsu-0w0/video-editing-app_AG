@@ -61,7 +61,7 @@ use std::sync::{Arc, Mutex, mpsc};
 use timeline::{TimelinePlaybackAction, TimelineState};
 use uuid::Uuid;
 use v09_panels::V09PanelsState;
-use v10_panels::{V10PanelsState, apply_user_visuals};
+use v10_panels::{V10PanelsState, apply_user_visuals, setup_cjk_system_fonts};
 use v20_panels::V20PanelsState;
 use v21_panels::V21PanelsState;
 use v30_panels::V30PanelsState;
@@ -302,6 +302,8 @@ fn ab_compare_signature(ab: &AbCompareConfig, has_still: bool) -> u64 {
 
 impl EditorApp {
     fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        // v26.1 UI/UX: 日本語/CJK システムフォントを egui へフォールバック登録（文字化け防止）
+        let _ = setup_cjk_system_fonts(&cc.egui_ctx);
         let settings = ProjectSettings {
             width: 1280,
             height: 720,
@@ -763,18 +765,19 @@ impl TabViewer for EditorTabViewer<'_> {
     }
 
     fn title(&mut self, tab: &mut Self::Tab) -> egui::WidgetText {
+        let lang = self.app.user_settings.language;
         match tab {
-            Pane::Preview => "プレビュー (wgpu Linear f16)".into(),
-            Pane::Timeline => "タイムライン".into(),
-            Pane::GraphEditor => "グラフエディタ (値 / 速度)".into(),
-            Pane::NodeGraph => "🔀 ノード合成グラフ (Fusion/Nuke)".into(),
+            Pane::Preview => tr(lang, "pane.preview").into(),
+            Pane::Timeline => tr(lang, "pane.timeline").into(),
+            Pane::GraphEditor => tr(lang, "pane.graph").into(),
+            Pane::NodeGraph => tr(lang, "pane.node_graph").into(),
             Pane::Inspector => match self.app.workspace_mode {
-                WorkspaceMode::MainEdit => "インスペクタ / MCP / 日本語IME".into(),
-                WorkspaceMode::MotionComposite => "AEモーション・エフェクト・マット".into(),
-                WorkspaceMode::NodeComposite => "ノード合成インスペクタ / MCP".into(),
+                WorkspaceMode::MainEdit => tr(lang, "pane.inspector").into(),
+                WorkspaceMode::MotionComposite => tr(lang, "pane.inspector_motion").into(),
+                WorkspaceMode::NodeComposite => tr(lang, "pane.inspector_node").into(),
             },
-            Pane::AssetBrowser => "🗂 アセット・エイリアス・監視".into(),
-            Pane::AudioAi3D => "🎙 音声自動化・立ち絵・3D".into(),
+            Pane::AssetBrowser => tr(lang, "pane.assets").into(),
+            Pane::AudioAi3D => tr(lang, "pane.audio_ai").into(),
         }
     }
 
@@ -1010,6 +1013,7 @@ impl TabViewer for EditorTabViewer<'_> {
                         &mut sess,
                         &self.app.waveforms,
                         &ram_ranges,
+                        &self.app.user_settings.keymap,
                     );
 
                     match pb_action {
@@ -1086,41 +1090,46 @@ impl TabViewer for EditorTabViewer<'_> {
                 }
             }
             Pane::Inspector => {
+                let lang = self.app.user_settings.language;
                 egui::ScrollArea::vertical().show(ui, |ui| {
-                    // 内蔵 MCP ステータス
-                    ui.heading("内蔵 MCP (Streamable HTTP)");
-                    if let Some(mcp) = &self.app.mcp_server {
-                        let url = mcp.endpoint_url();
-                        ui.horizontal_wrapped(|ui| {
-                            ui.monospace(&url);
-                            if ui.button("URL").clicked() {
-                                ui.ctx().copy_text(url);
-                                self.app.mcp_copy_status = "MCP URLをコピーしました".into();
-                            }
-                            if ui.button("トークン").clicked() {
-                                ui.ctx().copy_text(mcp.bearer_token().to_string());
-                                self.app.mcp_copy_status = "Bearerトークンをコピーしました".into();
-                            }
-                            if ui
-                                .button("📋 MCPクライアント設定JSONをコピー")
-                                .on_hover_text(
-                                    "Claude Desktop / Cursor / Codex 等へそのまま貼り付け可能な JSON 設定をコピー",
-                                )
-                                .clicked()
-                            {
-                                ui.ctx().copy_text(mcp.client_config_json());
-                                self.app.mcp_copy_status =
-                                    "MCPクライアント設定JSONをクリップボードへコピーしました"
-                                        .into();
+                    // v26.1 UI/UX: 内蔵 MCP 接続情報はデフォルト折り畳みとし、選択クリップの主要プロパティを最上部へ配置
+                    egui::CollapsingHeader::new(tr(lang, "panel.mcp_server"))
+                        .default_open(false)
+                        .show(ui, |ui| {
+                            if let Some(mcp) = &self.app.mcp_server {
+                                let url = mcp.endpoint_url();
+                                ui.horizontal_wrapped(|ui| {
+                                    ui.monospace(&url);
+                                    if ui.button("URL").clicked() {
+                                        ui.ctx().copy_text(url);
+                                        self.app.mcp_copy_status = "MCP URLをコピーしました".into();
+                                    }
+                                    if ui.button("トークン").clicked() {
+                                        ui.ctx().copy_text(mcp.bearer_token().to_string());
+                                        self.app.mcp_copy_status =
+                                            "Bearerトークンをコピーしました".into();
+                                    }
+                                    if ui
+                                        .button("📋 MCPクライアント設定JSONをコピー")
+                                        .on_hover_text(
+                                            "Claude Desktop / Cursor / Codex 等へそのまま貼り付け可能な JSON 設定をコピー",
+                                        )
+                                        .clicked()
+                                    {
+                                        ui.ctx().copy_text(mcp.client_config_json());
+                                        self.app.mcp_copy_status =
+                                            "MCPクライアント設定JSONをクリップボードへコピーしました"
+                                                .into();
+                                    }
+                                });
+                                if !self.app.mcp_copy_status.is_empty() {
+                                    ui.colored_label(
+                                        egui::Color32::LIGHT_GREEN,
+                                        &self.app.mcp_copy_status,
+                                    );
+                                }
                             }
                         });
-                        if !self.app.mcp_copy_status.is_empty() {
-                            ui.colored_label(
-                                egui::Color32::LIGHT_GREEN,
-                                &self.app.mcp_copy_status,
-                            );
-                        }
-                    }
                     ui.separator();
 
                     // 選択中アイテムの詳細（ブレンドモード / 文字ごとアニメーター / エフェクトチェーン）
@@ -1887,8 +1896,12 @@ impl eframe::App for EditorApp {
             }
         }
         let mut hub_outcome = StudioHubFrameOutcome::default();
-        self.v70_hub
-            .handle_global_shortcuts(&ctx, &self.session, &mut hub_outcome);
+        self.v70_hub.handle_global_shortcuts(
+            &ctx,
+            &self.session,
+            &self.user_settings.keymap,
+            &mut hub_outcome,
+        );
         self.ime_panel.capture_events(&ctx);
 
         // バックグラウンド生成された軽量プロキシを RenderGraph へ登録
@@ -2035,46 +2048,134 @@ impl eframe::App for EditorApp {
             }
         }
 
-        // 上部バー: Dual-Workspace UX 切替 + シーン切替 + シーン設定 + RAM先読み + プロジェクト/自動保存
-        egui::Panel::top("workspace_switcher_bar").show(ui, |ui| {
-            let (scenes, active_id, cur_w, cur_h, cur_fps, cur_rev, backup_list) = {
-                let s = self.session.lock().unwrap();
-                let list: Vec<(Uuid, String)> = s
-                    .project
-                    .scenes
-                    .iter()
-                    .map(|sc| (sc.id, sc.name.clone()))
-                    .collect();
-                let (w, h, f) = s
-                    .project
-                    .active_scene()
-                    .map(|sc| (sc.width, sc.height, sc.fps))
-                    .unwrap_or((1280, 720, FrameRate::FPS_60));
-                let backups = s
-                    .folder
-                    .as_ref()
-                    .map(|fl| fl.list_backups())
-                    .unwrap_or_default();
-                (
-                    list,
-                    s.project.active_scene_id,
-                    w,
-                    h,
-                    f,
-                    s.bus.revision(),
-                    backups,
-                )
-            };
-            let (pw, ph) = self.compute_preview_dims(cur_w, cur_h);
-            let ram_cnt = self.ram_preview.cached_count(cur_rev, active_id, pw, ph);
+        let (scenes, active_id, cur_w, cur_h, cur_fps, cur_rev, backup_list) = {
+            let s = self.session.lock().unwrap();
+            let list: Vec<(Uuid, String)> = s
+                .project
+                .scenes
+                .iter()
+                .map(|sc| (sc.id, sc.name.clone()))
+                .collect();
+            let (w, h, f) = s
+                .project
+                .active_scene()
+                .map(|sc| (sc.width, sc.height, sc.fps))
+                .unwrap_or((1280, 720, FrameRate::FPS_60));
+            let backups = s
+                .folder
+                .as_ref()
+                .map(|fl| fl.list_backups())
+                .unwrap_or_default();
+            (
+                list,
+                s.project.active_scene_id,
+                w,
+                h,
+                f,
+                s.bus.revision(),
+                backups,
+            )
+        };
+        let (pw_bar, ph_bar) = self.compute_preview_dims(cur_w, cur_h);
+        let ram_cnt_bar = self
+            .ram_preview
+            .cached_count(cur_rev, active_id, pw_bar, ph_bar);
+        let lang = self.user_settings.language;
 
+        // v26.1 UI/UX: 上部ヘッダーをスリム化し、ファイル操作はメニューへ集約して編集キャンバス面積を拡大
+        egui::Panel::top("workspace_switcher_bar").show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.strong("空間切替:");
+                ui.menu_button(tr(lang, "menu.file"), |ui| {
+                    ui.set_min_width(310.0);
+                    ui.horizontal(|ui| {
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.project_dir_input)
+                                .desired_width(240.0),
+                        );
+                        if ui
+                            .button("📂")
+                            .on_hover_text("OSフォルダ選択ダイアログを開く")
+                            .clicked()
+                            && let Some(dir) =
+                                native_dialog::pick_folder("プロジェクトフォルダを選択")
+                        {
+                            self.project_dir_input = dir.display().to_string();
+                        }
+                    });
+                    ui.separator();
+                    if ui.button(tr(lang, "btn.new_project")).clicked() {
+                        self.handle_new_project_folder();
+                        ui.close();
+                    }
+                    if ui.button(tr(lang, "btn.open_project")).clicked() {
+                        self.handle_open_project_folder();
+                        ui.close();
+                    }
+                    if ui
+                        .button(format!("{} (Ctrl+S)", tr(lang, "btn.save")))
+                        .clicked()
+                    {
+                        self.handle_save_project();
+                        ui.close();
+                    }
+                    if ui.button(tr(lang, "btn.collect_assets")).clicked() {
+                        self.handle_collect_assets();
+                        ui.close();
+                    }
+                    ui.separator();
+                    ui.checkbox(&mut self.autosave_enabled, tr(lang, "btn.autosave"));
+                    if !backup_list.is_empty() {
+                        ui.separator();
+                        ui.label(format!("🕰 Backups ({})", backup_list.len()));
+                        let mut restore_path: Option<PathBuf> = None;
+                        for bp in &backup_list {
+                            let label = bp
+                                .file_name()
+                                .map(|n| n.to_string_lossy().into_owned())
+                                .unwrap_or_else(|| bp.display().to_string());
+                            if ui.button(label).clicked() {
+                                restore_path = Some(bp.clone());
+                                ui.close();
+                            }
+                        }
+                        if let Some(path) = restore_path {
+                            let mut sess = self.session.lock().unwrap();
+                            if let Some(folder) = sess.folder.clone() {
+                                match folder.load_backup(&path) {
+                                    Ok(restored) => {
+                                        sess.project = restored;
+                                        sess.selected_items.clear();
+                                        self.ram_preview.clear();
+                                        self.preview_dirty = true;
+                                        self.project_status = format!(
+                                            "バックアップから復元しました: {}",
+                                            path.display()
+                                        );
+                                    }
+                                    Err(e) => {
+                                        self.project_status =
+                                            format!("バックアップ復元失敗: {e}");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                if ui
+                    .button(tr(lang, "btn.save"))
+                    .on_hover_text("プロジェクトを保存 (Ctrl+S)")
+                    .clicked()
+                {
+                    self.handle_save_project();
+                }
+
+                ui.separator();
                 if ui
                     .selectable_label(
                         self.workspace_mode == WorkspaceMode::MainEdit,
-                        "🎬 メイン編集空間 (AviUtl2)",
+                        tr(lang, "workspace.main"),
                     )
+                    .on_hover_text("F1")
                     .clicked()
                 {
                     self.switch_workspace(WorkspaceMode::MainEdit);
@@ -2082,8 +2183,9 @@ impl eframe::App for EditorApp {
                 if ui
                     .selectable_label(
                         self.workspace_mode == WorkspaceMode::MotionComposite,
-                        "✨ モーション合成空間 (AE)",
+                        tr(lang, "workspace.motion"),
                     )
+                    .on_hover_text("F2")
                     .clicked()
                 {
                     self.switch_workspace(WorkspaceMode::MotionComposite);
@@ -2091,30 +2193,41 @@ impl eframe::App for EditorApp {
                 if ui
                     .selectable_label(
                         self.workspace_mode == WorkspaceMode::NodeComposite,
-                        "🔀 ノード合成空間 (Fusion/Nuke)",
+                        tr(lang, "workspace.node"),
                     )
-                    .on_hover_text("v2.0 #21: 第3ワークスペース — チャンネル分離・マスク合流・3D深度合成をノード配線")
+                    .on_hover_text("F3 — ノード合成空間 (Fusion/Nuke)")
                     .clicked()
                 {
                     self.switch_workspace(WorkspaceMode::NodeComposite);
                 }
 
                 ui.separator();
-                ui.label("シーン:");
-                for (sid, sname) in scenes {
-                    if ui.selectable_label(sid == active_id, sname).clicked() && sid != active_id {
-                        let mut g = self.session.lock().unwrap();
-                        let s = &mut *g;
-                        let _ = s.bus.execute(
-                            &mut s.project,
-                            EditCommand::SwitchScene { scene_id: sid },
-                            CommandSource::Gui,
-                            None,
-                        );
-                        s.selected_items.clear();
-                        self.preview_dirty = true;
-                    }
-                }
+                let active_scene_name = scenes
+                    .iter()
+                    .find(|(id, _)| *id == active_id)
+                    .map(|(_, n)| n.as_str())
+                    .unwrap_or("Main");
+                egui::ComboBox::from_id_salt("top_scene_selector_combo")
+                    .selected_text(active_scene_name)
+                    .width(105.0)
+                    .show_ui(ui, |ui| {
+                        for (sid, sname) in &scenes {
+                            if ui.selectable_label(*sid == active_id, sname).clicked()
+                                && *sid != active_id
+                            {
+                                let mut g = self.session.lock().unwrap();
+                                let s = &mut *g;
+                                let _ = s.bus.execute(
+                                    &mut s.project,
+                                    EditCommand::SwitchScene { scene_id: *sid },
+                                    CommandSource::Gui,
+                                    None,
+                                );
+                                s.selected_items.clear();
+                                self.preview_dirty = true;
+                            }
+                        }
+                    });
                 if ui
                     .button(format!("⚙ {}×{} {:.0}fps", cur_w, cur_h, cur_fps.as_f64()))
                     .on_hover_text("シーン解像度・FPS・縦動画(9:16)プリセット設定を開く")
@@ -2128,7 +2241,69 @@ impl eframe::App for EditorApp {
 
                 ui.separator();
                 if ui
-                    .checkbox(&mut self.render_graph.use_proxies, "軽量プロキシ")
+                    .button(tr(lang, "btn.palette"))
+                    .on_hover_text(
+                        "全 v0.1〜v26.0 機能（124/124）をファジー検索＆即実行 (Ctrl+K / Ctrl+Shift+P)",
+                    )
+                    .clicked()
+                {
+                    self.v70_hub.open_palette();
+                }
+                for &hub in StudioHubId::ALL {
+                    let selected =
+                        self.v70_hub.show_hub_window && self.v70_hub.active_hub == hub;
+                    if ui
+                        .selectable_label(selected, hub.button_label(lang))
+                        .on_hover_text(hub.summary(lang))
+                        .clicked()
+                    {
+                        self.v70_hub.open_hub(hub);
+                    }
+                }
+
+                ui.separator();
+                if ui
+                    .toggle_value(&mut self.color_scopes.show_scopes, tr(lang, "btn.scopes"))
+                    .on_hover_text(
+                        "Waveform / RGBパレード / ベクトルスコープ / ヒストグラム (Ctrl+Shift+S)",
+                    )
+                    .changed()
+                    && self.color_scopes.show_scopes
+                {
+                    self.preview_dirty = true;
+                }
+                let ab_active_now = self
+                    .session
+                    .lock()
+                    .ok()
+                    .and_then(|s| s.project.active_scene().map(|sc| sc.ab_compare.is_active()))
+                    .unwrap_or(false);
+                if ui
+                    .selectable_label(ab_active_now, tr(lang, "btn.ab_compare"))
+                    .on_hover_text("A/B スプリット比較ビュー切替 (Alt+W)")
+                    .clicked()
+                {
+                    self.v70_hub
+                        .toggle_ab_compare(&self.session, &mut hub_outcome);
+                }
+                let _ = ui
+                    .toggle_value(
+                        &mut self.v10_panels.show_settings_window,
+                        tr(lang, "settings_title"),
+                    )
+                    .on_hover_text(
+                        "環境設定・カスタムキーバインド・HWデコード・公式SHA-256拡張レジストリ",
+                    );
+            });
+        });
+
+        // v26.1 UI/UX: 下部スリムステータスバー（プロジェクト状態・プロキシ・RAM先読み・フレームプール・MCP稼働）
+        egui::Panel::bottom("studio_status_bar").show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.weak(&self.project_status);
+                ui.separator();
+                if ui
+                    .checkbox(&mut self.render_graph.use_proxies, tr(lang, "btn.proxy"))
                     .changed()
                 {
                     self.ram_preview.clear();
@@ -2138,7 +2313,7 @@ impl eframe::App for EditorApp {
                 if ui
                     .checkbox(
                         &mut self.ram_preview.enabled,
-                        format!("⚡ RAM先読み ({ram_cnt}枚 / {ram_mb:.1}MB)"),
+                        format!("⚡ RAM ({ram_cnt_bar}f / {ram_mb:.1}MB)"),
                     )
                     .changed()
                 {
@@ -2152,57 +2327,7 @@ impl eframe::App for EditorApp {
                     self.ram_preview.clear();
                     self.preview_dirty = true;
                 }
-                if ui
-                    .toggle_value(&mut self.color_scopes.show_scopes, "📊 スコープ")
-                    .on_hover_text("Waveform / RGBパレード / ベクトルスコープ / ヒストグラムを表示")
-                    .changed()
-                    && self.color_scopes.show_scopes
-                {
-                    self.preview_dirty = true;
-                }
-                let ab_active_now = self
-                    .session
-                    .lock()
-                    .ok()
-                    .and_then(|s| s.project.active_scene().map(|sc| sc.ab_compare.is_active()))
-                    .unwrap_or(false);
-                if ui
-                    .selectable_label(ab_active_now, "🌓 A/B")
-                    .on_hover_text("v7.0 #48: A/B スプリット比較ビュー切替 (Alt+W)")
-                    .clicked()
-                {
-                    self.v70_hub
-                        .toggle_ab_compare(&self.session, &mut hub_outcome);
-                }
                 ui.separator();
-                if ui
-                    .button(tr(self.user_settings.language, "btn.palette"))
-                    .on_hover_text("v7.0 #45: 全 v0.1〜v7.0 機能をファジー検索＆即実行 (Ctrl+K / Ctrl+Shift+P)")
-                    .clicked()
-                {
-                    self.v70_hub.open_palette();
-                }
-                for &hub in StudioHubId::ALL {
-                    let selected =
-                        self.v70_hub.show_hub_window && self.v70_hub.active_hub == hub;
-                    if ui
-                        .selectable_label(selected, hub.button_label(self.user_settings.language))
-                        .on_hover_text(hub.summary(self.user_settings.language))
-                        .clicked()
-                    {
-                        self.v70_hub.open_hub(hub);
-                    }
-                }
-                if ui
-                    .toggle_value(
-                        &mut self.v10_panels.show_settings_window,
-                        tr(self.user_settings.language, "settings_title"),
-                    )
-                    .on_hover_text("v1.0 環境設定・カスタムキーバインド・HWデコード・公式SHA-256拡張レジストリ")
-                    .clicked()
-                {
-                    // toggle_value already flipped show_settings_window
-                }
                 let pool_m = self.render_graph.frame_pool.metrics(0);
                 ui.weak(format!(
                     "Precomp: {}/{} | Pool: {:.0}% | Proxy={}",
@@ -2211,75 +2336,13 @@ impl eframe::App for EditorApp {
                     pool_m.hit_rate() * 100.0,
                     self.render_graph.proxy_count()
                 ));
-            });
-
-            ui.horizontal_wrapped(|ui| {
-                ui.label("📁 プロジェクト:");
-                ui.add(
-                    egui::TextEdit::singleline(&mut self.project_dir_input).desired_width(200.0),
-                );
-                if ui
-                    .button("📂")
-                    .on_hover_text("OSフォルダ選択ダイアログを開く")
-                    .clicked()
-                    && let Some(dir) = native_dialog::pick_folder("プロジェクトフォルダを選択")
-                {
-                    self.project_dir_input = dir.display().to_string();
-                }
-                if ui.button("新規").clicked() {
-                    self.handle_new_project_folder();
-                }
-                if ui.button("開く").clicked() {
-                    self.handle_open_project_folder();
-                }
-                if ui.button("💾 保存").clicked() {
-                    self.handle_save_project();
-                }
-                if ui.button("📦 素材収集").clicked() {
-                    self.handle_collect_assets();
-                }
-                ui.checkbox(&mut self.autosave_enabled, "自動保存");
-                if !backup_list.is_empty() {
-                    ui.menu_button(
-                        format!("🕰 バックアップ({})", backup_list.len()),
-                        |ui| {
-                            let mut restore_path: Option<PathBuf> = None;
-                            for bp in &backup_list {
-                                let label = bp
-                                    .file_name()
-                                    .map(|n| n.to_string_lossy().into_owned())
-                                    .unwrap_or_else(|| bp.display().to_string());
-                                if ui.button(label).clicked() {
-                                    restore_path = Some(bp.clone());
-                                    ui.close();
-                                }
-                            }
-                            if let Some(path) = restore_path {
-                                let mut sess = self.session.lock().unwrap();
-                                if let Some(folder) = sess.folder.clone() {
-                                    match folder.load_backup(&path) {
-                                        Ok(restored) => {
-                                            sess.project = restored;
-                                            sess.selected_items.clear();
-                                            self.ram_preview.clear();
-                                            self.preview_dirty = true;
-                                            self.project_status = format!(
-                                                "バックアップから復元しました: {}",
-                                                path.display()
-                                            );
-                                        }
-                                        Err(e) => {
-                                            self.project_status =
-                                                format!("バックアップ復元失敗: {e}");
-                                        }
-                                    }
-                                }
-                            }
-                        },
+                if let Some(mcp) = &self.mcp_server {
+                    ui.separator();
+                    ui.colored_label(
+                        egui::Color32::from_rgb(110, 220, 145),
+                        format!("● MCP ({})", mcp.endpoint_url()),
                     );
                 }
-                ui.separator();
-                ui.weak(&self.project_status);
             });
         });
 
@@ -2914,7 +2977,7 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1480.0, 900.0])
-            .with_title("Next-Gen Hybrid Video Editor v10.0.0 (OSS Edition)"),
+            .with_title("Next-Gen Hybrid Video Editor v26.1.0 Ultra (OSS Edition)"),
         wgpu_options: egui_wgpu::WgpuConfiguration::default(),
         ..Default::default()
     };
