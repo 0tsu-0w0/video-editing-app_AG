@@ -38,7 +38,7 @@ impl Default for V250PanelsState {
     fn default() -> Self {
         Self {
             ccm_status:
-                "ColorChecker 24 自動カラーマッチ 3×3 CCM＋.cube 3D LUT（全 23 WGSL）待機中".into(),
+                "ColorChecker 24 自動カラーマッチ 3×3 CCM＋.cube 3D LUT（全 24 WGSL）待機中".into(),
             cube_lut_preview: String::new(),
             rolling_status: "CMOS ローリングシャッター＆レンズブリージング補正 待機中".into(),
             surface_status: "MIDI 2.0 UMP / Mackie HUI / EuCon モーターフェーダー 待機中".into(),
@@ -110,7 +110,7 @@ impl V250PanelsState {
             .changed();
 
         if ui
-            .button("🧪 Bカメラ 24パッチ CCM 最小二乗解決 ＋ 全 23 WGSL Naga 検証")
+            .button("🧪 Bカメラ 24パッチ CCM 最小二乗解決 ＋ 全 24 WGSL Naga 検証")
             .clicked()
         {
             let refs = colorchecker_24_reference_linear();

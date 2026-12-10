@@ -148,8 +148,8 @@ fn handle_alembic_fbx(args: &Value, guard: &mut EditorSession) -> Result<Value, 
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#113",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "roundtrip_report": report,
         "ascii_preview": ascii.lines().take(12).collect::<Vec<_>>().join("\n"),
         "config": cfg
@@ -207,8 +207,8 @@ fn handle_multiview_wall(args: &Value, guard: &mut EditorSession) -> Result<Valu
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#114",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "wgsl_22nd_valid": wgsl_22nd_valid,
         "validated_wgsl_count": all_wgsl.iter().filter(|c| c.valid).count(),
         "wall_report": report,
@@ -258,8 +258,8 @@ fn handle_typography_physics(args: &Value, guard: &mut EditorSession) -> Result<
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#115",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "physics_report": report,
         "config": cfg
     }))
@@ -299,8 +299,8 @@ fn handle_broadcast_subtitles(args: &Value, guard: &mut EditorSession) -> Result
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#116",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "subtitle_report": report,
         "xml_preview": xml.lines().take(14).collect::<Vec<_>>().join("\n"),
         "config": cfg

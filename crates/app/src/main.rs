@@ -32,6 +32,7 @@ mod v220_panels;
 mod v230_panels;
 mod v240_panels;
 mod v250_panels;
+mod v260_panels;
 mod v30_panels;
 mod v40_panels;
 mod v50_panels;
@@ -86,6 +87,7 @@ use v220_panels::V220PanelsState;
 use v230_panels::V230PanelsState;
 use v240_panels::V240PanelsState;
 use v250_panels::V250PanelsState;
+use v260_panels::V260PanelsState;
 use ve_audio::{AudioEngineState, AudioGraph, WaveformPeaks};
 use ve_core::{
     AbCompareConfig, AbCompareMode, AbReferenceSource, AssetResolution, BlendMode, CommandBus,
@@ -209,6 +211,7 @@ struct EditorApp {
     v230_panels: V230PanelsState,
     v240_panels: V240PanelsState,
     v250_panels: V250PanelsState,
+    v260_panels: V260PanelsState,
     user_settings: EditorUserSettings,
     hw_decode: HwDecodeBackend,
     visuals_dirty: bool,
@@ -460,6 +463,7 @@ impl EditorApp {
             v230_panels: V230PanelsState::default(),
             v240_panels: V240PanelsState::default(),
             v250_panels: V250PanelsState::default(),
+            v260_panels: V260PanelsState::default(),
             user_settings: EditorUserSettings::default(),
             hw_decode: HwDecodeBackend::Auto,
             visuals_dirty: true,
@@ -2779,6 +2783,7 @@ impl eframe::App for EditorApp {
             &mut self.v230_panels,
             &mut self.v240_panels,
             &mut self.v250_panels,
+            &mut self.v260_panels,
             &mut hub_outcome,
         );
         self.v70_hub.show_command_palette_modal(

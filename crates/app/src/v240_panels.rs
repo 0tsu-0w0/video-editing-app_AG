@@ -41,7 +41,7 @@ impl Default for V240PanelsState {
             interchange_preview: String::new(),
             interchange_status: "Pure-Rust Alembic / FBX 7.4 ASCII 往復相互運用 待機中".into(),
             multiview_status:
-                "リアルタイムマルチビュー監視ウォール（4/9/16・タリー・VU・UMD・全 23 WGSL）待機中"
+                "リアルタイムマルチビュー監視ウォール（4/9/16・タリー・VU・UMD・全 24 WGSL）待機中"
                     .into(),
             typo_status: "プロシージャル 2D/3D タイポグラフィ物理 待機中".into(),
             subtitle_xml_preview: String::new(),
@@ -223,7 +223,7 @@ impl V240PanelsState {
         }
 
         if ui
-            .button("🧪 マルチビューレイアウト診断 ＋ 全 23 WGSL Naga 検証")
+            .button("🧪 マルチビューレイアウト診断 ＋ 全 24 WGSL Naga 検証")
             .clicked()
         {
             cfg.sanitize();

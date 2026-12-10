@@ -200,8 +200,8 @@ fn handle_colorchecker_ccm(args: &Value, guard: &mut EditorSession) -> Result<Va
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#117",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "wgsl_23rd_valid": wgsl_23rd_valid,
         "validated_wgsl_count": all_wgsl.iter().filter(|c| c.valid).count(),
         "colorchecker_report": report,
@@ -258,8 +258,8 @@ fn handle_rolling_shutter(args: &Value, guard: &mut EditorSession) -> Result<Val
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#118",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "rolling_shutter_report": report,
         "config": cfg
     }))
@@ -301,8 +301,8 @@ fn handle_control_surface(args: &Value, guard: &mut EditorSession) -> Result<Val
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#119",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "control_surface_report": report,
         "config": cfg
     }))
@@ -367,8 +367,8 @@ fn handle_multi_region_localize(args: &Value, guard: &mut EditorSession) -> Resu
     ok_json(json!({
         "ok": true,
         "roadmap_item": "#120",
-        "version": "25.0.0",
-        "roadmap_completed": "120/124",
+        "version": "26.0.0",
+        "roadmap_completed": "124/124",
         "localization_report": report,
         "config": cfg
     }))

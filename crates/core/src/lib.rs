@@ -60,6 +60,7 @@ pub mod v220_usd_bible_os;
 pub mod v230_spatial_aces_stem_film;
 pub mod v240_interchange_multiview_typo_ttml;
 pub mod v250_finishing_shutter_surface_localize;
+pub mod v260_playout_lto_bench_certified;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -437,6 +438,16 @@ pub use v250_finishing_shutter_surface_localize::{
     encode_mackie_hui_fader_packet, encode_midi2_ump_fader_packet,
     evaluate_control_surface_automation, export_ccm_cube_lut_3d,
     plan_multi_region_localization_packages, solve_colorchecker_3x3_ccm,
+};
+pub use v260_playout_lto_bench_certified::{
+    BenchmarkResolutionTier, CertificationChecklistItem, LivePlayoutConfig, LtfsTapeFileEntry,
+    LtfsVaultArchiveReport, LtoGeneration, LtoLtfsVaultConfig, PlayoutFailoverMode,
+    PlayoutScheduleReport, Scte35SpliceEvent, StudioOsV26CertificationReport,
+    StudioOsV26CertifiedConfig, WgslBenchmarkSuiteConfig, WgslBenchmarkSuiteReport,
+    WgslShaderMicroBenchEntry, build_ustar_header_block, crc32_mpeg2,
+    encode_scte35_splice_insert_packet, evaluate_playout_automation_schedule,
+    evaluate_studio_os_v26_certification, evaluate_wgsl_pipeline_micro_benchmark,
+    export_ltfs_index_xml, verify_ltfs_vault_archive_roundtrip,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

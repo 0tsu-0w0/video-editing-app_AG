@@ -774,6 +774,23 @@ pub enum EditCommand {
         multi_region_localize:
             crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig,
     },
+    /// v26.0 #121: アクティブシーンの 24/7 無停止プレイアウト（SCTE-35）設定を更新する
+    SetLivePlayout {
+        live_playout: crate::v260_playout_lto_bench_certified::LivePlayoutConfig,
+    },
+    /// v26.0 #122: アクティブシーンの LTO / LTFS コールドアーカイブ設定を更新する
+    SetLtoLtfsVault {
+        lto_ltfs_vault: crate::v260_playout_lto_bench_certified::LtoLtfsVaultConfig,
+    },
+    /// v26.0 #123: アクティブシーンの全 24 WGSL 統合マイクロベンチマーク設定を更新する
+    SetWgslBenchSuite {
+        wgsl_bench_suite: crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig,
+    },
+    /// v26.0 #124: アクティブシーンの Studio OS v26.0 完全認定スイート設定を更新する
+    SetStudioOsV26Certified {
+        studio_os_v26_certified:
+            crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -938,6 +955,10 @@ impl EditCommand {
             Self::SetRollingShutterFix { .. } => "set_rolling_shutter_fix",
             Self::SetControlSurfaceV3 { .. } => "set_control_surface_v3",
             Self::SetMultiRegionLocalize { .. } => "set_multi_region_localize",
+            Self::SetLivePlayout { .. } => "set_live_playout",
+            Self::SetLtoLtfsVault { .. } => "set_lto_ltfs_vault",
+            Self::SetWgslBenchSuite { .. } => "set_wgsl_bench_suite",
+            Self::SetStudioOsV26Certified { .. } => "set_studio_os_v26_certified",
             Self::Batch { .. } => "batch_execute",
         }
     }

@@ -424,6 +424,12 @@ pub fn build_shorts_clip_scene_command(
             crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config::default(),
         multi_region_localize:
             crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig::default(),
+        live_playout: crate::v260_playout_lto_bench_certified::LivePlayoutConfig::default(),
+        lto_ltfs_vault: crate::v260_playout_lto_bench_certified::LtoLtfsVaultConfig::default(),
+        wgsl_bench_suite:
+            crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig::default(),
+        studio_os_v26_certified:
+            crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig::default(),
         layers: new_layers,
     };
 

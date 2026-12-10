@@ -2115,6 +2115,19 @@ pub struct Scene {
     #[serde(default)]
     pub multi_region_localize:
         crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig,
+    /// v26.0 #121: 24/7 無停止オートメーション・プレイアウト（SCTE-35）設定
+    #[serde(default)]
+    pub live_playout: crate::v260_playout_lto_bench_certified::LivePlayoutConfig,
+    /// v26.0 #122: LTO / LTFS コールドアーカイブ設定
+    #[serde(default)]
+    pub lto_ltfs_vault: crate::v260_playout_lto_bench_certified::LtoLtfsVaultConfig,
+    /// v26.0 #123: 全 24 WGSL 統合マイクロベンチマーク設定
+    #[serde(default)]
+    pub wgsl_bench_suite: crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig,
+    /// v26.0 #124: Studio OS v26.0 完全認定スイート設定
+    #[serde(default)]
+    pub studio_os_v26_certified:
+        crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2204,6 +2217,12 @@ impl Scene {
                 crate::v250_finishing_shutter_surface_localize::ControlSurfaceV3Config::default(),
             multi_region_localize:
                 crate::v250_finishing_shutter_surface_localize::MultiRegionLocalizeConfig::default(),
+            live_playout: crate::v260_playout_lto_bench_certified::LivePlayoutConfig::default(),
+            lto_ltfs_vault: crate::v260_playout_lto_bench_certified::LtoLtfsVaultConfig::default(),
+            wgsl_bench_suite:
+                crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig::default(),
+            studio_os_v26_certified:
+                crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),
