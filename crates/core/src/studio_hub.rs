@@ -358,8 +358,8 @@ pub const STUDIO_PALETTE_CATALOG: &[PaletteCommandEntry] = &[
     PaletteCommandEntry {
         id: "hub.vfx.gpu_graph_v110",
         hub: Some(StudioHubId::VfxMotion),
-        title_ja: "🚀 ゼロコピー GPU レンダリンググラフ（VRAM 連結 ＆ 全 20 WGSL 検証）",
-        title_en: "🚀 Zero-Copy GPU Render Graph (VRAM Chaining & 20 WGSL Shaders)",
+        title_ja: "🚀 ゼロコピー GPU レンダリンググラフ（VRAM 連結 ＆ 全 24 WGSL 検証）",
+        title_en: "🚀 Zero-Copy GPU Render Graph (VRAM Chaining & 24 WGSL Shaders)",
         roadmap_tag: "#61",
         shortcut_hint: None,
         keywords: &[
@@ -2332,8 +2332,8 @@ pub const STUDIO_PALETTE_CATALOG: &[PaletteCommandEntry] = &[
     PaletteCommandEntry {
         id: "hub.deliver.gpu_surface_present",
         hub: Some(StudioHubId::Deliver),
-        title_ja: "⚡ リアルタイム GPU プレビュー直結 ＆ スワップチェーン最適化（全 20 WGSL）",
-        title_en: "⚡ Realtime Direct GPU Surface Present & Swapchain Optimization (20 WGSL)",
+        title_ja: "⚡ リアルタイム GPU プレビュー直結 ＆ スワップチェーン最適化（全 24 WGSL）",
+        title_en: "⚡ Realtime Direct GPU Surface Present & Swapchain Optimization (24 WGSL)",
         roadmap_tag: "#77",
         shortcut_hint: None,
         keywords: &[

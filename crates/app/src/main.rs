@@ -392,6 +392,8 @@ impl EditorApp {
 
         let mut editor_session = EditorSession::new(project);
         editor_session.selected_items = initial_selected;
+        // 起動直後に初期サンプル字幕のフェードイン完了フレームをプレビュー表示する（先頭ボタンで 0s アニメも再生可能）
+        editor_session.playhead = RationalTime::from_seconds(2.0);
         let session = Arc::new(Mutex::new(editor_session));
         let mcp_server = EmbeddedMcpServer::start(Arc::clone(&session)).ok();
 

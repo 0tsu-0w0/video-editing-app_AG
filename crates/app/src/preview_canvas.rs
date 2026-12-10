@@ -831,15 +831,23 @@ fn estimate_item_base_size(item: &TimelineItem, scene: &Scene) -> Option<(f32, f
         } => {
             let lines: Vec<&str> = content.lines().collect();
             let line_count = lines.len().max(1) as f32;
-            let max_chars = lines
+            let max_em_width = lines
                 .iter()
-                .map(|l| l.chars().count())
-                .max()
-                .unwrap_or(1)
-                .max(1) as f32;
-            let pad_x = item.text_style.box_padding[0] * 2.0;
-            let pad_y = item.text_style.box_padding[1] * 2.0;
-            let w = (max_chars * font_size * 0.85 + pad_x + 24.0).clamp(60.0, scene.width as f32);
+                .map(|l| {
+                    l.chars()
+                        .map(|c| if c.is_ascii() { 0.62_f32 } else { 1.02_f32 })
+                        .sum::<f32>()
+                })
+                .fold(1.0_f32, f32::max);
+            let (pad_x, pad_y) = if item.text_style.box_enabled {
+                (
+                    item.text_style.box_padding[0] * 2.0,
+                    item.text_style.box_padding[1] * 2.0,
+                )
+            } else {
+                (0.0, 0.0)
+            };
+            let w = (max_em_width * font_size + pad_x + 16.0).clamp(60.0, scene.width as f32);
             let h = (line_count * font_size * 1.35 + pad_y + 16.0).clamp(32.0, scene.height as f32);
             Some((w, h))
         }
@@ -1318,5 +1326,43 @@ mod tests {
         );
         assert!((sx - 2.0).abs() < 0.02);
         assert!((sy - 2.0).abs() < 0.02);
+    }
+
+    #[test]
+    fn text_gizmo_bounds_accounts_for_fullwidth_cjk_glyphs() {
+        let scene = Scene::new("Test", 1280, 720, ve_core::time::FrameRate::FPS_60);
+        let cjk = TimelineItem::new(
+            "タイトル字幕",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(5.0),
+            ItemKind::Text {
+                content: "次世代ハイブリッド動画編集ソフト\nハイブリッド編集＆AI連携".to_string(),
+                font_family: "sans-serif".to_string(),
+                font_size: 52.0,
+                color: ve_core::project::RgbaColor::WHITE,
+                animator: ve_core::project::TextAnimator::default(),
+            },
+        );
+        let ascii = TimelineItem::new(
+            "ASCII",
+            RationalTime::ZERO,
+            RationalTime::from_seconds(5.0),
+            ItemKind::Text {
+                content: "1234567890123456".to_string(),
+                font_family: "sans-serif".to_string(),
+                font_size: 52.0,
+                color: ve_core::project::RgbaColor::WHITE,
+                animator: ve_core::project::TextAnimator::default(),
+            },
+        );
+        let (cjk_w, cjk_h) = estimate_item_base_size(&cjk, &scene).expect("cjk bounds");
+        let (ascii_w, _) = estimate_item_base_size(&ascii, &scene).expect("ascii bounds");
+        // 16 全角文字 × 52px = 832px を十分包含し、同文字数の ASCII より広い
+        assert!(
+            cjk_w >= 840.0,
+            "full-width 16-char CJK title must fit inside gizmo width: got {cjk_w}"
+        );
+        assert!(cjk_w > ascii_w + 250.0);
+        assert!(cjk_h >= 140.0);
     }
 }
