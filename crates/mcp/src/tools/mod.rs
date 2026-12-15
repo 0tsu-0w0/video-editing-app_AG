@@ -26,6 +26,7 @@
 //! - `v240_interchange_multiview_typo_ttml`: Alembic/FBX ASCII 往復・4/9/16 マルチビュー監視ウォール・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕
 //! - `v250_finishing_shutter_surface_localize`: ColorChecker 24 CCM・ローリングシャッター＆ブリージング補正・MIDI 2.0/HUI サーフェス・マルチリージョン自動ローカライズ
 //! - `v260_playout_lto_bench_certified`: 24/7 SCTE-35 プレイアウト・LTO/LTFS Vault・全 24 WGSL ベンチ・Studio OS v26.0 完全認定
+//! - `v270_lens_mastering_lipsync_chapters`: レンズ歪み＆アナモルフィック（25th WGSL）・3バンドマスタリング＆True-Peak・自動リップシンク Viseme・インタラクティブチャプター
 
 mod ai_collab;
 mod audio_voice;
@@ -49,6 +50,7 @@ mod v230_spatial_aces_stem_film;
 mod v240_interchange_multiview_typo_ttml;
 mod v250_finishing_shutter_surface_localize;
 mod v260_playout_lto_bench_certified;
+mod v270_lens_mastering_lipsync_chapters;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -287,6 +289,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v260_playout_lto_bench_certified::DOMAIN_LABEL,
             v260_playout_lto_bench_certified::definitions(),
         ),
+        (
+            v270_lens_mastering_lipsync_chapters::DOMAIN_ID,
+            v270_lens_mastering_lipsync_chapters::DOMAIN_LABEL,
+            v270_lens_mastering_lipsync_chapters::definitions(),
+        ),
     ];
 
     groups
@@ -303,9 +310,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 168 ツール / 26 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 172 ツール / 27 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(168);
+    let mut tools = Vec::with_capacity(172);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -332,6 +339,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v240_interchange_multiview_typo_ttml::definitions());
     tools.extend(v250_finishing_shutter_surface_localize::definitions());
     tools.extend(v260_playout_lto_bench_certified::definitions());
+    tools.extend(v270_lens_mastering_lipsync_chapters::definitions());
     Value::Array(tools)
 }
 
@@ -424,6 +432,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v260_playout_lto_bench_certified::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v270_lens_mastering_lipsync_chapters::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## [27.0.0] - 2026-12-15
+
+**v27.0「Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters」（#125〜#128）** を実装し、ロードマップを v30.0（全 140 項目）へ拡張しました（累計 **128/140 項目完了・全 172 MCP ツール / 27 ドメイン・全 25 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。
+
+### #125 Brown-Conrady レンズ歪み補正＆アナモルフィック光学キャリブレーション（第 25 WGSL）
+* `ve-core` / `ve-render`: `v270_lens_mastering_lipsync_chapters` / `v270_render` — `LensDistortionConfig` / `AnamorphicDesqueeze`（1.0x〜2.0x）/ `LensCalibrationPreset`（`Scene::lens_distortion` / `EditCommand::SetLensDistortion`）、Brown-Conrady 放射/接線歪み＋Newton-Raphson 逆歪み（Redistort）＋9×9 サブピクセル往復検証 `evaluate_lens_calibration_roundtrip`、**第 25 本目の組み込み WGSL Compute シェーダー `LENS_DISTORTION_V270_WGSL`**（全 25 本 Naga 静的検証済）、および決定論バイリニア＆R/B 色収差パス `apply_lens_distortion_v270_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🔭 レンズ歪み補正＆アナモルフィック光学 (#125)」タブ、MCP `configure_lens_distortion_anamorphic` ツールを追加
+
+### #126 プロ・マスタリング 3 バンドコンプ＆4x True-Peak リミッタ (ITU-R BS.1770-4)
+* `ve-core` / `ve-render`: `MasteringDynamicsConfig` / `MasteringTargetStandard`（EBU R128 / YouTube / Cinema / Podcast / Club）/ `MultibandBandSpec`（`Scene::mastering_dynamics` / `EditCommand::SetMasteringDynamics`）、Linkwitz-Riley 3 バンド分割＋4x Catmull-Rom 補間 True-Peak 検出＆ブリックウォールリミッタ `process_multiband_and_true_peak_limiter`、および GR＆dBTP メーター HUD パス `apply_mastering_dynamics_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎚 プロ・マスタリング 3 バンドコンプ＆True-Peak リミッタ (#126)」タブ、MCP `analyze_multiband_mastering_limiter` ツールを追加
+
+### #127 JA/EN 自動リップシンク音素タイムライン＆Viseme キーフレーム焼き込み
+* `ve-core` / `ve-render`: `AutoLipSyncConfig` / `VisemeKind`（7 クラス SIL/AA/IY/UW/EH/OW/MBP）/ `LipSyncLanguage`（`Scene::auto_lipsync` / `EditCommand::SetAutoLipSync`）、日本語かな・漢字・英語テキストからの決定論音素アライメント＆共調音（Coarticulation）平滑化 `extract_viseme_timeline_from_scene`、および口形ライブ HUD パス `apply_auto_lipsync_viseme_hud_pass` を統合
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「👄 自動リップシンク音素タイムライン＆Viseme (#127)」タブ、MCP `generate_auto_lipsync_viseme_timeline` ツールを追加
+
+### #128 インタラクティブ動画チャプター一括オーサリング (YouTube / WebVTT / FFMETADATA1 / Podcast JSON v1.2)
+* `ve-core` / `ve-render`: `InteractiveChapterConfig` / `ChapterExportFormat`（`Scene::interactive_chapters` / `EditCommand::SetInteractiveChapters`）、タイムラインマーカーから 4 フォーマットを一括生成＆WebVTT パーサー往復検証 `author_interactive_chapters` / `parse_webvtt_chapters`、および進行バー HUD パス `apply_interactive_chapter_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📑 インタラクティブ動画チャプター一括オーサリング (#128)」タブ、MCP `author_interactive_video_chapters` ツール（第 27 ドメイン `v270_lens_mastering_lipsync_chapters`・**全 172 MCP ツール / 27 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v270_lens_mastering_lipsync_and_interactive_chapters` を追加
+
+## [26.1.1] - 2026-12-10
+
+* 実機 GUI 試運転フィードバック修正：初期サンプル再生ヘッドを `2.0s`（Frame 120）に設定して起動直後から字幕を鮮明表示、プレビュー Transform Gizmo の CJK 全角/ASCII 半角幅推定を精緻化、コマンドパレット `#61` / `#77` の WGSL 本数表記を最新化
+
 ## [26.1.0] - 2026-12-09
 
 **v26.1「UI/UX Overhaul」** — 実機運用時の視認性・操作性・多言語対応を全面的に改善しました（Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。

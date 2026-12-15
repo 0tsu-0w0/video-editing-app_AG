@@ -61,6 +61,7 @@ pub mod v230_spatial_aces_stem_film;
 pub mod v240_interchange_multiview_typo_ttml;
 pub mod v250_finishing_shutter_surface_localize;
 pub mod v260_playout_lto_bench_certified;
+pub mod v270_lens_mastering_lipsync_chapters;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -448,6 +449,17 @@ pub use v260_playout_lto_bench_certified::{
     encode_scte35_splice_insert_packet, evaluate_playout_automation_schedule,
     evaluate_studio_os_v26_certification, evaluate_wgsl_pipeline_micro_benchmark,
     export_ltfs_index_xml, verify_ltfs_vault_archive_roundtrip,
+};
+pub use v270_lens_mastering_lipsync_chapters::{
+    AnamorphicDesqueeze, AutoLipSyncConfig, AutoLipSyncTimelineReport, ChapterAuthoringReport,
+    ChapterExportFormat, InteractiveChapterConfig, InteractiveChapterItem, LensCalibrationPreset,
+    LensCalibrationReport, LensDistortionConfig, LipSyncLanguage, MasteringDynamicsConfig,
+    MasteringDynamicsReport, MasteringTargetStandard, MultibandBandSpec, VisemeKeyframeSample,
+    VisemeKind, active_chapter_at_time, author_interactive_chapters, char_to_viseme,
+    distort_normalized_xy, estimate_oversampled_true_peak_dbtp,
+    evaluate_lens_calibration_roundtrip, extract_viseme_timeline_from_scene, map_lens_uv_channel,
+    parse_webvtt_chapters, process_multiband_and_true_peak_limiter, sample_viseme_at_time,
+    synthesize_mastering_probe_signal, undistort_normalized_xy,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{
