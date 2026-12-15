@@ -979,7 +979,7 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
 
     // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 24);
+    assert_eq!(stats.validated_shader_count, 25);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1382,7 +1382,7 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
 
     // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 24);
+    assert_eq!(tel.validated_wgsl_count, 25);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1569,7 +1569,7 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
 
     // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1651,7 +1651,7 @@ fn golden_v180_director_world_dcp_and_pq_archive() {
 
     // 全 17 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1764,7 +1764,7 @@ fn golden_v190_optical_flow_icvfx_foley_and_zk_provenance() {
 
     // 全 18 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1879,7 +1879,7 @@ fn golden_v200_relight_4dgs_acoustic_and_qa_autopilot() {
     assert!(ir_rep.rt60_sabine_sec > 0.2);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1987,7 +1987,7 @@ fn golden_v210_lan_fabric_ar_live_dmx_and_pro_qc_scopes() {
     assert_eq!(dmx_frame.artnet_packet_bytes.len(), 530);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2097,7 +2097,7 @@ fn golden_v220_openusd_bible_vepatch_and_studio_os_complete() {
     );
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2208,7 +2208,7 @@ fn golden_v230_spatial_aces20_stem_mixer_and_film_print_lab() {
     assert_eq!(film_rep.gauge_mm, 35);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2318,7 +2318,7 @@ fn golden_v240_alembic_multiview_typo_physics_and_broadcast_ttml() {
     assert!(sub_rep.roundtrip_exact);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2444,7 +2444,7 @@ fn golden_v250_colorchecker_rolling_surface_and_multiregion() {
     assert!(loc_rep.all_within_natural_stretch);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2545,7 +2545,7 @@ fn golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified() {
     assert!(vault_rep.ustar_headers_valid);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 24);
+    assert_eq!(checks.len(), 25);
     assert!(checks.iter().all(|c| c.valid));
 
     let tuples: Vec<(&str, &str, bool)> = checks
@@ -2553,10 +2553,151 @@ fn golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified() {
         .map(|c| (c.name, c.milestone, c.valid))
         .collect();
     let bench_rep = ve_core::evaluate_wgsl_pipeline_micro_benchmark(&bench, &tuples);
-    assert_eq!(bench_rep.valid_shaders, 24);
+    assert_eq!(bench_rep.valid_shaders, 25);
     assert!(bench_rep.meets_realtime_budget);
 
-    let cert_rep = ve_core::evaluate_studio_os_v26_certification(&cert, 124, 168, 26, 24);
+    let cert_rep = ve_core::evaluate_studio_os_v26_certification(&cert, 124, 168, 26, 25);
     assert!(cert_rep.certified_ultra_pass);
     assert_eq!(cert_rep.roadmap_completed, "124/124");
+}
+
+#[test]
+fn golden_v270_lens_mastering_lipsync_and_interactive_chapters() {
+    use ve_core::{
+        AnamorphicDesqueeze, AutoLipSyncConfig, CommandBus, CommandSource, EditCommand,
+        InteractiveChapterConfig, ItemKind, LensCalibrationPreset, LensDistortionConfig,
+        MasteringDynamicsConfig, Project, ProjectSettings, RationalTime, RgbaColor, ShapeKind,
+        TextAnimator, TimelineItem, TimelineMarker, Transform2D,
+    };
+
+    let mut project = Project::new("V270Golden", ProjectSettings::default());
+    let mut bus = CommandBus::default();
+    let scene_id = project.scenes[0].id;
+    project.scenes[0].width = 160;
+    project.scenes[0].height = 96;
+    project.scenes[0]
+        .markers
+        .push(TimelineMarker::new(RationalTime::ZERO, "Intro"));
+    project.scenes[0].markers.push(TimelineMarker::new(
+        RationalTime::from_seconds(1.5),
+        "Feature Demo",
+    ));
+
+    let mut bg = TimelineItem::new(
+        "BG",
+        RationalTime::ZERO,
+        RationalTime::from_seconds(4.0),
+        ItemKind::Shape {
+            shape: ShapeKind::Rectangle,
+            width: 140.0,
+            height: 76.0,
+            color: RgbaColor {
+                r: 0.16,
+                g: 0.34,
+                b: 0.62,
+                a: 1.0,
+            },
+        },
+    );
+    bg.transform = Transform2D {
+        x: 10.0,
+        y: 10.0,
+        ..Default::default()
+    };
+    project.scenes[0].layers[0].items.push(bg);
+    project.scenes[0].layers[1].items.push(TimelineItem::new(
+        "Dialogue",
+        RationalTime::ZERO,
+        RationalTime::from_seconds(3.0),
+        ItemKind::Text {
+            content: "あいうえお Cinema".to_string(),
+            font_family: "sans-serif".to_string(),
+            font_size: 20.0,
+            color: RgbaColor::WHITE,
+            animator: TextAnimator::default(),
+        },
+    ));
+
+    let mut lens = LensDistortionConfig {
+        enabled: true,
+        desqueeze: AnamorphicDesqueeze::Anamorphic150x,
+        show_calibration_grid: true,
+        ..Default::default()
+    };
+    LensCalibrationPreset::AnamorphicCinema.apply_to(&mut lens);
+    let mast = MasteringDynamicsConfig {
+        enabled: true,
+        show_meter_hud: true,
+        ..Default::default()
+    };
+    let lip = AutoLipSyncConfig {
+        enabled: true,
+        show_viseme_hud: true,
+        ..Default::default()
+    };
+    let chap = InteractiveChapterConfig {
+        enabled: true,
+        show_chapter_hud: true,
+        ..Default::default()
+    };
+
+    for cmd in [
+        EditCommand::SetLensDistortion {
+            lens_distortion: lens.clone(),
+        },
+        EditCommand::SetMasteringDynamics {
+            mastering_dynamics: mast.clone(),
+        },
+        EditCommand::SetAutoLipSync {
+            auto_lipsync: lip.clone(),
+        },
+        EditCommand::SetInteractiveChapters {
+            interactive_chapters: chap.clone(),
+        },
+    ] {
+        bus.execute(&mut project, cmd, CommandSource::Mcp, None)
+            .expect("v27.0 command must execute");
+    }
+
+    let mut rg = RenderGraph::new();
+    let t = RationalTime::from_seconds(2.0);
+    let (img1, rep1) = rg
+        .render_project_scene_profiled(&project, scene_id, t, 160, 96, false, 1)
+        .expect("v27.0 render pass 1");
+    let (img2, _) = rg
+        .render_project_scene_profiled(&project, scene_id, t, 160, 96, false, 1)
+        .expect("v27.0 render pass 2");
+    assert_eq!(
+        img1.pixels, img2.pixels,
+        "v27.0 render must be bit-for-bit deterministic"
+    );
+    for pass in [
+        "LensDistortionV270",
+        "MasteringDynamicsHud",
+        "AutoLipSyncVisemeHud",
+        "InteractiveChapterHud",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    let cal = ve_core::evaluate_lens_calibration_roundtrip(&lens, 1920, 1080);
+    assert!(cal.roundtrip_subpixel_pass);
+
+    let probe = ve_core::synthesize_mastering_probe_signal(48_000, 0.25);
+    let (_, mrep) = ve_core::process_multiband_and_true_peak_limiter(&probe, 48_000, &mast);
+    assert!(mrep.true_peak_compliant);
+
+    let lrep = ve_core::extract_viseme_timeline_from_scene(&project.scenes[0], &lip);
+    assert!(lrep.total_visemes >= 10);
+
+    let crep = ve_core::author_interactive_chapters(&project.scenes[0], &chap);
+    assert!(crep.webvtt_roundtrip_ok);
+
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 25);
+    assert!(checks.iter().all(|c| c.valid));
 }

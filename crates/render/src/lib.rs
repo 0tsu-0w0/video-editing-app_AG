@@ -34,6 +34,7 @@ pub mod v230_render;
 pub mod v240_render;
 pub mod v250_render;
 pub mod v260_render;
+pub mod v270_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -182,6 +183,11 @@ pub use v250_render::{
 pub use v260_render::{
     PLAYOUT_SCTE35_V260_WGSL, apply_ltfs_vault_hud_pass, apply_playout_scte35_pass,
     apply_studio_os_v26_certified_hud_pass, apply_wgsl_bench_hud_pass,
+};
+pub use v270_render::{
+    LENS_DISTORTION_V270_WGSL, apply_auto_lipsync_viseme_hud_pass,
+    apply_interactive_chapter_hud_pass, apply_lens_distortion_v270_pass,
+    apply_mastering_dynamics_hud_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

@@ -2128,6 +2128,18 @@ pub struct Scene {
     #[serde(default)]
     pub studio_os_v26_certified:
         crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig,
+    /// v27.0 #125: Brown-Conrady レンズ歪み補正＆アナモルフィック光学設定
+    #[serde(default)]
+    pub lens_distortion: crate::v270_lens_mastering_lipsync_chapters::LensDistortionConfig,
+    /// v27.0 #126: マルチバンド・マスタリングコンプ＆True-Peak リミッタ設定
+    #[serde(default)]
+    pub mastering_dynamics: crate::v270_lens_mastering_lipsync_chapters::MasteringDynamicsConfig,
+    /// v27.0 #127: 自動リップシンク音素タイムライン＆Viseme 設定
+    #[serde(default)]
+    pub auto_lipsync: crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig,
+    /// v27.0 #128: インタラクティブ動画チャプターオーサリング設定
+    #[serde(default)]
+    pub interactive_chapters: crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2223,6 +2235,14 @@ impl Scene {
                 crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig::default(),
             studio_os_v26_certified:
                 crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig::default(),
+            lens_distortion:
+                crate::v270_lens_mastering_lipsync_chapters::LensDistortionConfig::default(),
+            mastering_dynamics:
+                crate::v270_lens_mastering_lipsync_chapters::MasteringDynamicsConfig::default(),
+            auto_lipsync:
+                crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig::default(),
+            interactive_chapters:
+                crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

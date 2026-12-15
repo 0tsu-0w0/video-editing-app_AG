@@ -430,6 +430,13 @@ pub fn build_shorts_clip_scene_command(
             crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig::default(),
         studio_os_v26_certified:
             crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig::default(),
+        lens_distortion: crate::v270_lens_mastering_lipsync_chapters::LensDistortionConfig::default(
+        ),
+        mastering_dynamics:
+            crate::v270_lens_mastering_lipsync_chapters::MasteringDynamicsConfig::default(),
+        auto_lipsync: crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig::default(),
+        interactive_chapters:
+            crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig::default(),
         layers: new_layers,
     };
 

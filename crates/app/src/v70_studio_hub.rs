@@ -31,6 +31,7 @@ use crate::v230_panels::V230PanelsState;
 use crate::v240_panels::V240PanelsState;
 use crate::v250_panels::V250PanelsState;
 use crate::v260_panels::V260PanelsState;
+use crate::v270_panels::V270PanelsState;
 use egui::{Color32, Context, RichText, Ui};
 use std::collections::BTreeMap;
 use ve_core::{
@@ -472,6 +473,7 @@ impl V70StudioHubState {
         v240_panels: &mut V240PanelsState,
         v250_panels: &mut V250PanelsState,
         v260_panels: &mut V260PanelsState,
+        v270_panels: &mut V270PanelsState,
         outcome: &mut StudioHubFrameOutcome,
     ) {
         if !self.show_hub_window {
@@ -480,7 +482,7 @@ impl V70StudioHubState {
 
         let mut open = self.show_hub_window;
         let title = format!(
-            "🎛 Unified Studio Hub — {} (v26.1 Ultra)",
+            "🎛 Unified Studio Hub — {} (v27.0 Ultra)",
             self.active_hub.button_label(lang)
         );
         egui::Window::new(title)
@@ -968,6 +970,12 @@ impl V70StudioHubState {
                                             outcome.clear_ram_preview = true;
                                         }
                                     }
+                                    "hub.vfx.lens_distortion_v270" => {
+                                        if v270_panels.ui_lens_distortion_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
 
                                     // ===== Color Hub =====
                                     "hub.color.primary_lut" => {
@@ -1152,8 +1160,20 @@ impl V70StudioHubState {
                                             outcome.clear_ram_preview = true;
                                         }
                                     }
+                                    "hub.audio.mastering_dynamics_v270" => {
+                                        if v270_panels.ui_mastering_dynamics_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
 
                                     // ===== AI & Collab Hub =====
+                                    "hub.ai.auto_lipsync_v270" => {
+                                        if v270_panels.ui_auto_lipsync_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
                                     "hub.ai.series_bible_producer" => {
                                         if v220_panels.ui_series_bible_tab(ui, session) {
                                             outcome.preview_dirty = true;
@@ -1300,6 +1320,12 @@ impl V70StudioHubState {
                                     }
                                     "hub.deliver.studio_os_v26_certified" => {
                                         if v260_panels.ui_studio_os_v26_certified_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.interactive_chapters_v270" => {
+                                        if v270_panels.ui_interactive_chapters_tab(ui, session) {
                                             outcome.preview_dirty = true;
                                             outcome.clear_ram_preview = true;
                                         }
@@ -2031,12 +2057,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn studio_hub_state_maps_all_six_hubs_and_168_mcp_tools() {
+    fn studio_hub_state_maps_all_six_hubs_and_172_mcp_tools() {
         let mut hub = V70StudioHubState::default();
         assert_eq!(hub.hub_active_tool.len(), 6);
         let total_mcp: usize = hub.mcp_catalog_cache.iter().map(|d| d.tool_count).sum();
-        assert_eq!(total_mcp, 168);
-        assert_eq!(hub.mcp_catalog_cache.len(), 26);
+        assert_eq!(total_mcp, 172);
+        assert_eq!(hub.mcp_catalog_cache.len(), 27);
 
         let catalog = studio_palette_catalog();
         for id in [
@@ -2104,10 +2130,14 @@ mod tests {
             "hub.deliver.lto_ltfs_cold_vault",
             "hub.vfx.wgsl_24_microbench_profiler",
             "hub.deliver.studio_os_v26_certified",
+            "hub.vfx.lens_distortion_v270",
+            "hub.audio.mastering_dynamics_v270",
+            "hub.ai.auto_lipsync_v270",
+            "hub.deliver.interactive_chapters_v270",
         ] {
             assert!(
                 catalog.iter().any(|e| e.id == id),
-                "missing v11.0..v26.0 palette entry: {id}"
+                "missing v11.0..v27.0 palette entry: {id}"
             );
         }
 
