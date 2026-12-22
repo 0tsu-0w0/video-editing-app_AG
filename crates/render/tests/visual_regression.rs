@@ -979,7 +979,7 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
 
     // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 27);
+    assert_eq!(stats.validated_shader_count, 28);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1382,7 +1382,7 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
 
     // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 27);
+    assert_eq!(tel.validated_wgsl_count, 28);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1569,7 +1569,7 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
 
     // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1651,7 +1651,7 @@ fn golden_v180_director_world_dcp_and_pq_archive() {
 
     // 全 17 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1764,7 +1764,7 @@ fn golden_v190_optical_flow_icvfx_foley_and_zk_provenance() {
 
     // 全 18 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1879,7 +1879,7 @@ fn golden_v200_relight_4dgs_acoustic_and_qa_autopilot() {
     assert!(ir_rep.rt60_sabine_sec > 0.2);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1987,7 +1987,7 @@ fn golden_v210_lan_fabric_ar_live_dmx_and_pro_qc_scopes() {
     assert_eq!(dmx_frame.artnet_packet_bytes.len(), 530);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2097,7 +2097,7 @@ fn golden_v220_openusd_bible_vepatch_and_studio_os_complete() {
     );
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2208,7 +2208,7 @@ fn golden_v230_spatial_aces20_stem_mixer_and_film_print_lab() {
     assert_eq!(film_rep.gauge_mm, 35);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2318,7 +2318,7 @@ fn golden_v240_alembic_multiview_typo_physics_and_broadcast_ttml() {
     assert!(sub_rep.roundtrip_exact);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2444,7 +2444,7 @@ fn golden_v250_colorchecker_rolling_surface_and_multiregion() {
     assert!(loc_rep.all_within_natural_stretch);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2545,7 +2545,7 @@ fn golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified() {
     assert!(vault_rep.ustar_headers_valid);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 
     let tuples: Vec<(&str, &str, bool)> = checks
@@ -2553,10 +2553,10 @@ fn golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified() {
         .map(|c| (c.name, c.milestone, c.valid))
         .collect();
     let bench_rep = ve_core::evaluate_wgsl_pipeline_micro_benchmark(&bench, &tuples);
-    assert_eq!(bench_rep.valid_shaders, 27);
+    assert_eq!(bench_rep.valid_shaders, 28);
     assert!(bench_rep.meets_realtime_budget);
 
-    let cert_rep = ve_core::evaluate_studio_os_v26_certification(&cert, 124, 168, 26, 27);
+    let cert_rep = ve_core::evaluate_studio_os_v26_certification(&cert, 124, 168, 26, 28);
     assert!(cert_rep.certified_ultra_pass);
     assert_eq!(cert_rep.roadmap_completed, "124/124");
 }
@@ -2698,7 +2698,7 @@ fn golden_v270_lens_mastering_lipsync_and_interactive_chapters() {
     assert!(crep.webvtt_roundtrip_ok);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2827,7 +2827,7 @@ fn golden_v280_denoise_projection_speech_and_supplemental_imf() {
     assert!(irep.bandwidth_saved_pct > 90.0);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2983,6 +2983,145 @@ fn golden_v290_keyer_continuity_daw_and_webrtc() {
     assert!(rrep.meets_latency_target);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 27);
+    assert_eq!(checks.len(), 28);
     assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v300_hdr_branch_regression_and_apex_certified() {
+    use ve_core::{
+        ApexCertificationConfig, ApexCertificationTier, BranchMergeStrategy, BranchTimelineConfig,
+        CommandBus, CommandSource, EditCommand, HdrCalibrationConfig, HdrMasteringTarget, ItemKind,
+        Project, ProjectSettings, RationalTime, RegressionGateProfile, RgbaColor, ShapeKind,
+        TimelineItem, Transform2D, ZeroRegressionConfig,
+    };
+
+    let mut project = Project::new("V300ApexGolden", ProjectSettings::default());
+    let mut bus = CommandBus::default();
+    let scene_id = project.scenes[0].id;
+    project.scenes[0].width = 160;
+    project.scenes[0].height = 96;
+
+    let mut card = TimelineItem::new(
+        "ApexHero",
+        RationalTime::ZERO,
+        RationalTime::from_seconds(4.0),
+        ItemKind::Shape {
+            shape: ShapeKind::Rectangle,
+            width: 120.0,
+            height: 64.0,
+            color: RgbaColor {
+                r: 0.72,
+                g: 0.54,
+                b: 0.36,
+                a: 1.0,
+            },
+        },
+    );
+    card.transform = Transform2D {
+        x: 20.0,
+        y: 16.0,
+        ..Default::default()
+    };
+    project.scenes[0].layers[0].items.push(card);
+
+    let hdr = HdrCalibrationConfig {
+        enabled: true,
+        target: HdrMasteringTarget::Rec2020Pq1000,
+        lut_grid_size: 33,
+        delta_e_threshold: 1.5,
+        show_delta_e_hud: true,
+        ..Default::default()
+    };
+    let mut br = BranchTimelineConfig {
+        enabled: true,
+        merge_strategy: BranchMergeStrategy::FastForwardOrThreeWay,
+        distributed_cache_replicas: 3,
+        enable_wal_journal: true,
+        show_branch_hud: true,
+        ..Default::default()
+    };
+    ve_core::create_timeline_snapshot(&project.scenes[0], &mut br, "apex-cut", "Final master");
+
+    let reg = ZeroRegressionConfig {
+        enabled: true,
+        profile: RegressionGateProfile::StrictReleaseCi,
+        show_regression_hud: true,
+        ..Default::default()
+    };
+    let apex = ApexCertificationConfig {
+        enabled: true,
+        tier: ApexCertificationTier::StudioOsApex140,
+        studio_name: "VE Studio Apex".to_string(),
+        show_apex_badge_hud: true,
+        ..Default::default()
+    };
+
+    for cmd in [
+        EditCommand::SetHdrCalibration {
+            hdr_calibration: hdr.clone(),
+        },
+        EditCommand::SetBranchTimeline {
+            branch_timeline: br.clone(),
+        },
+        EditCommand::SetZeroRegression {
+            zero_regression: reg.clone(),
+        },
+        EditCommand::SetApexCertification {
+            apex_certification: apex.clone(),
+        },
+    ] {
+        bus.execute(&mut project, cmd, CommandSource::Mcp, None)
+            .expect("v30.0 command must execute");
+    }
+
+    let mut rg = RenderGraph::new();
+    let t = RationalTime::from_seconds(1.5);
+    let (img1, rep1) = rg
+        .render_project_scene_profiled(&project, scene_id, t, 160, 96, false, 1)
+        .expect("v30.0 render pass 1");
+    let (img2, _) = rg
+        .render_project_scene_profiled(&project, scene_id, t, 160, 96, false, 1)
+        .expect("v30.0 render pass 2");
+    assert_eq!(
+        img1.pixels, img2.pixels,
+        "v30.0 Apex render must be bit-for-bit deterministic"
+    );
+    for pass in [
+        "HdrCalibrationV300",
+        "BranchTimelineHud",
+        "ZeroRegressionHud",
+        "ApexCertificationHud",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    let hrep = ve_core::evaluate_hdr_lut_calibration_v300(&hdr);
+    assert!(hrep.passed);
+    assert_eq!(hrep.lut_sha256.len(), 64);
+
+    let brep = ve_core::verify_branch_timeline_dag(&project.scenes[0], &br);
+    assert!(brep.dag_integrity_valid);
+    assert!(brep.crash_recovery_ready);
+    assert_eq!(brep.snapshot_count, 2);
+
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 28);
+    assert!(checks.iter().all(|c| c.valid));
+
+    let tuples: Vec<(&str, &str, bool)> = checks
+        .iter()
+        .map(|c| (c.name, c.milestone, c.valid))
+        .collect();
+    let rrep = ve_core::evaluate_zero_regression_harness(&reg, &tuples, 184, 30);
+    assert!(rrep.all_gates_passed);
+
+    let arep = ve_core::evaluate_studio_os_v30_apex_certification(&apex, 140, 140, 184, 30, 28);
+    assert!(arep.certified_apex_pass);
+    assert_eq!(arep.roadmap_completed, "140/140");
+    assert_eq!(arep.roadmap_pct, 100.0);
 }

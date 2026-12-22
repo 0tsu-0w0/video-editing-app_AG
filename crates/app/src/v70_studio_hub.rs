@@ -34,6 +34,7 @@ use crate::v260_panels::V260PanelsState;
 use crate::v270_panels::V270PanelsState;
 use crate::v280_panels::V280PanelsState;
 use crate::v290_panels::V290PanelsState;
+use crate::v300_panels::V300PanelsState;
 use egui::{Color32, Context, RichText, Ui};
 use std::collections::BTreeMap;
 use ve_core::{
@@ -478,6 +479,7 @@ impl V70StudioHubState {
         v270_panels: &mut V270PanelsState,
         v280_panels: &mut V280PanelsState,
         v290_panels: &mut V290PanelsState,
+        v300_panels: &mut V300PanelsState,
         outcome: &mut StudioHubFrameOutcome,
     ) {
         if !self.show_hub_window {
@@ -486,7 +488,7 @@ impl V70StudioHubState {
 
         let mut open = self.show_hub_window;
         let title = format!(
-            "🎛 Unified Studio Hub — {} (v29.0 Ultra)",
+            "🎛 Unified Studio Hub — {} (v30.0 Apex)",
             self.active_hub.button_label(lang)
         );
         egui::Window::new(title)
@@ -636,6 +638,12 @@ impl V70StudioHubState {
                             .show(ui, |ui| {
                                 match next_cmd_id.as_str() {
                                     // ===== Edit Hub =====
+                                    "hub.edit.branch_timeline_v300" => {
+                                        if v300_panels.ui_branch_timeline_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
                                     "hub.edit.multicam" => {
                                         let mut sess = session.lock().unwrap();
                                         if v10_panels.show_multicam_tab(ui, &mut sess) {
@@ -1000,6 +1008,12 @@ impl V70StudioHubState {
                                     }
 
                                     // ===== Color Hub =====
+                                    "hub.color.hdr_calibration_v300" => {
+                                        if v300_panels.ui_hdr_calibration_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
                                     "hub.color.primary_lut" => {
                                         ui.horizontal(|ui| {
                                             if ui
@@ -1378,6 +1392,18 @@ impl V70StudioHubState {
                                     }
                                     "hub.deliver.webrtc_review_v290" => {
                                         if v290_panels.ui_webrtc_review_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.zero_regression_v300" => {
+                                        if v300_panels.ui_zero_regression_tab(ui, session) {
+                                            outcome.preview_dirty = true;
+                                            outcome.clear_ram_preview = true;
+                                        }
+                                    }
+                                    "hub.deliver.apex_certification_v300" => {
+                                        if v300_panels.ui_apex_certification_tab(ui, session) {
                                             outcome.preview_dirty = true;
                                             outcome.clear_ram_preview = true;
                                         }
@@ -2109,12 +2135,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn studio_hub_state_maps_all_six_hubs_and_180_mcp_tools() {
+    fn studio_hub_state_maps_all_six_hubs_and_184_mcp_tools() {
         let mut hub = V70StudioHubState::default();
         assert_eq!(hub.hub_active_tool.len(), 6);
         let total_mcp: usize = hub.mcp_catalog_cache.iter().map(|d| d.tool_count).sum();
-        assert_eq!(total_mcp, 180);
-        assert_eq!(hub.mcp_catalog_cache.len(), 29);
+        assert_eq!(total_mcp, 184);
+        assert_eq!(hub.mcp_catalog_cache.len(), 30);
 
         let catalog = studio_palette_catalog();
         for id in [
@@ -2194,10 +2220,14 @@ mod tests {
             "hub.ai.shot_continuity_v290",
             "hub.audio.daw_interchange_v290",
             "hub.deliver.webrtc_review_v290",
+            "hub.color.hdr_calibration_v300",
+            "hub.edit.branch_timeline_v300",
+            "hub.deliver.zero_regression_v300",
+            "hub.deliver.apex_certification_v300",
         ] {
             assert!(
                 catalog.iter().any(|e| e.id == id),
-                "missing v11.0..v29.0 palette entry: {id}"
+                "missing v11.0..v30.0 palette entry: {id}"
             );
         }
 

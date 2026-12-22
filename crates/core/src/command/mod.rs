@@ -839,6 +839,22 @@ pub enum EditCommand {
     SetWebRtcReview {
         webrtc_review: crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig,
     },
+    /// v30.0 #137: アクティブシーンのハードウェア HDR キャリブレーション＆ΔE2000 検証設定を更新する
+    SetHdrCalibration {
+        hdr_calibration: crate::v300_hdr_branch_regression_apex::HdrCalibrationConfig,
+    },
+    /// v30.0 #138: アクティブシーンの Git-like ブランチタイムライン＆分散キャッシュ設定を更新する
+    SetBranchTimeline {
+        branch_timeline: crate::v300_hdr_branch_regression_apex::BranchTimelineConfig,
+    },
+    /// v30.0 #139: アクティブシーンの Zero-Regression Harness 自動ゲート設定を更新する
+    SetZeroRegression {
+        zero_regression: crate::v300_hdr_branch_regression_apex::ZeroRegressionConfig,
+    },
+    /// v30.0 #140: アクティブシーンの Studio OS v30.0 Apex 完全認定設定を更新する
+    SetApexCertification {
+        apex_certification: crate::v300_hdr_branch_regression_apex::ApexCertificationConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -1019,6 +1035,10 @@ impl EditCommand {
             Self::SetShotContinuity { .. } => "set_shot_continuity",
             Self::SetDawInterchange { .. } => "set_daw_interchange",
             Self::SetWebRtcReview { .. } => "set_webrtc_review",
+            Self::SetHdrCalibration { .. } => "set_hdr_calibration",
+            Self::SetBranchTimeline { .. } => "set_branch_timeline",
+            Self::SetZeroRegression { .. } => "set_zero_regression",
+            Self::SetApexCertification { .. } => "set_apex_certification",
             Self::Batch { .. } => "batch_execute",
         }
     }

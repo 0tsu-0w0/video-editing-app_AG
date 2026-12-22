@@ -1778,6 +1778,68 @@ impl RenderGraph {
             }
         }
 
+        // v30.0 #137: ハードウェア HDR キャリブレーション＆3D LUT ΔE2000 検証（第 28 WGSL）
+        if depth == 0 && scene.hdr_calibration.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v300_render::apply_hdr_calibration_v300_pass(
+                &mut canvas,
+                &scene.hdr_calibration,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "HdrCalibrationV300".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v30.0 #138: Git-like ブランチタイムライン＆クラッシュレス分散キャッシュ HUD
+        if depth == 0 && scene.branch_timeline.enabled && scene.branch_timeline.show_branch_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v300_render::apply_branch_timeline_hud_pass(
+                &mut canvas,
+                scene,
+                &scene.branch_timeline,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "BranchTimelineHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v30.0 #139: Zero-Regression Harness（全 28 WGSL ＆ 184 MCP 自動ゲート）HUD
+        if depth == 0 && scene.zero_regression.enabled && scene.zero_regression.show_regression_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v300_render::apply_zero_regression_hud_pass(&mut canvas, &scene.zero_regression);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ZeroRegressionHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v30.0 #140: Studio OS v30.0 Apex 完全認定（140/140）ゴールドバッジ HUD
+        if depth == 0
+            && scene.apex_certification.enabled
+            && scene.apex_certification.show_apex_badge_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v300_render::apply_apex_certification_hud_pass(
+                &mut canvas,
+                &scene.apex_certification,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ApexCertificationHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

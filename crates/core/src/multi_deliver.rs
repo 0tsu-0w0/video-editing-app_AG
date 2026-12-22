@@ -302,6 +302,10 @@ pub fn build_reformatted_scene_command(
         shot_continuity: src.shot_continuity.clone(),
         daw_interchange: src.daw_interchange.clone(),
         webrtc_review: src.webrtc_review.clone(),
+        hdr_calibration: src.hdr_calibration.clone(),
+        branch_timeline: src.branch_timeline.clone(),
+        zero_regression: src.zero_regression.clone(),
+        apex_certification: src.apex_certification.clone(),
         layers: new_layers,
     };
 

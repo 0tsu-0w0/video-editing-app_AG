@@ -1,4 +1,4 @@
-# アーキテクチャ設計書 (`video-editing-app_AG` — v29.0.0 Ultra)
+# アーキテクチャ設計書 (`video-editing-app_AG` — v30.0.0 Apex Edition)
 
 ## 1. ワークスペース依存関係（8 クレート・Pure Rust・ゼロ `unsafe`）
 
@@ -6,14 +6,14 @@
 
 ```mermaid
 flowchart TD
-    app["ve-app (eframe / egui_dock / Tri-Workspace + 2-Col 6 Studio Hubs + v29.0 Keyer/Continuity/DAW/WebRTC)"]
-    mcp["ve-mcp (内蔵 MCP: Streamable HTTP / 29 ドメイン・全 180 ツール)"]
-    render["ve-render (wgpu / Linear f16 / 27 WGSL Compute / ProChromaKeyerV290・Continuity・DAW・WebRTC / Regression Gate)"]
+    app["ve-app (eframe / egui_dock / Tri-Workspace + 2-Col 6 Studio Hubs + v30.0 Apex HDR/Branch/Regression/140)"]
+    mcp["ve-mcp (内蔵 MCP: Streamable HTTP / 30 ドメイン・全 184 ツール)"]
+    render["ve-render (wgpu / Linear f16 / 28 WGSL Compute / HdrCalibrationV300・Branch・ZeroRegression・Apex / Regression Gate)"]
     ai["ve-ai (Whisper / Gemini / Claude / TTS / Keyring)"]
     audio["ve-audio (AudioGraph / Dolby Atmos ADM BWF・Binaural HRTF / 8-Band FFT EQ / Phase Vocoder / 修復)"]
     media["ve-media (FFmpeg CLI / HW Decode / HDR10 / RTMP・SRT / Symphonia)"]
     plugin["ve-plugin-api (公開 Plugin API + Pure-Rust WASM 1.0 VM v2: FX/AudioDSP/Transition/UI/SemVer/SHA-256)"]
-    core["ve-core (RationalTime / Project / Arc Undo / FastBin / v12〜v29 Keyer・Continuity・DAW・WebRTC)"]
+    core["ve-core (RationalTime / Project / Arc Undo / FastBin / v12〜v30 Apex HDR・Branch・Regression・140/140)"]
 
     app --> mcp
     app --> render
@@ -42,7 +42,7 @@ flowchart TD
     plugin --> core
 ```
 
-### 大規模モジュールの責務分割（v10.0〜v29.0）
+### 大規模モジュールの責務分割（v10.0〜v30.0）
 * `crates/core/src/command/` — `mod.rs`（`EditCommand` / `Arc<Project>` 共有 `CommandBus`）・`apply.rs`（決定論コマンド適用器）・`tests.rs`
 * `crates/core/src/perf_engine.rs` — ゼロコピー GPU DAG プランナー・適応解像度 EMA＆スマート事前レンダリング・FastBin SHA-256 スナップショット＆メモリ監査・プロファイラ統計＆自動ボトルネック診断
 * `crates/core/src/v120_studio.rs` — ST 2084 PQ/HLG HDR＆Dolby Vision XML・Power Window/6×6 Color Warper/Kodak 2383 フィルムプリント・RBJ 8-Band EQ/Phase Vocoder/AAF マニフェスト・日本語縦書きルビ/JIS 禁則/幾何学リピーター
@@ -63,11 +63,12 @@ flowchart TD
 * `crates/core/src/v270_lens_mastering_lipsync_chapters.rs` — Brown-Conrady レンズ歪み補正＆アナモルフィック光学キャリブレーション（Newton-Raphson 逆歪み＋9×9 サブピクセル検証）・3 バンド Linkwitz-Riley マスタリングコンプ＆4x True-Peak リミッタ (ITU-R BS.1770-4)・JA/EN 自動リップシンク音素タイムライン＆Viseme 共調音平滑化・4 形式（YouTube / WebVTT / FFMETADATA1 / Podcast JSON v1.2）インタラクティブ動画チャプターオーサリング
 * `crates/core/src/v280_denoise_projection_speech_imf.rs` — 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン（2D ラプラシアン MAD ノイズ推定）・3D カメラプロジェクション＆マットペインティング多層パララックス合成・対話スペクトルノイズ除去＆5〜9kHz デエッサー／デリバーブ・SMPTE ST 2067-2 Supplemental IMP（CPL/ASSETMAP/PKL XML + SHA-256 差分パッケージ）
 * `crates/core/src/v290_keyer_continuity_daw_webrtc.rs` — プロ・クロマキーヤー（Green/Blue/Custom 色差マット・Black/White クリップ・補色スピル抑制＆エッジデコンタミネーション）・AI ショット連続性チェッカー（180 度ルール・視線・衣装・照明色温度監査）・タイムコード同期 DAW 交換（REAPER `.rpp` ＆ 拡張 AAF-XML 生成・往復検証）・低遅延 WebRTC / WHIP リモート試写ルーム（RFC 8829 SDP Offer・DTLS SHA-256 フィンガープリント）
+* `crates/core/src/v300_hdr_branch_regression_apex.rs` — ハードウェア HDR キャリブレーション＆3D LUT 厳密 CIEDE2000 ΔE2000 検証・クラッシュレス WAL 分散キャッシュ＆Git-like SHA-256 DAG ブランチタイムライン・全 28 WGSL ＆ 184 MCP パフォーマンス回帰自動ゲート（Zero-Regression Harness）・Studio OS v30.0 Apex 140/140 完全認定スイート
 * `crates/plugin-api/src/ecosystem_v2.rs` — 宣言的インスペクタ UI スキーマ・サンドボックス WASM 1.0 音声 DSP / トランジション / ジェネレータ ABI・SemVer 依存解決＆SHA-256 署名オフラインパッケージ管理
 * `crates/audio/src/pro_daw.rs` / `crates/audio/src/atmos_mixer.rs` — Pure-Rust Radix-2 FFT/IFFT・8-Band パラメトリック EQ・STFT Phase Vocoder・STEM WAV＋AAF・Dolby Atmos 7.1.4/5.1.2/5.1 VBAP＋最大 16 移動 3D オブジェクト＆バイノーラル HRTF モニタ
-* `crates/render/src/graph/` / `crates/render/src/v280_render.rs` / `crates/render/src/v290_render.rs` — `RenderGraph` コア合成＆並列バッチ描画・v28.0 時間軸デノイズ/3D 投影/対話修復/IMP・**v29.0 第 27 WGSL シェーダー `PRO_CHROMA_KEYER_V290_WGSL`・プロクロマキーヤー・連続性/DAW/WebRTC HUD**
+* `crates/render/src/graph/` / `crates/render/src/v290_render.rs` / `crates/render/src/v300_render.rs` — `RenderGraph` コア合成＆並列バッチ描画・v29.0 プロクロマキーヤー/連続性/DAW/WebRTC・**v30.0 第 28 WGSL シェーダー `HDR_DELTAE2000_V300_WGSL`・HDR キャリブレーション・ブランチ/Zero-Regression/Apex 認定 HUD**
 * `crates/app/src/timeline/` — `mod.rs`（タイムライン描画＆操作）・`actions.rs`（ミニマップ・分割・コピペ・ジャンプカット・ビート検出・ヘルパー）・`tests.rs`
-* `crates/mcp/src/tools/` — **29 ドメイン別サブモジュール**（`edit_nle`〜`v280_denoise_projection_speech_imf` / **`v290_keyer_continuity_daw_webrtc`**）
+* `crates/mcp/src/tools/` — **30 ドメイン別サブモジュール**（`edit_nle`〜`v290_keyer_continuity_daw_webrtc` / **`v300_hdr_branch_regression_apex`**）
 
 ## 2. 時間表現（有理数タイムベース）
 * `ve_core::RationalTime` は `TICKS_PER_SECOND = 705_600_000`（Flicks）を採用しています。
