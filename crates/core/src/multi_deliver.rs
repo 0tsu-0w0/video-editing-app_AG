@@ -290,6 +290,10 @@ pub fn build_reformatted_scene_command(
         lto_ltfs_vault: src.lto_ltfs_vault.clone(),
         wgsl_bench_suite: src.wgsl_bench_suite.clone(),
         studio_os_v26_certified: src.studio_os_v26_certified.clone(),
+        lens_distortion: src.lens_distortion.clone(),
+        mastering_dynamics: src.mastering_dynamics.clone(),
+        auto_lipsync: src.auto_lipsync.clone(),
+        interactive_chapters: src.interactive_chapters.clone(),
         layers: new_layers,
     };
 

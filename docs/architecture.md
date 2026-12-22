@@ -1,4 +1,4 @@
-# アーキテクチャ設計書 (`video-editing-app_AG` — v26.0.0 Ultra)
+# アーキテクチャ設計書 (`video-editing-app_AG` — v27.0.0 Ultra)
 
 ## 1. ワークスペース依存関係（8 クレート・Pure Rust・ゼロ `unsafe`）
 
@@ -6,14 +6,14 @@
 
 ```mermaid
 flowchart TD
-    app["ve-app (eframe / egui_dock / Tri-Workspace + 6 Studio Hubs + v26.0 Playout/LTFS/Bench24/Certified)"]
-    mcp["ve-mcp (内蔵 MCP: Streamable HTTP / 26 ドメイン・全 168 ツール)"]
-    render["ve-render (wgpu / Linear f16 / 24 WGSL Compute / PlayoutSCTE35・LTFS・Bench24・Certified / Regression Gate)"]
+    app["ve-app (eframe / egui_dock / Tri-Workspace + 2-Col 6 Studio Hubs + v27.0 Lens/Mastering/LipSync/Chapters)"]
+    mcp["ve-mcp (内蔵 MCP: Streamable HTTP / 27 ドメイン・全 172 ツール)"]
+    render["ve-render (wgpu / Linear f16 / 25 WGSL Compute / LensDistortionV270・Mastering・LipSync・Chapters / Regression Gate)"]
     ai["ve-ai (Whisper / Gemini / Claude / TTS / Keyring)"]
     audio["ve-audio (AudioGraph / Dolby Atmos ADM BWF・Binaural HRTF / 8-Band FFT EQ / Phase Vocoder / 修復)"]
     media["ve-media (FFmpeg CLI / HW Decode / HDR10 / RTMP・SRT / Symphonia)"]
     plugin["ve-plugin-api (公開 Plugin API + Pure-Rust WASM 1.0 VM v2: FX/AudioDSP/Transition/UI/SemVer/SHA-256)"]
-    core["ve-core (RationalTime / Project / Arc Undo / FastBin / v12〜v26 Playout・LTFS・Bench24・Certified)"]
+    core["ve-core (RationalTime / Project / Arc Undo / FastBin / v12〜v27 Lens・Mastering・LipSync・Chapters)"]
 
     app --> mcp
     app --> render
@@ -42,7 +42,7 @@ flowchart TD
     plugin --> core
 ```
 
-### 大規模モジュールの責務分割（v10.0〜v26.0）
+### 大規模モジュールの責務分割（v10.0〜v27.0）
 * `crates/core/src/command/` — `mod.rs`（`EditCommand` / `Arc<Project>` 共有 `CommandBus`）・`apply.rs`（決定論コマンド適用器）・`tests.rs`
 * `crates/core/src/perf_engine.rs` — ゼロコピー GPU DAG プランナー・適応解像度 EMA＆スマート事前レンダリング・FastBin SHA-256 スナップショット＆メモリ監査・プロファイラ統計＆自動ボトルネック診断
 * `crates/core/src/v120_studio.rs` — ST 2084 PQ/HLG HDR＆Dolby Vision XML・Power Window/6×6 Color Warper/Kodak 2383 フィルムプリント・RBJ 8-Band EQ/Phase Vocoder/AAF マニフェスト・日本語縦書きルビ/JIS 禁則/幾何学リピーター
@@ -60,11 +60,12 @@ flowchart TD
 * `crates/core/src/v240_interchange_multiview_typo_ttml.rs` — Pure-Rust Alembic / FBX 7.4 ASCII カメラ・メッシュ往復相互運用・4/9/16 分割マルチビュー監視ウォール（赤 PGM / 緑 PVW タリー・VU・UMD）・2D/3D タイポグラフィ物理（重力/ばね/流体溶解/螺旋モーフ）・放送規格サブタイトル EBU-TT-D / W3C IMSC 1.1 / TTML2（ルビ＆縦書き往復）
 * `crates/core/src/v250_finishing_shutter_surface_localize.rs` — ColorChecker 24 パッチ最小二乗 3×3 CCM＋`.cube` 3D LUT・CMOS ローリングシャッター＆レンズブリージング補正ワープ場・MIDI 2.0 UMP (32-bit) / Mackie HUI (14-bit) / EuCon モーターフェーダー制御・マルチリージョン自動ローカライズ（吹替尺合わせテンポ比＋字幕＋タイトル一括マニフェスト）
 * `crates/core/src/v260_playout_lto_bench_certified.rs` — 24/7 無停止オートメーション・プレイアウト（ANSI/SCTE-35 バイナリセクション＋MPEG-2 CRC-32・フェイルセーフ緊急スレート）・LTO/LTFS コールドアーカイブ Vault 2.0（512B USTAR TAR＋LTFS Index v2.5 XML＋冗長パリティ）・全 24 WGSL 統合マイクロベンチマーク・Studio OS v26.0 Ultra 完全認定スイート（124/124）
+* `crates/core/src/v270_lens_mastering_lipsync_chapters.rs` — Brown-Conrady レンズ歪み補正＆アナモルフィック光学キャリブレーション（Newton-Raphson 逆歪み＋9×9 サブピクセル検証）・3 バンド Linkwitz-Riley マスタリングコンプ＆4x True-Peak リミッタ (ITU-R BS.1770-4)・JA/EN 自動リップシンク音素タイムライン＆Viseme 共調音平滑化・4 形式（YouTube / WebVTT / FFMETADATA1 / Podcast JSON v1.2）インタラクティブ動画チャプターオーサリング
 * `crates/plugin-api/src/ecosystem_v2.rs` — 宣言的インスペクタ UI スキーマ・サンドボックス WASM 1.0 音声 DSP / トランジション / ジェネレータ ABI・SemVer 依存解決＆SHA-256 署名オフラインパッケージ管理
 * `crates/audio/src/pro_daw.rs` / `crates/audio/src/atmos_mixer.rs` — Pure-Rust Radix-2 FFT/IFFT・8-Band パラメトリック EQ・STFT Phase Vocoder・STEM WAV＋AAF・Dolby Atmos 7.1.4/5.1.2/5.1 VBAP＋最大 16 移動 3D オブジェクト＆バイノーラル HRTF モニタ
-* `crates/render/src/graph/` / `crates/render/src/v250_render.rs` / `crates/render/src/v260_render.rs` — `RenderGraph` コア合成＆並列バッチ描画・v25.0 ColorChecker CCM/RollingShutter/Surface/Localize・**v26.0 第 24 WGSL シェーダー `PLAYOUT_SCTE35_V260_WGSL`・24/7 SCTE-35 プレイアウト・LTFS Vault/ベンチ/認定シール HUD**
+* `crates/render/src/graph/` / `crates/render/src/v260_render.rs` / `crates/render/src/v270_render.rs` — `RenderGraph` コア合成＆並列バッチ描画・v26.0 SCTE-35 プレイアウト/LTFS/ベンチ/認定・**v27.0 第 25 WGSL シェーダー `LENS_DISTORTION_V270_WGSL`・レンズ歪み/色収差・マスタリング/Viseme/チャプター HUD**
 * `crates/app/src/timeline/` — `mod.rs`（タイムライン描画＆操作）・`actions.rs`（ミニマップ・分割・コピペ・ジャンプカット・ビート検出・ヘルパー）・`tests.rs`
-* `crates/mcp/src/tools/` — **26 ドメイン別サブモジュール**（`edit_nle`〜`v250_finishing_shutter_surface_localize` / **`v260_playout_lto_bench_certified`**）
+* `crates/mcp/src/tools/` — **27 ドメイン別サブモジュール**（`edit_nle`〜`v260_playout_lto_bench_certified` / **`v270_lens_mastering_lipsync_chapters`**）
 
 ## 2. 時間表現（有理数タイムベース）
 * `ve_core::RationalTime` は `TICKS_PER_SECOND = 705_600_000`（Flicks）を採用しています。

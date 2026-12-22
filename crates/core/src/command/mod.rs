@@ -791,6 +791,22 @@ pub enum EditCommand {
         studio_os_v26_certified:
             crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig,
     },
+    /// v27.0 #125: アクティブシーンのレンズ歪み補正＆アナモルフィック光学設定を更新する
+    SetLensDistortion {
+        lens_distortion: crate::v270_lens_mastering_lipsync_chapters::LensDistortionConfig,
+    },
+    /// v27.0 #126: アクティブシーンのマルチバンド・マスタリング＆True-Peak リミッタ設定を更新する
+    SetMasteringDynamics {
+        mastering_dynamics: crate::v270_lens_mastering_lipsync_chapters::MasteringDynamicsConfig,
+    },
+    /// v27.0 #127: アクティブシーンの自動リップシンク音素タイムライン設定を更新する
+    SetAutoLipSync {
+        auto_lipsync: crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig,
+    },
+    /// v27.0 #128: アクティブシーンのインタラクティブ動画チャプター設定を更新する
+    SetInteractiveChapters {
+        interactive_chapters: crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -959,6 +975,10 @@ impl EditCommand {
             Self::SetLtoLtfsVault { .. } => "set_lto_ltfs_vault",
             Self::SetWgslBenchSuite { .. } => "set_wgsl_bench_suite",
             Self::SetStudioOsV26Certified { .. } => "set_studio_os_v26_certified",
+            Self::SetLensDistortion { .. } => "set_lens_distortion",
+            Self::SetMasteringDynamics { .. } => "set_mastering_dynamics",
+            Self::SetAutoLipSync { .. } => "set_auto_lipsync",
+            Self::SetInteractiveChapters { .. } => "set_interactive_chapters",
             Self::Batch { .. } => "batch_execute",
         }
     }

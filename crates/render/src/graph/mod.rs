@@ -1592,6 +1592,74 @@ impl RenderGraph {
             }
         }
 
+        // v27.0 #125: Brown-Conrady レンズ歪み補正＆アナモルフィック・色収差補正（第 25 WGSL）
+        if depth == 0 && scene.lens_distortion.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v270_render::apply_lens_distortion_v270_pass(
+                &mut canvas,
+                &scene.lens_distortion,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "LensDistortionV270".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v27.0 #126: マルチバンド・マスタリングコンプ＆True-Peak リミッタ HUD
+        if depth == 0 && scene.mastering_dynamics.enabled && scene.mastering_dynamics.show_meter_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v270_render::apply_mastering_dynamics_hud_pass(
+                &mut canvas,
+                &scene.mastering_dynamics,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "MasteringDynamicsHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v27.0 #127: 自動リップシンク音素＆Viseme オーバーレイ HUD
+        if depth == 0 && scene.auto_lipsync.enabled && scene.auto_lipsync.show_viseme_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v270_render::apply_auto_lipsync_viseme_hud_pass(
+                &mut canvas,
+                scene,
+                &scene.auto_lipsync,
+                time,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "AutoLipSyncVisemeHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v27.0 #128: インタラクティブ動画チャプター進行バー HUD
+        if depth == 0
+            && scene.interactive_chapters.enabled
+            && scene.interactive_chapters.show_chapter_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v270_render::apply_interactive_chapter_hud_pass(
+                &mut canvas,
+                scene,
+                &scene.interactive_chapters,
+                time,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "InteractiveChapterHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

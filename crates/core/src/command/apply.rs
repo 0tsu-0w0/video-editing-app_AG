@@ -357,6 +357,14 @@ pub(super) fn apply_command(
                     crate::v260_playout_lto_bench_certified::WgslBenchmarkSuiteConfig::default(),
                 studio_os_v26_certified:
                     crate::v260_playout_lto_bench_certified::StudioOsV26CertifiedConfig::default(),
+                lens_distortion:
+                    crate::v270_lens_mastering_lipsync_chapters::LensDistortionConfig::default(),
+                mastering_dynamics:
+                    crate::v270_lens_mastering_lipsync_chapters::MasteringDynamicsConfig::default(),
+                auto_lipsync:
+                    crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig::default(),
+                interactive_chapters:
+                    crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2211,6 +2219,36 @@ pub(super) fn apply_command(
             let mut next = studio_os_v26_certified.clone();
             next.sanitize();
             scene.studio_os_v26_certified = next;
+            Ok(())
+        }
+        EditCommand::SetLensDistortion { lens_distortion } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.lens_distortion = lens_distortion.sanitized();
+            Ok(())
+        }
+        EditCommand::SetMasteringDynamics { mastering_dynamics } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.mastering_dynamics = mastering_dynamics.sanitized();
+            Ok(())
+        }
+        EditCommand::SetAutoLipSync { auto_lipsync } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.auto_lipsync = auto_lipsync.sanitized();
+            Ok(())
+        }
+        EditCommand::SetInteractiveChapters {
+            interactive_chapters,
+        } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.interactive_chapters = interactive_chapters.sanitized();
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

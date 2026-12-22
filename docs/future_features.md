@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
-> 更新日: 2026-12-08  
-> **🎉 v0.1〜v26.0 ロードマップ全 124/124 項目（100%）完全達成！（全 168 MCP ツール / 26 ドメイン・全 24 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v26.0「Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite」（#121〜#124）— 24/7 無停止 SCTE-35 プレイアウト（第 24 本目 WGSL `PLAYOUT_SCTE35_V260_WGSL`）・LTO/LTFS コールドアーカイブ Vault 2.0・全 24 WGSL 統合マイクロベンチマーク・Studio OS v26.0 Ultra 完全認定スイート** を実装しました！
+> 更新日: 2026-12-15  
+> **🚀 ロードマップ v27.0〜v30.0（全 140 項目）へ拡張 ＆ v27.0（#125〜#128）完了（累計 128/140 項目・全 172 MCP ツール / 27 ドメイン・全 25 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v27.0「Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters」（#125〜#128）— Brown-Conrady レンズ歪み＆アナモルフィック光学（第 25 本目 WGSL `LENS_DISTORTION_V270_WGSL`）・3 バンドマスタリング＆4x True-Peak リミッタ (ITU-R BS.1770-4)・JA/EN 自動リップシンク音素＆Viseme・4 形式インタラクティブ動画チャプターオーサリング** を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -37,8 +37,12 @@ flowchart LR
   V240["✅ v24.0 Pro Interchange 2.0 & Multi-View Wall\nAlembic/FBX往復・4/9/16マルチビュー(22 WGSL)\nタイポ物理・EBU-TT-D/TTML/IMSC1.1字幕(160 MCP)"]
   V250["✅ v25.0 Autonomous Finishing & Control Surface 3.0\nColorChecker自動カラーマッチ(23 WGSL)・ローリングシャッター補正\nMIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ(164 MCP)"]
   V260["✅ v26.0 Studio OS Ultra & Benchmark Certified\n24/7 SCTE-35プレイアウト(24 WGSL)・LTO/LTFSパリティ\n24 WGSLマイクロベンチ＆168 MCP完全認定(124/124)"]
+  V270["✅ v27.0 Finishing VFX, Mastering & Chapters\nレンズ歪み/アナモルフィック(25 WGSL)・3バンドTrue-Peak\n自動リップシンクViseme・4形式チャプター(172 MCP)"]
+  V280["🗓 v28.0 Cinema Denoise, Projection & Speech\n時間軸デノイズ(26 WGSL)・3Dカメラプロジェクション\n対話ノイズ除去・IMF差分パッケージ(176 MCP)"]
+  V290["🗓 v29.0 Pro Keyer, Continuity & WebRTC\nスピル抑制Pro Keyer(27 WGSL)・ショット連続性監査\nReaper/AAF連携・WebRTC試写ルーム(180 MCP)"]
+  V300["🗓 v30.0 Studio OS Apex Edition\nHDR Delta-E 2000検証(28 WGSL)・ブランチタイムライン\n回帰自動ゲート＆140/140完全認定(184 MCP)"]
 
-  V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220 --> V230 --> V240 --> V250 --> V260
+  V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220 --> V230 --> V240 --> V250 --> V260 --> V270 --> V280 --> V290 --> V300
 ```
 
 | バージョン | テーマ | 含まれる項目 | ステータス |
@@ -77,6 +81,11 @@ flowchart LR
 | **v24.0** | Pro Interchange 2.0, Motion Design Physics & Live Multi-View Wall（Alembic/FBX ASCII 往復・4/9/16 マルチビュー＆22 WGSL・タイポグラフィ物理・EBU-TT-D/TTML/IMSC1.1 字幕＆160 MCP） | **#113〜#116** | ✅ 完了 |
 | **v25.0** | Autonomous Finishing, Shot Matching AI & Hardware Control Surface 3.0（ColorChecker 24 パッチ自動カラーマッチ＆23 WGSL・ローリングシャッター＆ブリージング補正・MIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ＆164 MCP） | **#117〜#120** | ✅ 完了 |
 | **v26.0** | Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite（24/7 SCTE-35 プレイアウト＆24 WGSL・LTO/LTFS パリティ管理・24 WGSL マイクロベンチ＆168 MCP 完全認定・124/124 完全達成） | **#121〜#124** | ✅ 完了 |
+| **v26.1 / v26.1.1** | UI/UX 全面刷新 ＆ 実機試運転パッチ（OS CJK フォント自動登録・2 カラム Master-Detail Hub・日英 i18n・スリムヘッダー/ステータスバー・`Ctrl+S`/キーマップ完全連動・起動フレーム＆CJK ギズモ枠最適化） | UI/UX Overhaul | ✅ 完了 |
+| **v27.0** | Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters（Brown-Conrady レンズ歪み＆アナモルフィック＆25 WGSL・3 バンドマスタリング＆4x True-Peak リミッタ・JA/EN 自動リップシンク音素＆Viseme・4 形式チャプター一括オーサリング＆172 MCP） | **#125〜#128** | ✅ 完了 |
+| **v28.0** | Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（時間軸 NLM/ウェーブレットデノイズ＆26 WGSL・3D カメラプロジェクション＆マット合成・対話スペクトル除去/デエッサー・IMF 差分パッケージ＆176 MCP） | **#129〜#132** | 🗓 計画中 |
+| **v29.0** | Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（スピル抑制＆エッジデコンタミ Pro Keyer＆27 WGSL・180 度ルール＆衣装連続性監査 AI・Reaper `.rpp`/AAF 拡張交換・低遅延 WebRTC/WHIP リモート試写＆180 MCP） | **#133〜#136** | 🗓 計画中 |
+| **v30.0** | Studio OS v30.0 Apex Edition（HDR キャリブレーション＆Delta-E 2000 3D LUT 検証＆28 WGSL・Git-like ブランチタイムライン＆分散キャッシュ・全 28 WGSL/184 MCP 回帰ゲート・140/140 Apex 完全認定） | **#137〜#140** | 🗓 計画中 |
 
 ---
 
@@ -856,6 +865,50 @@ flowchart LR
 - **実装内容**:
   - `ve-core` / `ve-render`: `StudioOsV26CertifiedConfig` / `CertificationChecklistItem` / `StudioOsV26CertificationReport`（`Scene::studio_os_v26_certified` / `EditCommand::SetStudioOsV26Certified`）、最終自己認定証明書発行 `evaluate_studio_os_v26_certification`、およびゴールド認定シール HUD パス `apply_studio_os_v26_certified_hud_pass` を `RenderGraph` へ統合。
   - `ve-app` / `ve-mcp`: Deliver Hub 内「🏆 Studio OS v26.0 Ultra 完全認定スイート (#124)」タブ、MCP `certify_studio_os_v26_complete` ツール（第 26 ドメイン `v260_playout_lto_bench_certified`・**全 168 MCP ツール / 26 ドメイン**・**124/124 完全達成**）、およびゴールデン視覚回帰テスト `golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified`。
+
+---
+
+## ✅ v27.0（実装済み）：Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters（#125〜#128）
+
+### 125. ~~Brown-Conrady レンズ歪み補正＆アナモルフィック・ブリージング光学キャリブレーション（第 25 WGSL）~~ ✅ 実装済み（v27.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `LensDistortionConfig` / `AnamorphicDesqueeze`（1.0x〜2.0x）/ `LensCalibrationPreset`（`Scene::lens_distortion` / `EditCommand::SetLensDistortion`）、Brown-Conrady 放射/接線歪み＋Newton-Raphson 逆歪み（Redistort）＋9×9 サブピクセル往復検証 `evaluate_lens_calibration_roundtrip`、**第 25 本目の組み込み WGSL Compute シェーダー `LENS_DISTORTION_V270_WGSL`**、および R/B 色収差＆キャリブレーション格子パス `apply_lens_distortion_v270_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🔭 レンズ歪み補正＆アナモルフィック光学 (#125)」タブ、MCP `configure_lens_distortion_anamorphic` ツール。
+
+### 126. ~~プロ・マスタリング 3 バンドコンプ＆4x True-Peak ブリックウォールリミッタ (ITU-R BS.1770-4)~~ ✅ 実装済み（v27.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `MasteringDynamicsConfig` / `MasteringTargetStandard`（EBU R128 / YouTube / Cinema / Podcast / Club）/ `MultibandBandSpec`（`Scene::mastering_dynamics` / `EditCommand::SetMasteringDynamics`）、Linkwitz-Riley 3 バンド分割＋4x Catmull-Rom 補間 True-Peak 検出＆ブリックウォールリミッタ `process_multiband_and_true_peak_limiter`、および GR＆dBTP メーター HUD パス `apply_mastering_dynamics_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🎚 プロ・マスタリング 3 バンドコンプ＆True-Peak リミッタ (#126)」タブ、MCP `analyze_multiband_mastering_limiter` ツール。
+
+### 127. ~~JA/EN 自動リップシンク音素タイムライン＆Viseme キーフレーム焼き込み~~ ✅ 実装済み（v27.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `AutoLipSyncConfig` / `VisemeKind`（7 クラス SIL/AA/IY/UW/EH/OW/MBP）/ `LipSyncLanguage`（`Scene::auto_lipsync` / `EditCommand::SetAutoLipSync`）、日本語かな/漢字/英語テキストからの決定論音素アライメント＆共調音平滑化 `extract_viseme_timeline_from_scene`、および口形ライブ HUD パス `apply_auto_lipsync_viseme_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: AI & Collab Hub 内「👄 自動リップシンク音素タイムライン＆Viseme (#127)」タブ、MCP `generate_auto_lipsync_viseme_timeline` ツール。
+
+### 128. ~~インタラクティブ動画チャプター一括オーサリング (YouTube / WebVTT / FFMETADATA1 / Podcast JSON v1.2)~~ ✅ 実装済み（v27.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `InteractiveChapterConfig` / `ChapterExportFormat`（`Scene::interactive_chapters` / `EditCommand::SetInteractiveChapters`）、タイムラインマーカーからの 4 フォーマット一括出力＆WebVTT パーサー往復検証 `author_interactive_chapters` / `parse_webvtt_chapters`、および進行バー HUD パス `apply_interactive_chapter_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「📑 インタラクティブ動画チャプター一括オーサリング (#128)」タブ、MCP `author_interactive_video_chapters` ツール（第 27 ドメイン `v270_lens_mastering_lipsync_chapters`・**全 172 MCP ツール / 27 ドメイン**・**全 25 本 WGSL**）、およびゴールデン視覚回帰テスト `golden_v270_lens_mastering_lipsync_and_interactive_chapters`。
+
+---
+
+## 🗓 v28.0（計画中）：Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（#129〜#132）
+- **#129**: 時間軸デノイズ＆フィルムデグレインフィルタ（Temporal NLM / Wavelet Denoiser & 第 26 WGSL）
+- **#130**: 3D カメラプロジェクション＆マットペインティング・パララックス合成
+- **#131**: 対話・ナレーション自動ノイズ除去＆デエッサー／デリバーブ（Spectral Speech Enhancer）
+- **#132**: マルチフォーマット納品プリセット＆IMF/CPL 差分パッケージング（Supplemental IMP）
+
+## 🗓 v29.0（計画中）：Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（#133〜#136）
+- **#133**: リアルタイム・グリーンスクリーン・スピル抑制＆エッジデコンタミネーション（第 27 WGSL Pro Keyer）
+- **#134**: AI ショット連続性チェッカー＆180 度ルール・視線・衣装コンティニュイティ監査
+- **#135**: タイムコード同期マルチトラック MIDI / DAW 連携（Reaper `.rpp` / AAF 拡張交換）
+- **#136**: 低遅延 WebRTC / WHIP ライブプレビュー＆リモートクライアント試写ルーム
+
+## 🗓 v30.0（計画中）：Studio OS v30.0 Apex Edition（#137〜#140）
+- **#137**: ハードウェア HDR キャリブレーション＆3D LUT 検証レポート（第 28 WGSL Delta-E 2000 Verifier）
+- **#138**: クラッシュレス分散キャッシュ＆プロジェクトスナップショット Git-like ブランチタイムライン
+- **#139**: 全 28 WGSL ＆ 184 MCP ツール・パフォーマンス回帰自動ゲート（Zero-Regression Harness）
+- **#140**: Studio OS v30.0 Apex 完全認定スイート（140/140 項目・全 28 WGSL・全 184 MCP ツール）
 
 ---
 
