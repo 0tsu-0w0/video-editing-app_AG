@@ -444,6 +444,10 @@ pub fn build_shorts_clip_scene_command(
         speech_enhancer: crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig::default(),
         supplemental_imf: crate::v280_denoise_projection_speech_imf::SupplementalImfConfig::default(
         ),
+        pro_chroma_keyer: crate::v290_keyer_continuity_daw_webrtc::ProChromaKeyerConfig::default(),
+        shot_continuity: crate::v290_keyer_continuity_daw_webrtc::ShotContinuityConfig::default(),
+        daw_interchange: crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig::default(),
+        webrtc_review: crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig::default(),
         layers: new_layers,
     };
 

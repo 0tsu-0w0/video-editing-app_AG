@@ -28,6 +28,7 @@
 //! - `v260_playout_lto_bench_certified`: 24/7 SCTE-35 プレイアウト・LTO/LTFS Vault・全 24 WGSL ベンチ・Studio OS v26.0 完全認定
 //! - `v270_lens_mastering_lipsync_chapters`: レンズ歪み＆アナモルフィック（25th WGSL）・3バンドマスタリング＆True-Peak・自動リップシンク Viseme・インタラクティブチャプター
 //! - `v280_denoise_projection_speech_imf`: 時間軸デノイズ（26th WGSL）・3D カメラプロジェクション・対話修復デエッサー／デリバーブ・Supplemental IMP
+//! - `v290_keyer_continuity_daw_webrtc`: プロ・クロマキーヤー（27th WGSL）・AI ショット連続性監査・Reaper/AAF DAW 交換・WebRTC/WHIP リモート試写
 
 mod ai_collab;
 mod audio_voice;
@@ -53,6 +54,7 @@ mod v250_finishing_shutter_surface_localize;
 mod v260_playout_lto_bench_certified;
 mod v270_lens_mastering_lipsync_chapters;
 mod v280_denoise_projection_speech_imf;
+mod v290_keyer_continuity_daw_webrtc;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -301,6 +303,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v280_denoise_projection_speech_imf::DOMAIN_LABEL,
             v280_denoise_projection_speech_imf::definitions(),
         ),
+        (
+            v290_keyer_continuity_daw_webrtc::DOMAIN_ID,
+            v290_keyer_continuity_daw_webrtc::DOMAIN_LABEL,
+            v290_keyer_continuity_daw_webrtc::definitions(),
+        ),
     ];
 
     groups
@@ -317,9 +324,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 176 ツール / 28 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 180 ツール / 29 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(176);
+    let mut tools = Vec::with_capacity(180);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -348,6 +355,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v260_playout_lto_bench_certified::definitions());
     tools.extend(v270_lens_mastering_lipsync_chapters::definitions());
     tools.extend(v280_denoise_projection_speech_imf::definitions());
+    tools.extend(v290_keyer_continuity_daw_webrtc::definitions());
     Value::Array(tools)
 }
 
@@ -446,6 +454,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v280_denoise_projection_speech_imf::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v290_keyer_continuity_daw_webrtc::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

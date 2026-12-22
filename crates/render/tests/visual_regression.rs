@@ -979,7 +979,7 @@ fn golden_v110_zero_copy_gpu_graph_adaptive_fastbin_and_profiler_hud() {
 
     // 3. v11.0 ゼロコピー GPU/CPU グラフチェーンベンチマーク（全 16 本 WGSL Naga 検証）
     let stats = ve_render::benchmark_v110_zero_copy_graph(160, 90);
-    assert_eq!(stats.validated_shader_count, 26);
+    assert_eq!(stats.validated_shader_count, 27);
     assert!(stats.all_shaders_valid);
     assert_eq!(stats.intermediate_cpu_readbacks, 0);
 }
@@ -1121,7 +1121,7 @@ fn golden_v120_hdr_color_warper_vertical_ruby_repeater_and_bevel() {
 
     // 全 12 本 WGSL シェーダー Naga 静的検証（v12.0〜v14.0 を含む）
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1238,7 +1238,7 @@ fn golden_v130_skinned_3d_volumetric_voronoi_and_exr_relight() {
 
     // 全 12 本組み込み WGSL シェーダー Naga 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1332,7 +1332,7 @@ fn golden_v140_brand_cvd_wcag_and_wasm_v2() {
 
     // 全 13 本 WGSL Naga 静的検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1382,7 +1382,7 @@ fn golden_v150_gpu_surface_filmstrip_3dgs_and_atmos() {
 
     // GPU Surface Present 決定論出力 & 16 本 WGSL 検証
     let tel = ve_render::benchmark_gpu_surface_present(3840, 2160, &proj.gpu_surface);
-    assert_eq!(tel.validated_wgsl_count, 26);
+    assert_eq!(tel.validated_wgsl_count, 27);
     assert_eq!(tel.dma_bytes_saved_pct, 100.0);
 
     // 並列フィルムストリップ生成
@@ -1481,7 +1481,7 @@ fn golden_v160_inpaint_deep_slam_and_camera_raw() {
 
     // 全 15 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1569,7 +1569,7 @@ fn golden_v170_broadcast_live_caption_mesh_and_color_panel() {
 
     // 全 16 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1651,7 +1651,7 @@ fn golden_v180_director_world_dcp_and_pq_archive() {
 
     // 全 17 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1764,7 +1764,7 @@ fn golden_v190_optical_flow_icvfx_foley_and_zk_provenance() {
 
     // 全 18 本 WGSL 検証
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1879,7 +1879,7 @@ fn golden_v200_relight_4dgs_acoustic_and_qa_autopilot() {
     assert!(ir_rep.rt60_sabine_sec > 0.2);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -1987,7 +1987,7 @@ fn golden_v210_lan_fabric_ar_live_dmx_and_pro_qc_scopes() {
     assert_eq!(dmx_frame.artnet_packet_bytes.len(), 530);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2097,7 +2097,7 @@ fn golden_v220_openusd_bible_vepatch_and_studio_os_complete() {
     );
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2208,7 +2208,7 @@ fn golden_v230_spatial_aces20_stem_mixer_and_film_print_lab() {
     assert_eq!(film_rep.gauge_mm, 35);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2318,7 +2318,7 @@ fn golden_v240_alembic_multiview_typo_physics_and_broadcast_ttml() {
     assert!(sub_rep.roundtrip_exact);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2444,7 +2444,7 @@ fn golden_v250_colorchecker_rolling_surface_and_multiregion() {
     assert!(loc_rep.all_within_natural_stretch);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2545,7 +2545,7 @@ fn golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified() {
     assert!(vault_rep.ustar_headers_valid);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 
     let tuples: Vec<(&str, &str, bool)> = checks
@@ -2553,10 +2553,10 @@ fn golden_v260_playout_scte35_ltfs_wgsl24_and_studio_os_ultra_certified() {
         .map(|c| (c.name, c.milestone, c.valid))
         .collect();
     let bench_rep = ve_core::evaluate_wgsl_pipeline_micro_benchmark(&bench, &tuples);
-    assert_eq!(bench_rep.valid_shaders, 26);
+    assert_eq!(bench_rep.valid_shaders, 27);
     assert!(bench_rep.meets_realtime_budget);
 
-    let cert_rep = ve_core::evaluate_studio_os_v26_certification(&cert, 124, 168, 26, 26);
+    let cert_rep = ve_core::evaluate_studio_os_v26_certification(&cert, 124, 168, 26, 27);
     assert!(cert_rep.certified_ultra_pass);
     assert_eq!(cert_rep.roadmap_completed, "124/124");
 }
@@ -2698,7 +2698,7 @@ fn golden_v270_lens_mastering_lipsync_and_interactive_chapters() {
     assert!(crep.webvtt_roundtrip_ok);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }
 
@@ -2827,6 +2827,162 @@ fn golden_v280_denoise_projection_speech_and_supplemental_imf() {
     assert!(irep.bandwidth_saved_pct > 90.0);
 
     let checks = ve_render::validate_all_builtin_wgsl_shaders();
-    assert_eq!(checks.len(), 26);
+    assert_eq!(checks.len(), 27);
+    assert!(checks.iter().all(|c| c.valid));
+}
+
+#[test]
+fn golden_v290_keyer_continuity_daw_and_webrtc() {
+    use ve_core::{
+        ChromaScreenColor, CommandBus, CommandSource, DawExchangeFormat, DawInterchangeConfig,
+        EditCommand, ItemKind, ProChromaKeyerConfig, ProKeyerViewMode, Project, ProjectSettings,
+        RationalTime, RgbaColor, ShapeKind, ShotContinuityConfig, TimelineItem, TimelineMarker,
+        Transform2D, WebRtcReviewConfig, WebRtcVideoCodec,
+    };
+
+    let mut project = Project::new("V290Golden", ProjectSettings::default());
+    let mut bus = CommandBus::default();
+    let scene_id = project.scenes[0].id;
+    project.scenes[0].width = 160;
+    project.scenes[0].height = 96;
+
+    // 緑背景 + 肌色前景
+    let mut green_bg = TimelineItem::new(
+        "GreenScreen",
+        RationalTime::ZERO,
+        RationalTime::from_seconds(4.0),
+        ItemKind::Shape {
+            shape: ShapeKind::Rectangle,
+            width: 160.0,
+            height: 96.0,
+            color: RgbaColor {
+                r: 0.05,
+                g: 0.86,
+                b: 0.12,
+                a: 1.0,
+            },
+        },
+    );
+    green_bg.transform = Transform2D::default();
+    let mut fg_subject = TimelineItem::new(
+        "Subject",
+        RationalTime::ZERO,
+        RationalTime::from_seconds(4.0),
+        ItemKind::Shape {
+            shape: ShapeKind::Rectangle,
+            width: 64.0,
+            height: 48.0,
+            color: RgbaColor {
+                r: 0.76,
+                g: 0.54,
+                b: 0.42,
+                a: 1.0,
+            },
+        },
+    );
+    fg_subject.transform = Transform2D {
+        x: 48.0,
+        y: 24.0,
+        ..Default::default()
+    };
+    project.scenes[0].layers[0].items.push(green_bg);
+    project.scenes[0].layers[1].items.push(fg_subject);
+    project.scenes[0].markers.push(TimelineMarker::new(
+        RationalTime::from_seconds(1.0),
+        "MixCue1",
+    ));
+
+    let keyer = ProChromaKeyerConfig {
+        enabled: true,
+        screen_color: ChromaScreenColor::GreenScreen,
+        view_mode: ProKeyerViewMode::FinalComposite,
+        spill_suppression: 0.90,
+        edge_decontaminate: 0.70,
+        show_matte_hud: true,
+        ..Default::default()
+    };
+    let cont = ShotContinuityConfig {
+        enabled: true,
+        show_continuity_hud: true,
+        ..Default::default()
+    };
+    let daw = DawInterchangeConfig {
+        enabled: true,
+        format: DawExchangeFormat::Both,
+        project_bpm: 128.0,
+        show_daw_hud: true,
+        ..Default::default()
+    };
+    let rtc = WebRtcReviewConfig {
+        enabled: true,
+        room_id: "golden-room-29".to_string(),
+        codec: WebRtcVideoCodec::H264ConstrainedBaseline,
+        target_latency_ms: 120,
+        show_webrtc_hud: true,
+        ..Default::default()
+    };
+
+    for cmd in [
+        EditCommand::SetProChromaKeyer {
+            pro_chroma_keyer: keyer.clone(),
+        },
+        EditCommand::SetShotContinuity {
+            shot_continuity: cont.clone(),
+        },
+        EditCommand::SetDawInterchange {
+            daw_interchange: daw.clone(),
+        },
+        EditCommand::SetWebRtcReview {
+            webrtc_review: rtc.clone(),
+        },
+    ] {
+        bus.execute(&mut project, cmd, CommandSource::Mcp, None)
+            .expect("v29.0 command must execute");
+    }
+
+    let mut rg = RenderGraph::new();
+    let t = RationalTime::from_seconds(1.5);
+    let (img1, rep1) = rg
+        .render_project_scene_profiled(&project, scene_id, t, 160, 96, false, 1)
+        .expect("v29.0 render pass 1");
+    let (img2, _) = rg
+        .render_project_scene_profiled(&project, scene_id, t, 160, 96, false, 1)
+        .expect("v29.0 render pass 2");
+    assert_eq!(
+        img1.pixels, img2.pixels,
+        "v29.0 render must be bit-for-bit deterministic"
+    );
+    for pass in [
+        "ProChromaKeyerV290",
+        "ShotContinuityHud",
+        "DawInterchangeHud",
+        "WebRtcReviewHud",
+    ] {
+        assert!(
+            rep1.pass_breakdown.iter().any(|p| p.pass_name == pass),
+            "expected {pass} in {:?}",
+            rep1.pass_breakdown
+        );
+    }
+
+    let krep = ve_core::evaluate_pro_chroma_keyer_quality(&keyer);
+    assert!(krep.matte_separation_score > 85.0);
+    assert!(krep.spill_reduction_pct > 75.0);
+
+    let crep = ve_core::audit_shot_continuity(&cont);
+    assert!(crep.passed);
+    assert_eq!(crep.violation_count, 0);
+
+    let drep = ve_core::export_daw_interchange_bundle(&project.scenes[0], &daw);
+    assert!(drep.roundtrip_valid);
+    assert_eq!(drep.track_count, 4);
+    assert_eq!(drep.marker_count, 1);
+
+    let rrep = ve_core::build_whip_sdp_offer(&project.scenes[0], &rtc);
+    assert!(rrep.sdp_valid);
+    assert!(rrep.meets_latency_target);
+
+    let checks = ve_render::validate_all_builtin_wgsl_shaders();
+    assert_eq!(checks.len(), 27);
     assert!(checks.iter().all(|c| c.valid));
 }

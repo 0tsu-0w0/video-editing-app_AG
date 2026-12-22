@@ -1,5 +1,25 @@
 # Changelog
 
+## [29.0.0] - 2026-12-22
+
+**v29.0「Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review」（#133〜#136）** を実装しました（累計 **136/140 項目完了・全 180 MCP ツール / 29 ドメイン・全 27 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。
+
+### #133 リアルタイム・グリーンスクリーン・スピル抑制＆エッジデコンタミネーション（第 27 WGSL）
+* `ve-core` / `ve-render`: `v290_keyer_continuity_daw_webrtc` / `v290_render` — `ProChromaKeyerConfig` / `ChromaScreenColor`（Green / Blue / Custom）/ `ProKeyerViewMode`（FinalComposite / AlphaMatte / SpillMap / StatusOverlay）（`Scene::pro_chroma_keyer` / `EditCommand::SetProChromaKeyer`）、色差マット＆補色スピル抑制＆エッジ色境界デコンタミネーション `evaluate_pro_keyer_pixel` / `evaluate_pro_chroma_keyer_quality`、**第 27 本目の組み込み WGSL Compute シェーダー `PRO_CHROMA_KEYER_V290_WGSL`**（全 27 本 Naga 静的検証済）、および決定論クロマキー＆品質 HUD パス `apply_pro_chroma_keyer_v290_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🟩 プロ・クロマキーヤー＆スピル抑制／エッジデコンタミ (#133)」タブ、MCP `configure_pro_chroma_keyer_despill` ツールを追加
+
+### #134 AI ショット連続性チェッカー＆180 度ルール・視線・衣装コンティニュイティ監査
+* `ve-core` / `ve-render`: `ShotContinuityConfig` / `ContinuityShotEntry` / `EyelineDirection` / `ContinuityViolationKind`（`Scene::shot_continuity` / `EditCommand::SetShotContinuity`）、隣接カット間の 180 度ルール違反・アイライン不一致・衣装タグ変化・照明色温度ジャンプを一括監査する `audit_shot_continuity`、および連続性スコア HUD パス `apply_shot_continuity_hud_pass` を統合
+* `ve-app` / `ve-mcp`: AI & Collab Hub 内「🎬 AI ショット連続性チェッカー＆180度ルール／視線・衣装監査 (#134)」タブ、MCP `audit_shot_continuity_180_rule` ツールを追加
+
+### #135 タイムコード同期マルチトラック MIDI / DAW 連携（Reaper `.rpp` / AAF 拡張交換）
+* `ve-core` / `ve-render`: `DawInterchangeConfig` / `DawExchangeFormat`（Both / ReaperRpp / AafXmlExt）（`Scene::daw_interchange` / `EditCommand::SetDawInterchange`）、タイムラインのトラック・クリップ・マーカー・BPM テンポマップから REAPER `.rpp` ＆ 拡張 AAF-XML を生成しパーサー往復検証する `export_daw_interchange_bundle` / `parse_reaper_rpp_tracks`、および DAW 同期ステータス HUD パス `apply_daw_interchange_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎹 タイムコード同期 DAW / MIDI 交換（Reaper .rpp ＆ 拡張 AAF-XML）(#135)」タブ、MCP `export_daw_reaper_rpp_aaf` ツールを追加
+
+### #136 低遅延 WebRTC / WHIP ライブプレビュー＆リモートクライアント試写ルーム
+* `ve-core` / `ve-render`: `WebRtcReviewConfig` / `WebRtcVideoCodec`（H.264 / AV1 / VP9）（`Scene::webrtc_review` / `EditCommand::SetWebRtcReview`）、RFC 8829 / WHIP 準拠 SDP Offer・DTLS SHA-256 フィンガープリント・ガラス間遅延バジェット検証 `build_whip_sdp_offer` / `verify_whip_sdp_offer`、および LIVE レイテンシ HUD パス `apply_webrtc_review_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📡 低遅延 WebRTC / WHIP ライブプレビュー＆リモート試写ルーム (#136)」タブ、MCP `create_webrtc_whip_review_room` ツール（第 29 ドメイン `v290_keyer_continuity_daw_webrtc`・**全 180 MCP ツール / 29 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v290_keyer_continuity_daw_and_webrtc` を追加
+
 ## [28.0.0] - 2026-12-22
 
 **v28.0「Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF」（#129〜#132）** を実装しました（累計 **132/140 項目完了・全 176 MCP ツール / 28 ドメイン・全 26 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。

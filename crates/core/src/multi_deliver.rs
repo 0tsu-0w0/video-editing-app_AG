@@ -298,6 +298,10 @@ pub fn build_reformatted_scene_command(
         camera_projection: src.camera_projection.clone(),
         speech_enhancer: src.speech_enhancer.clone(),
         supplemental_imf: src.supplemental_imf.clone(),
+        pro_chroma_keyer: src.pro_chroma_keyer.clone(),
+        shot_continuity: src.shot_continuity.clone(),
+        daw_interchange: src.daw_interchange.clone(),
+        webrtc_review: src.webrtc_review.clone(),
         layers: new_layers,
     };
 

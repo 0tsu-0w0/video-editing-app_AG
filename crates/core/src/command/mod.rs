@@ -823,6 +823,22 @@ pub enum EditCommand {
     SetSupplementalImf {
         supplemental_imf: crate::v280_denoise_projection_speech_imf::SupplementalImfConfig,
     },
+    /// v29.0 #133: アクティブシーンのプロ・クロマキーヤー（スピル抑制＆エッジデコンタミ）設定を更新する
+    SetProChromaKeyer {
+        pro_chroma_keyer: crate::v290_keyer_continuity_daw_webrtc::ProChromaKeyerConfig,
+    },
+    /// v29.0 #134: アクティブシーンの AI ショット連続性＆180 度ルール監査設定を更新する
+    SetShotContinuity {
+        shot_continuity: crate::v290_keyer_continuity_daw_webrtc::ShotContinuityConfig,
+    },
+    /// v29.0 #135: アクティブシーンの DAW タイムコード交換（Reaper .rpp / AAF）設定を更新する
+    SetDawInterchange {
+        daw_interchange: crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig,
+    },
+    /// v29.0 #136: アクティブシーンの WebRTC / WHIP リモート試写ルーム設定を更新する
+    SetWebRtcReview {
+        webrtc_review: crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -999,6 +1015,10 @@ impl EditCommand {
             Self::SetCameraProjection { .. } => "set_camera_projection",
             Self::SetSpeechEnhancer { .. } => "set_speech_enhancer",
             Self::SetSupplementalImf { .. } => "set_supplemental_imf",
+            Self::SetProChromaKeyer { .. } => "set_pro_chroma_keyer",
+            Self::SetShotContinuity { .. } => "set_shot_continuity",
+            Self::SetDawInterchange { .. } => "set_daw_interchange",
+            Self::SetWebRtcReview { .. } => "set_webrtc_review",
             Self::Batch { .. } => "batch_execute",
         }
     }

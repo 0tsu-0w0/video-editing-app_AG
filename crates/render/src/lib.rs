@@ -36,6 +36,7 @@ pub mod v250_render;
 pub mod v260_render;
 pub mod v270_render;
 pub mod v280_render;
+pub mod v290_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -193,6 +194,10 @@ pub use v270_render::{
 pub use v280_render::{
     TEMPORAL_DENOISE_V280_WGSL, apply_camera_projection_v280_pass, apply_speech_enhancer_hud_pass,
     apply_supplemental_imf_hud_pass, apply_temporal_denoise_v280_pass,
+};
+pub use v290_render::{
+    PRO_CHROMA_KEYER_V290_WGSL, apply_daw_interchange_hud_pass, apply_pro_chroma_keyer_v290_pass,
+    apply_shot_continuity_hud_pass, apply_webrtc_review_hud_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{
