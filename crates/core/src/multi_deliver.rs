@@ -294,6 +294,10 @@ pub fn build_reformatted_scene_command(
         mastering_dynamics: src.mastering_dynamics.clone(),
         auto_lipsync: src.auto_lipsync.clone(),
         interactive_chapters: src.interactive_chapters.clone(),
+        temporal_denoise: src.temporal_denoise.clone(),
+        camera_projection: src.camera_projection.clone(),
+        speech_enhancer: src.speech_enhancer.clone(),
+        supplemental_imf: src.supplemental_imf.clone(),
         layers: new_layers,
     };
 

@@ -27,6 +27,7 @@
 //! - `v250_finishing_shutter_surface_localize`: ColorChecker 24 CCM・ローリングシャッター＆ブリージング補正・MIDI 2.0/HUI サーフェス・マルチリージョン自動ローカライズ
 //! - `v260_playout_lto_bench_certified`: 24/7 SCTE-35 プレイアウト・LTO/LTFS Vault・全 24 WGSL ベンチ・Studio OS v26.0 完全認定
 //! - `v270_lens_mastering_lipsync_chapters`: レンズ歪み＆アナモルフィック（25th WGSL）・3バンドマスタリング＆True-Peak・自動リップシンク Viseme・インタラクティブチャプター
+//! - `v280_denoise_projection_speech_imf`: 時間軸デノイズ（26th WGSL）・3D カメラプロジェクション・対話修復デエッサー／デリバーブ・Supplemental IMP
 
 mod ai_collab;
 mod audio_voice;
@@ -51,6 +52,7 @@ mod v240_interchange_multiview_typo_ttml;
 mod v250_finishing_shutter_surface_localize;
 mod v260_playout_lto_bench_certified;
 mod v270_lens_mastering_lipsync_chapters;
+mod v280_denoise_projection_speech_imf;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -294,6 +296,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v270_lens_mastering_lipsync_chapters::DOMAIN_LABEL,
             v270_lens_mastering_lipsync_chapters::definitions(),
         ),
+        (
+            v280_denoise_projection_speech_imf::DOMAIN_ID,
+            v280_denoise_projection_speech_imf::DOMAIN_LABEL,
+            v280_denoise_projection_speech_imf::definitions(),
+        ),
     ];
 
     groups
@@ -310,9 +317,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 172 ツール / 27 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 176 ツール / 28 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(172);
+    let mut tools = Vec::with_capacity(176);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -340,6 +347,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v250_finishing_shutter_surface_localize::definitions());
     tools.extend(v260_playout_lto_bench_certified::definitions());
     tools.extend(v270_lens_mastering_lipsync_chapters::definitions());
+    tools.extend(v280_denoise_projection_speech_imf::definitions());
     Value::Array(tools)
 }
 
@@ -435,6 +443,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v270_lens_mastering_lipsync_chapters::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v280_denoise_projection_speech_imf::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

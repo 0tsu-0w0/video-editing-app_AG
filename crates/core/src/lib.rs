@@ -62,6 +62,7 @@ pub mod v240_interchange_multiview_typo_ttml;
 pub mod v250_finishing_shutter_surface_localize;
 pub mod v260_playout_lto_bench_certified;
 pub mod v270_lens_mastering_lipsync_chapters;
+pub mod v280_denoise_projection_speech_imf;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -460,6 +461,14 @@ pub use v270_lens_mastering_lipsync_chapters::{
     evaluate_lens_calibration_roundtrip, extract_viseme_timeline_from_scene, map_lens_uv_channel,
     parse_webvtt_chapters, process_multiband_and_true_peak_limiter, sample_viseme_at_time,
     synthesize_mastering_probe_signal, undistort_normalized_xy,
+};
+pub use v280_denoise_projection_speech_imf::{
+    CameraProjectionConfig, CameraProjectionReport, DenoiseProfile, DenoiseQualityReport,
+    ImfApplicationProfile, ProjectionSurfaceKind, SpeechEnhancePreset, SpeechEnhanceReport,
+    SpeechEnhancerConfig, SupplementalImfConfig, SupplementalImfReport, TemporalDenoiseConfig,
+    build_supplemental_imp_manifest, estimate_noise_sigma_mad, evaluate_camera_projection_parallax,
+    evaluate_temporal_denoise_report, process_spectral_speech_enhancer, project_camera_parallax_uv,
+    synthesize_speech_probe_signal, verify_supplemental_imp_roundtrip,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

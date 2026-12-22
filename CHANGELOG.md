@@ -1,5 +1,25 @@
 # Changelog
 
+## [28.0.0] - 2026-12-22
+
+**v28.0「Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF」（#129〜#132）** を実装しました（累計 **132/140 項目完了・全 176 MCP ツール / 28 ドメイン・全 26 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。
+
+### #129 時間軸デノイズ＆フィルムデグレインフィルタ（Temporal NLM / Wavelet Denoiser & 第 26 WGSL）
+* `ve-core` / `ve-render`: `v280_denoise_projection_speech_imf` / `v280_render` — `TemporalDenoiseConfig` / `DenoiseProfile`（ISO 800 / ISO 6400 / 35mm Degrain / Animation / Custom）（`Scene::temporal_denoise` / `EditCommand::SetTemporalDenoise`）、2D ラプラシアン MAD ノイズ推定 `estimate_noise_sigma_mad`・品質ベンチ `evaluate_temporal_denoise_report`、**第 26 本目の組み込み WGSL Compute シェーダー `TEMPORAL_DENOISE_V280_WGSL`**（全 26 本 Naga 静的検証済）、およびエッジ保存 YCbCr デノイズパス `apply_temporal_denoise_v280_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🧼 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン (#129)」タブ、MCP `configure_temporal_nlm_denoise` ツールを追加
+
+### #130 3D カメラプロジェクション＆マットペインティング・パララックス合成
+* `ve-core` / `ve-render`: `CameraProjectionConfig` / `ProjectionSurfaceKind`（MultiPlane / FlatBackdrop / CurvedCyclorama / BoxRoomCorner）（`Scene::camera_projection` / `EditCommand::SetCameraProjection`）、多層深度視差投影 `project_camera_parallax_uv`・35mm 換算焦点距離＆推奨オーバースキャン診断 `evaluate_camera_projection_parallax`、および多層パララックス＆視野錐台 HUD パス `apply_camera_projection_v280_pass` を統合
+* `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🎥 3D カメラプロジェクション＆マットペインティング・パララックス (#130)」タブ、MCP `configure_3d_camera_projection_matte` ツールを追加
+
+### #131 対話・ナレーション自動ノイズ除去＆デエッサー／デリバーブ（Spectral Speech Enhancer）
+* `ve-core` / `ve-render`: `SpeechEnhancerConfig` / `SpeechEnhancePreset`（Podcast / Interview / Broadcast / Aggressive / Custom）（`Scene::speech_enhancer` / `EditCommand::SetSpeechEnhancer`）、ハイパス＋環境ノイズ減衰＋5〜9kHz サイドチェイン De-Esser＋残響テール抑圧 De-Reverb `process_spectral_speech_enhancer`、および SNR/GR メーター HUD パス `apply_speech_enhancer_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Audio Hub 内「🎙 対話・ナレーション自動ノイズ除去＆デエッサー／デリバーブ (#131)」タブ、MCP `enhance_dialogue_speech_deess_dereverb` ツールを追加
+
+### #132 マルチフォーマット納品プリセット＆IMF/CPL 差分パッケージング（Supplemental IMP）
+* `ve-core` / `ve-render`: `SupplementalImfConfig` / `ImfApplicationProfile`（App#2E 4K HDR / App#2 HD SDR / App#4 Archival / App#5 ACES）（`Scene::supplemental_imf` / `EditCommand::SetSupplementalImf`）、SMPTE ST 2067-2 準拠 Supplemental CPL / ASSETMAP / PKL XML + SHA-256 ダイジェスト生成＆往復検証 `build_supplemental_imp_manifest` / `verify_supplemental_imp_roundtrip`、および帯域削減バッジ HUD パス `apply_supplemental_imf_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「📦 IMF/CPL 差分パッケージング（Supplemental IMP）(#132)」タブ、MCP `package_supplemental_imp_manifest` ツール（第 28 ドメイン `v280_denoise_projection_speech_imf`・**全 176 MCP ツール / 28 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v280_denoise_projection_speech_and_supplemental_imf` を追加
+
 ## [27.0.0] - 2026-12-15
 
 **v27.0「Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters」（#125〜#128）** を実装し、ロードマップを v30.0（全 140 項目）へ拡張しました（累計 **128/140 項目完了・全 172 MCP ツール / 27 ドメイン・全 25 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。

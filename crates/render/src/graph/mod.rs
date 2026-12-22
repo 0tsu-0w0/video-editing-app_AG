@@ -1660,6 +1660,64 @@ impl RenderGraph {
             }
         }
 
+        // v28.0 #129: 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン（第 26 WGSL）
+        if depth == 0 && scene.temporal_denoise.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v280_render::apply_temporal_denoise_v280_pass(
+                &mut canvas,
+                &scene.temporal_denoise,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "TemporalDenoiseV280".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v28.0 #130: 3D カメラプロジェクション＆マットペインティング多層パララックス合成
+        if depth == 0 && scene.camera_projection.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v280_render::apply_camera_projection_v280_pass(
+                &mut canvas,
+                &scene.camera_projection,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "CameraProjectionV280".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v28.0 #131: 対話スペクトルノイズ除去＆デエッサー／デリバーブ HUD
+        if depth == 0 && scene.speech_enhancer.enabled && scene.speech_enhancer.show_speech_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v280_render::apply_speech_enhancer_hud_pass(&mut canvas, &scene.speech_enhancer);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "SpeechEnhancerHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v28.0 #132: Supplemental IMP（IMF/CPL 差分パッケージング）HUD
+        if depth == 0 && scene.supplemental_imf.enabled && scene.supplemental_imf.show_imf_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v280_render::apply_supplemental_imf_hud_pass(
+                &mut canvas,
+                scene,
+                &scene.supplemental_imf,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "SupplementalImfHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

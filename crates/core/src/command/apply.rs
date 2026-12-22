@@ -365,6 +365,14 @@ pub(super) fn apply_command(
                     crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig::default(),
                 interactive_chapters:
                     crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig::default(),
+                temporal_denoise:
+                    crate::v280_denoise_projection_speech_imf::TemporalDenoiseConfig::default(),
+                camera_projection:
+                    crate::v280_denoise_projection_speech_imf::CameraProjectionConfig::default(),
+                speech_enhancer:
+                    crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig::default(),
+                supplemental_imf:
+                    crate::v280_denoise_projection_speech_imf::SupplementalImfConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2249,6 +2257,34 @@ pub(super) fn apply_command(
                 .active_scene_mut()
                 .ok_or(CommandError::NoActiveScene)?;
             scene.interactive_chapters = interactive_chapters.sanitized();
+            Ok(())
+        }
+        EditCommand::SetTemporalDenoise { temporal_denoise } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.temporal_denoise = temporal_denoise.sanitized();
+            Ok(())
+        }
+        EditCommand::SetCameraProjection { camera_projection } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.camera_projection = camera_projection.sanitized();
+            Ok(())
+        }
+        EditCommand::SetSpeechEnhancer { speech_enhancer } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.speech_enhancer = speech_enhancer.sanitized();
+            Ok(())
+        }
+        EditCommand::SetSupplementalImf { supplemental_imf } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.supplemental_imf = supplemental_imf.sanitized();
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

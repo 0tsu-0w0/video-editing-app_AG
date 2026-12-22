@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
-> 更新日: 2026-12-15  
-> **🚀 ロードマップ v27.0〜v30.0（全 140 項目）へ拡張 ＆ v27.0（#125〜#128）完了（累計 128/140 項目・全 172 MCP ツール / 27 ドメイン・全 25 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v27.0「Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters」（#125〜#128）— Brown-Conrady レンズ歪み＆アナモルフィック光学（第 25 本目 WGSL `LENS_DISTORTION_V270_WGSL`）・3 バンドマスタリング＆4x True-Peak リミッタ (ITU-R BS.1770-4)・JA/EN 自動リップシンク音素＆Viseme・4 形式インタラクティブ動画チャプターオーサリング** を実装しました！
+> 更新日: 2026-12-22  
+> **🚀 v28.0（#129〜#132）完了（累計 132/140 項目・全 176 MCP ツール / 28 ドメイン・全 26 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v28.0「Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF」（#129〜#132）— 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン（第 26 本目 WGSL `TEMPORAL_DENOISE_V280_WGSL`）・3D カメラプロジェクション＆マットペインティング・パララックス合成・対話スペクトルノイズ除去＆デエッサー／デリバーブ・SMPTE ST 2067-2 Supplemental IMP 差分パッケージング** を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -38,7 +38,7 @@ flowchart LR
   V250["✅ v25.0 Autonomous Finishing & Control Surface 3.0\nColorChecker自動カラーマッチ(23 WGSL)・ローリングシャッター補正\nMIDI 2.0/Mackie HUI・マルチリージョン自動ローカライズ(164 MCP)"]
   V260["✅ v26.0 Studio OS Ultra & Benchmark Certified\n24/7 SCTE-35プレイアウト(24 WGSL)・LTO/LTFSパリティ\n24 WGSLマイクロベンチ＆168 MCP完全認定(124/124)"]
   V270["✅ v27.0 Finishing VFX, Mastering & Chapters\nレンズ歪み/アナモルフィック(25 WGSL)・3バンドTrue-Peak\n自動リップシンクViseme・4形式チャプター(172 MCP)"]
-  V280["🗓 v28.0 Cinema Denoise, Projection & Speech\n時間軸デノイズ(26 WGSL)・3Dカメラプロジェクション\n対話ノイズ除去・IMF差分パッケージ(176 MCP)"]
+  V280["✅ v28.0 Cinema Denoise, Projection & Speech\n時間軸デノイズ(26 WGSL)・3Dカメラプロジェクション\n対話ノイズ除去・IMF差分パッケージ(176 MCP)"]
   V290["🗓 v29.0 Pro Keyer, Continuity & WebRTC\nスピル抑制Pro Keyer(27 WGSL)・ショット連続性監査\nReaper/AAF連携・WebRTC試写ルーム(180 MCP)"]
   V300["🗓 v30.0 Studio OS Apex Edition\nHDR Delta-E 2000検証(28 WGSL)・ブランチタイムライン\n回帰自動ゲート＆140/140完全認定(184 MCP)"]
 
@@ -83,7 +83,7 @@ flowchart LR
 | **v26.0** | Studio OS Ultra — Zero-Downtime Live Play-Out, Archival Vault 2.0 & Complete Benchmark Suite（24/7 SCTE-35 プレイアウト＆24 WGSL・LTO/LTFS パリティ管理・24 WGSL マイクロベンチ＆168 MCP 完全認定・124/124 完全達成） | **#121〜#124** | ✅ 完了 |
 | **v26.1 / v26.1.1** | UI/UX 全面刷新 ＆ 実機試運転パッチ（OS CJK フォント自動登録・2 カラム Master-Detail Hub・日英 i18n・スリムヘッダー/ステータスバー・`Ctrl+S`/キーマップ完全連動・起動フレーム＆CJK ギズモ枠最適化） | UI/UX Overhaul | ✅ 完了 |
 | **v27.0** | Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters（Brown-Conrady レンズ歪み＆アナモルフィック＆25 WGSL・3 バンドマスタリング＆4x True-Peak リミッタ・JA/EN 自動リップシンク音素＆Viseme・4 形式チャプター一括オーサリング＆172 MCP） | **#125〜#128** | ✅ 完了 |
-| **v28.0** | Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（時間軸 NLM/ウェーブレットデノイズ＆26 WGSL・3D カメラプロジェクション＆マット合成・対話スペクトル除去/デエッサー・IMF 差分パッケージ＆176 MCP） | **#129〜#132** | 🗓 計画中 |
+| **v28.0** | Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（時間軸 NLM/ウェーブレットデノイズ＆26 WGSL・3D カメラプロジェクション＆マット合成・対話スペクトル除去/デエッサー・IMF 差分パッケージ＆176 MCP） | **#129〜#132** | ✅ 完了 |
 | **v29.0** | Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（スピル抑制＆エッジデコンタミ Pro Keyer＆27 WGSL・180 度ルール＆衣装連続性監査 AI・Reaper `.rpp`/AAF 拡張交換・低遅延 WebRTC/WHIP リモート試写＆180 MCP） | **#133〜#136** | 🗓 計画中 |
 | **v30.0** | Studio OS v30.0 Apex Edition（HDR キャリブレーション＆Delta-E 2000 3D LUT 検証＆28 WGSL・Git-like ブランチタイムライン＆分散キャッシュ・全 28 WGSL/184 MCP 回帰ゲート・140/140 Apex 完全認定） | **#137〜#140** | 🗓 計画中 |
 
@@ -892,11 +892,27 @@ flowchart LR
 
 ---
 
-## 🗓 v28.0（計画中）：Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（#129〜#132）
-- **#129**: 時間軸デノイズ＆フィルムデグレインフィルタ（Temporal NLM / Wavelet Denoiser & 第 26 WGSL）
-- **#130**: 3D カメラプロジェクション＆マットペインティング・パララックス合成
-- **#131**: 対話・ナレーション自動ノイズ除去＆デエッサー／デリバーブ（Spectral Speech Enhancer）
-- **#132**: マルチフォーマット納品プリセット＆IMF/CPL 差分パッケージング（Supplemental IMP）
+## ✅ v28.0（実装済み）：Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（#129〜#132）
+
+### 129. ~~時間軸デノイズ＆フィルムデグレインフィルタ（Temporal NLM / Wavelet Denoiser & 第 26 WGSL）~~ ✅ 実装済み（v28.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `TemporalDenoiseConfig` / `DenoiseProfile`（ISO 800 / ISO 6400 / 35mm Degrain / Animation / Custom）/ `DenoiseQualityReport`（`Scene::temporal_denoise` / `EditCommand::SetTemporalDenoise`）、2D ラプラシアン MAD ノイズ推定 `estimate_noise_sigma_mad`・品質ベンチ `evaluate_temporal_denoise_report`、**第 26 本目の組み込み WGSL Compute シェーダー `TEMPORAL_DENOISE_V280_WGSL`**、およびエッジ保存 YCbCr バイラテラルデノイズパス `apply_temporal_denoise_v280_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🧼 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン (#129)」タブ、MCP `configure_temporal_nlm_denoise` ツール。
+
+### 130. ~~3D カメラプロジェクション＆マットペインティング・パララックス合成~~ ✅ 実装済み（v28.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `CameraProjectionConfig` / `ProjectionSurfaceKind`（MultiPlane / FlatBackdrop / CurvedCyclorama / BoxRoomCorner）/ `CameraProjectionReport`（`Scene::camera_projection` / `EditCommand::SetCameraProjection`）、多層深度視差 UV 投影 `project_camera_parallax_uv`・35mm 換算焦点距離＆推奨オーバースキャン診断 `evaluate_camera_projection_parallax`、および多層パララックス＆視野錐台 HUD パス `apply_camera_projection_v280_pass` を統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🎥 3D カメラプロジェクション＆マットペインティング・パララックス (#130)」タブ、MCP `configure_3d_camera_projection_matte` ツール。
+
+### 131. ~~対話・ナレーション自動ノイズ除去＆デエッサー／デリバーブ（Spectral Speech Enhancer）~~ ✅ 実装済み（v28.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `SpeechEnhancerConfig` / `SpeechEnhancePreset`（Podcast / Interview / Broadcast / Aggressive / Custom）/ `SpeechEnhanceReport`（`Scene::speech_enhancer` / `EditCommand::SetSpeechEnhancer`）、ハイパス＋環境ノイズ減衰＋5〜9kHz サイドチェイン De-Esser＋残響テール抑圧 De-Reverb `process_spectral_speech_enhancer`、および SNR/GR メーター HUD パス `apply_speech_enhancer_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🎙 対話・ナレーション自動ノイズ除去＆デエッサー／デリバーブ (#131)」タブ、MCP `enhance_dialogue_speech_deess_dereverb` ツール。
+
+### 132. ~~マルチフォーマット納品プリセット＆IMF/CPL 差分パッケージング（Supplemental IMP）~~ ✅ 実装済み（v28.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `SupplementalImfConfig` / `ImfApplicationProfile`（App#2E 4K HDR / App#2 HD SDR / App#4 Archival / App#5 ACES）/ `SupplementalImfReport`（`Scene::supplemental_imf` / `EditCommand::SetSupplementalImf`）、SMPTE ST 2067-2 準拠 Supplemental CPL / ASSETMAP / PKL XML + SHA-256 ダイジェスト一括生成＆往復検証 `build_supplemental_imp_manifest` / `verify_supplemental_imp_roundtrip`、および帯域削減バッジ HUD パス `apply_supplemental_imf_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「📦 IMF/CPL 差分パッケージング（Supplemental IMP）(#132)」タブ、MCP `package_supplemental_imp_manifest` ツール（第 28 ドメイン `v280_denoise_projection_speech_imf`・**全 176 MCP ツール / 28 ドメイン**・**全 26 本 WGSL**）、およびゴールデン視覚回帰テスト `golden_v280_denoise_projection_speech_and_supplemental_imf`。
 
 ## 🗓 v29.0（計画中）：Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（#133〜#136）
 - **#133**: リアルタイム・グリーンスクリーン・スピル抑制＆エッジデコンタミネーション（第 27 WGSL Pro Keyer）
