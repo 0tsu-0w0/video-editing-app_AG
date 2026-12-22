@@ -35,6 +35,7 @@ pub mod v240_render;
 pub mod v250_render;
 pub mod v260_render;
 pub mod v270_render;
+pub mod v280_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -188,6 +189,10 @@ pub use v270_render::{
     LENS_DISTORTION_V270_WGSL, apply_auto_lipsync_viseme_hud_pass,
     apply_interactive_chapter_hud_pass, apply_lens_distortion_v270_pass,
     apply_mastering_dynamics_hud_pass,
+};
+pub use v280_render::{
+    TEMPORAL_DENOISE_V280_WGSL, apply_camera_projection_v280_pass, apply_speech_enhancer_hud_pass,
+    apply_supplemental_imf_hud_pass, apply_temporal_denoise_v280_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

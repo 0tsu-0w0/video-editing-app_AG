@@ -807,6 +807,22 @@ pub enum EditCommand {
     SetInteractiveChapters {
         interactive_chapters: crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig,
     },
+    /// v28.0 #129: アクティブシーンの時間軸デノイズ＆フィルムデグレイン設定を更新する
+    SetTemporalDenoise {
+        temporal_denoise: crate::v280_denoise_projection_speech_imf::TemporalDenoiseConfig,
+    },
+    /// v28.0 #130: アクティブシーンの 3D カメラプロジェクション＆パララックス設定を更新する
+    SetCameraProjection {
+        camera_projection: crate::v280_denoise_projection_speech_imf::CameraProjectionConfig,
+    },
+    /// v28.0 #131: アクティブシーンの対話スペクトルノイズ除去＆デエッサー設定を更新する
+    SetSpeechEnhancer {
+        speech_enhancer: crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig,
+    },
+    /// v28.0 #132: アクティブシーンの Supplemental IMP 差分パッケージング設定を更新する
+    SetSupplementalImf {
+        supplemental_imf: crate::v280_denoise_projection_speech_imf::SupplementalImfConfig,
+    },
     /// 複数コマンドを1つの Undo 単位として原子的に実行する
     Batch {
         label: String,
@@ -979,6 +995,10 @@ impl EditCommand {
             Self::SetMasteringDynamics { .. } => "set_mastering_dynamics",
             Self::SetAutoLipSync { .. } => "set_auto_lipsync",
             Self::SetInteractiveChapters { .. } => "set_interactive_chapters",
+            Self::SetTemporalDenoise { .. } => "set_temporal_denoise",
+            Self::SetCameraProjection { .. } => "set_camera_projection",
+            Self::SetSpeechEnhancer { .. } => "set_speech_enhancer",
+            Self::SetSupplementalImf { .. } => "set_supplemental_imf",
             Self::Batch { .. } => "batch_execute",
         }
     }

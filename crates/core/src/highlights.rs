@@ -437,6 +437,13 @@ pub fn build_shorts_clip_scene_command(
         auto_lipsync: crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig::default(),
         interactive_chapters:
             crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig::default(),
+        temporal_denoise: crate::v280_denoise_projection_speech_imf::TemporalDenoiseConfig::default(
+        ),
+        camera_projection:
+            crate::v280_denoise_projection_speech_imf::CameraProjectionConfig::default(),
+        speech_enhancer: crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig::default(),
+        supplemental_imf: crate::v280_denoise_projection_speech_imf::SupplementalImfConfig::default(
+        ),
         layers: new_layers,
     };
 

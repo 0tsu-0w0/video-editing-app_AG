@@ -2140,6 +2140,18 @@ pub struct Scene {
     /// v27.0 #128: インタラクティブ動画チャプターオーサリング設定
     #[serde(default)]
     pub interactive_chapters: crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig,
+    /// v28.0 #129: 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン設定
+    #[serde(default)]
+    pub temporal_denoise: crate::v280_denoise_projection_speech_imf::TemporalDenoiseConfig,
+    /// v28.0 #130: 3D カメラプロジェクション＆マットペインティング・パララックス設定
+    #[serde(default)]
+    pub camera_projection: crate::v280_denoise_projection_speech_imf::CameraProjectionConfig,
+    /// v28.0 #131: 対話スペクトルノイズ除去＆デエッサー／デリバーブ設定
+    #[serde(default)]
+    pub speech_enhancer: crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig,
+    /// v28.0 #132: IMF/CPL 差分パッケージング（Supplemental IMP）設定
+    #[serde(default)]
+    pub supplemental_imf: crate::v280_denoise_projection_speech_imf::SupplementalImfConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2243,6 +2255,14 @@ impl Scene {
                 crate::v270_lens_mastering_lipsync_chapters::AutoLipSyncConfig::default(),
             interactive_chapters:
                 crate::v270_lens_mastering_lipsync_chapters::InteractiveChapterConfig::default(),
+            temporal_denoise:
+                crate::v280_denoise_projection_speech_imf::TemporalDenoiseConfig::default(),
+            camera_projection:
+                crate::v280_denoise_projection_speech_imf::CameraProjectionConfig::default(),
+            speech_enhancer:
+                crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig::default(),
+            supplemental_imf:
+                crate::v280_denoise_projection_speech_imf::SupplementalImfConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),
