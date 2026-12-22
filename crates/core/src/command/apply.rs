@@ -373,6 +373,14 @@ pub(super) fn apply_command(
                     crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig::default(),
                 supplemental_imf:
                     crate::v280_denoise_projection_speech_imf::SupplementalImfConfig::default(),
+                pro_chroma_keyer:
+                    crate::v290_keyer_continuity_daw_webrtc::ProChromaKeyerConfig::default(),
+                shot_continuity:
+                    crate::v290_keyer_continuity_daw_webrtc::ShotContinuityConfig::default(),
+                daw_interchange:
+                    crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig::default(),
+                webrtc_review:
+                    crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2285,6 +2293,34 @@ pub(super) fn apply_command(
                 .active_scene_mut()
                 .ok_or(CommandError::NoActiveScene)?;
             scene.supplemental_imf = supplemental_imf.sanitized();
+            Ok(())
+        }
+        EditCommand::SetProChromaKeyer { pro_chroma_keyer } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.pro_chroma_keyer = pro_chroma_keyer.sanitized();
+            Ok(())
+        }
+        EditCommand::SetShotContinuity { shot_continuity } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.shot_continuity = shot_continuity.sanitized();
+            Ok(())
+        }
+        EditCommand::SetDawInterchange { daw_interchange } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.daw_interchange = daw_interchange.sanitized();
+            Ok(())
+        }
+        EditCommand::SetWebRtcReview { webrtc_review } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.webrtc_review = webrtc_review.sanitized();
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

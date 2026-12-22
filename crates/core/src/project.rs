@@ -2152,6 +2152,18 @@ pub struct Scene {
     /// v28.0 #132: IMF/CPL 差分パッケージング（Supplemental IMP）設定
     #[serde(default)]
     pub supplemental_imf: crate::v280_denoise_projection_speech_imf::SupplementalImfConfig,
+    /// v29.0 #133: リアルタイム・グリーンスクリーン・スピル抑制＆エッジデコンタミネーション設定
+    #[serde(default)]
+    pub pro_chroma_keyer: crate::v290_keyer_continuity_daw_webrtc::ProChromaKeyerConfig,
+    /// v29.0 #134: AI ショット連続性チェッカー＆180 度ルール監査設定
+    #[serde(default)]
+    pub shot_continuity: crate::v290_keyer_continuity_daw_webrtc::ShotContinuityConfig,
+    /// v29.0 #135: タイムコード同期マルチトラック MIDI/DAW 連携設定
+    #[serde(default)]
+    pub daw_interchange: crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig,
+    /// v29.0 #136: 低遅延 WebRTC/WHIP リモート試写ルーム設定
+    #[serde(default)]
+    pub webrtc_review: crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2263,6 +2275,14 @@ impl Scene {
                 crate::v280_denoise_projection_speech_imf::SpeechEnhancerConfig::default(),
             supplemental_imf:
                 crate::v280_denoise_projection_speech_imf::SupplementalImfConfig::default(),
+            pro_chroma_keyer:
+                crate::v290_keyer_continuity_daw_webrtc::ProChromaKeyerConfig::default(),
+            shot_continuity:
+                crate::v290_keyer_continuity_daw_webrtc::ShotContinuityConfig::default(),
+            daw_interchange:
+                crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig::default(),
+            webrtc_review:
+                crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),

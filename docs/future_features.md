@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-22  
-> **🚀 v28.0（#129〜#132）完了（累計 132/140 項目・全 176 MCP ツール / 28 ドメイン・全 26 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v28.0「Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF」（#129〜#132）— 時間軸 NLM/ウェーブレットデノイズ＆フィルムデグレイン（第 26 本目 WGSL `TEMPORAL_DENOISE_V280_WGSL`）・3D カメラプロジェクション＆マットペインティング・パララックス合成・対話スペクトルノイズ除去＆デエッサー／デリバーブ・SMPTE ST 2067-2 Supplemental IMP 差分パッケージング** を実装しました！
+> **🚀 v29.0（#133〜#136）完了（累計 136/140 項目・全 180 MCP ツール / 29 ドメイン・全 27 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v29.0「Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review」（#133〜#136）— プロ・クロマキーヤー＆スピル抑制／エッジデコンタミネーション（第 27 本目 WGSL `PRO_CHROMA_KEYER_V290_WGSL`）・AI ショット連続性チェッカー＆180 度ルール監査・タイムコード同期 Reaper `.rpp`/AAF 拡張 DAW 交換・低遅延 WebRTC/WHIP リモート試写ルーム** を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -39,7 +39,7 @@ flowchart LR
   V260["✅ v26.0 Studio OS Ultra & Benchmark Certified\n24/7 SCTE-35プレイアウト(24 WGSL)・LTO/LTFSパリティ\n24 WGSLマイクロベンチ＆168 MCP完全認定(124/124)"]
   V270["✅ v27.0 Finishing VFX, Mastering & Chapters\nレンズ歪み/アナモルフィック(25 WGSL)・3バンドTrue-Peak\n自動リップシンクViseme・4形式チャプター(172 MCP)"]
   V280["✅ v28.0 Cinema Denoise, Projection & Speech\n時間軸デノイズ(26 WGSL)・3Dカメラプロジェクション\n対話ノイズ除去・IMF差分パッケージ(176 MCP)"]
-  V290["🗓 v29.0 Pro Keyer, Continuity & WebRTC\nスピル抑制Pro Keyer(27 WGSL)・ショット連続性監査\nReaper/AAF連携・WebRTC試写ルーム(180 MCP)"]
+  V290["✅ v29.0 Pro Keyer, Continuity & WebRTC\nスピル抑制Pro Keyer(27 WGSL)・ショット連続性監査\nReaper/AAF連携・WebRTC試写ルーム(180 MCP)"]
   V300["🗓 v30.0 Studio OS Apex Edition\nHDR Delta-E 2000検証(28 WGSL)・ブランチタイムライン\n回帰自動ゲート＆140/140完全認定(184 MCP)"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220 --> V230 --> V240 --> V250 --> V260 --> V270 --> V280 --> V290 --> V300
@@ -84,7 +84,7 @@ flowchart LR
 | **v26.1 / v26.1.1** | UI/UX 全面刷新 ＆ 実機試運転パッチ（OS CJK フォント自動登録・2 カラム Master-Detail Hub・日英 i18n・スリムヘッダー/ステータスバー・`Ctrl+S`/キーマップ完全連動・起動フレーム＆CJK ギズモ枠最適化） | UI/UX Overhaul | ✅ 完了 |
 | **v27.0** | Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters（Brown-Conrady レンズ歪み＆アナモルフィック＆25 WGSL・3 バンドマスタリング＆4x True-Peak リミッタ・JA/EN 自動リップシンク音素＆Viseme・4 形式チャプター一括オーサリング＆172 MCP） | **#125〜#128** | ✅ 完了 |
 | **v28.0** | Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（時間軸 NLM/ウェーブレットデノイズ＆26 WGSL・3D カメラプロジェクション＆マット合成・対話スペクトル除去/デエッサー・IMF 差分パッケージ＆176 MCP） | **#129〜#132** | ✅ 完了 |
-| **v29.0** | Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（スピル抑制＆エッジデコンタミ Pro Keyer＆27 WGSL・180 度ルール＆衣装連続性監査 AI・Reaper `.rpp`/AAF 拡張交換・低遅延 WebRTC/WHIP リモート試写＆180 MCP） | **#133〜#136** | 🗓 計画中 |
+| **v29.0** | Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（スピル抑制＆エッジデコンタミ Pro Keyer＆27 WGSL・180 度ルール＆衣装連続性監査 AI・Reaper `.rpp`/AAF 拡張交換・低遅延 WebRTC/WHIP リモート試写＆180 MCP） | **#133〜#136** | ✅ 完了 |
 | **v30.0** | Studio OS v30.0 Apex Edition（HDR キャリブレーション＆Delta-E 2000 3D LUT 検証＆28 WGSL・Git-like ブランチタイムライン＆分散キャッシュ・全 28 WGSL/184 MCP 回帰ゲート・140/140 Apex 完全認定） | **#137〜#140** | 🗓 計画中 |
 
 ---
@@ -914,11 +914,27 @@ flowchart LR
   - `ve-core` / `ve-render`: `SupplementalImfConfig` / `ImfApplicationProfile`（App#2E 4K HDR / App#2 HD SDR / App#4 Archival / App#5 ACES）/ `SupplementalImfReport`（`Scene::supplemental_imf` / `EditCommand::SetSupplementalImf`）、SMPTE ST 2067-2 準拠 Supplemental CPL / ASSETMAP / PKL XML + SHA-256 ダイジェスト一括生成＆往復検証 `build_supplemental_imp_manifest` / `verify_supplemental_imp_roundtrip`、および帯域削減バッジ HUD パス `apply_supplemental_imf_hud_pass` を統合。
   - `ve-app` / `ve-mcp`: Deliver Hub 内「📦 IMF/CPL 差分パッケージング（Supplemental IMP）(#132)」タブ、MCP `package_supplemental_imp_manifest` ツール（第 28 ドメイン `v280_denoise_projection_speech_imf`・**全 176 MCP ツール / 28 ドメイン**・**全 26 本 WGSL**）、およびゴールデン視覚回帰テスト `golden_v280_denoise_projection_speech_and_supplemental_imf`。
 
-## 🗓 v29.0（計画中）：Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（#133〜#136）
-- **#133**: リアルタイム・グリーンスクリーン・スピル抑制＆エッジデコンタミネーション（第 27 WGSL Pro Keyer）
-- **#134**: AI ショット連続性チェッカー＆180 度ルール・視線・衣装コンティニュイティ監査
-- **#135**: タイムコード同期マルチトラック MIDI / DAW 連携（Reaper `.rpp` / AAF 拡張交換）
-- **#136**: 低遅延 WebRTC / WHIP ライブプレビュー＆リモートクライアント試写ルーム
+## ✅ v29.0（実装済み）：Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（#133〜#136）
+
+### 133. ~~リアルタイム・グリーンスクリーン・スピル抑制＆エッジデコンタミネーション（第 27 WGSL Pro Keyer）~~ ✅ 実装済み（v29.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ProChromaKeyerConfig` / `ChromaScreenColor`（Green / Blue / Custom）/ `ProKeyerViewMode`（FinalComposite / AlphaMatte / SpillMap / StatusOverlay）/ `ProChromaKeyerReport`（`Scene::pro_chroma_keyer` / `EditCommand::SetProChromaKeyer`）、色差マット＆補色スピル抑制＆エッジ色境界デコンタミネーション `evaluate_pro_keyer_pixel` / `evaluate_pro_chroma_keyer_quality`、**第 27 本目の組み込み WGSL Compute シェーダー `PRO_CHROMA_KEYER_V290_WGSL`**、および決定論クロマキー＆品質 HUD パス `apply_pro_chroma_keyer_v290_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: VFX & Motion Hub 内「🟩 プロ・クロマキーヤー＆スピル抑制／エッジデコンタミ (#133)」タブ、MCP `configure_pro_chroma_keyer_despill` ツール。
+
+### 134. ~~AI ショット連続性チェッカー＆180 度ルール・視線・衣装コンティニュイティ監査~~ ✅ 実装済み（v29.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ShotContinuityConfig` / `ContinuityShotEntry` / `EyelineDirection` / `ContinuityViolationKind` / `ShotContinuityReport`（`Scene::shot_continuity` / `EditCommand::SetShotContinuity`）、隣接ショット間の 180 度ルール違反・視線方向（アイライン）不一致・衣装タグ変化・照明色温度ジャンプを一括監査する `audit_shot_continuity`、および連続性スコア HUD パス `apply_shot_continuity_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: AI & Collab Hub 内「🎬 AI ショット連続性チェッカー＆180度ルール／視線・衣装監査 (#134)」タブ、MCP `audit_shot_continuity_180_rule` ツール。
+
+### 135. ~~タイムコード同期マルチトラック MIDI / DAW 連携（Reaper `.rpp` / AAF 拡張交換）~~ ✅ 実装済み（v29.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `DawInterchangeConfig` / `DawExchangeFormat`（Both / ReaperRpp / AafXmlExt）/ `DawInterchangeReport`（`Scene::daw_interchange` / `EditCommand::SetDawInterchange`）、タイムラインのトラック・クリップ・マーカー・BPM テンポマップから REAPER `.rpp` ＆ 拡張 AAF-XML を生成しパーサー往復検証する `export_daw_interchange_bundle` / `parse_reaper_rpp_tracks`、および DAW 同期ステータス HUD パス `apply_daw_interchange_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Audio Hub 内「🎹 タイムコード同期 DAW / MIDI 交換（Reaper .rpp ＆ 拡張 AAF-XML）(#135)」タブ、MCP `export_daw_reaper_rpp_aaf` ツール。
+
+### 136. ~~低遅延 WebRTC / WHIP ライブプレビュー＆リモートクライアント試写ルーム~~ ✅ 実装済み（v29.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `WebRtcReviewConfig` / `WebRtcVideoCodec`（H.264 / AV1 / VP9）/ `WebRtcReviewReport`（`Scene::webrtc_review` / `EditCommand::SetWebRtcReview`）、RFC 8829 / WHIP 準拠 SDP Offer・DTLS SHA-256 フィンガープリント・ガラス間遅延バジェット検証 `build_whip_sdp_offer` / `verify_whip_sdp_offer`、および LIVE レイテンシ HUD パス `apply_webrtc_review_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「📡 低遅延 WebRTC / WHIP ライブプレビュー＆リモート試写ルーム (#136)」タブ、MCP `create_webrtc_whip_review_room` ツール（第 29 ドメイン `v290_keyer_continuity_daw_webrtc`・**全 180 MCP ツール / 29 ドメイン**・**全 27 本 WGSL**）、およびゴールデン視覚回帰テスト `golden_v290_keyer_continuity_daw_and_webrtc`。
 
 ## 🗓 v30.0（計画中）：Studio OS v30.0 Apex Edition（#137〜#140）
 - **#137**: ハードウェア HDR キャリブレーション＆3D LUT 検証レポート（第 28 WGSL Delta-E 2000 Verifier）

@@ -1718,6 +1718,66 @@ impl RenderGraph {
             }
         }
 
+        // v29.0 #133: プロ・クロマキーヤー（スピル抑制＆エッジデコンタミネーション / 第 27 WGSL）
+        if depth == 0 && scene.pro_chroma_keyer.enabled {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v290_render::apply_pro_chroma_keyer_v290_pass(
+                &mut canvas,
+                &scene.pro_chroma_keyer,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ProChromaKeyerV290".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v29.0 #134: AI ショット連続性チェッカー＆180 度ルール監査 HUD
+        if depth == 0 && scene.shot_continuity.enabled && scene.shot_continuity.show_continuity_hud
+        {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v290_render::apply_shot_continuity_hud_pass(&mut canvas, &scene.shot_continuity);
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "ShotContinuityHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v29.0 #135: タイムコード同期 DAW 連携（Reaper .rpp / AAF）HUD
+        if depth == 0 && scene.daw_interchange.enabled && scene.daw_interchange.show_daw_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v290_render::apply_daw_interchange_hud_pass(
+                &mut canvas,
+                scene,
+                &scene.daw_interchange,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "DawInterchangeHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
+        // v29.0 #136: 低遅延 WebRTC / WHIP リモート試写ルーム LIVE HUD
+        if depth == 0 && scene.webrtc_review.enabled && scene.webrtc_review.show_webrtc_hud {
+            let t0 = profile_passes.as_ref().map(|_| std::time::Instant::now());
+            crate::v290_render::apply_webrtc_review_hud_pass(
+                &mut canvas,
+                scene,
+                &scene.webrtc_review,
+            );
+            if let (Some(passes), Some(t0)) = (profile_passes.as_deref_mut(), t0) {
+                passes.push(ve_core::PassTimingSample {
+                    pass_name: "WebRtcReviewHud".into(),
+                    duration_us: t0.elapsed().as_micros() as u64,
+                });
+            }
+        }
+
         // v14.0 #76: アクセシビリティ色覚多様性シミュレーション（P/D/T/A 型）＆ WCAG コントラスト警告オーバーレイ
         if depth == 0
             && let Some(proj) = project

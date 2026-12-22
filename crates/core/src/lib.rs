@@ -63,6 +63,7 @@ pub mod v250_finishing_shutter_surface_localize;
 pub mod v260_playout_lto_bench_certified;
 pub mod v270_lens_mastering_lipsync_chapters;
 pub mod v280_denoise_projection_speech_imf;
+pub mod v290_keyer_continuity_daw_webrtc;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -469,6 +470,15 @@ pub use v280_denoise_projection_speech_imf::{
     build_supplemental_imp_manifest, estimate_noise_sigma_mad, evaluate_camera_projection_parallax,
     evaluate_temporal_denoise_report, process_spectral_speech_enhancer, project_camera_parallax_uv,
     synthesize_speech_probe_signal, verify_supplemental_imp_roundtrip,
+};
+pub use v290_keyer_continuity_daw_webrtc::{
+    ChromaScreenColor, ContinuityShotEntry, ContinuityViolation, ContinuityViolationKind,
+    DawExchangeFormat, DawInterchangeConfig, DawInterchangeReport, EyelineDirection,
+    ProChromaKeyerConfig, ProChromaKeyerReport, ProKeyerViewMode, ShotContinuityConfig,
+    ShotContinuityReport, WebRtcReviewConfig, WebRtcReviewReport, WebRtcVideoCodec,
+    audit_shot_continuity, build_whip_sdp_offer, evaluate_pro_chroma_keyer_quality,
+    evaluate_pro_keyer_pixel, export_daw_interchange_bundle, parse_reaper_rpp_tracks,
+    verify_whip_sdp_offer,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{
