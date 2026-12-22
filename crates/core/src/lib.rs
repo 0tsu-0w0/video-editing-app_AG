@@ -64,6 +64,7 @@ pub mod v260_playout_lto_bench_certified;
 pub mod v270_lens_mastering_lipsync_chapters;
 pub mod v280_denoise_projection_speech_imf;
 pub mod v290_keyer_continuity_daw_webrtc;
+pub mod v300_hdr_branch_regression_apex;
 pub mod v80_vfx;
 pub mod vfx_paint;
 pub mod vtuber_rig;
@@ -479,6 +480,15 @@ pub use v290_keyer_continuity_daw_webrtc::{
     audit_shot_continuity, build_whip_sdp_offer, evaluate_pro_chroma_keyer_quality,
     evaluate_pro_keyer_pixel, export_daw_interchange_bundle, parse_reaper_rpp_tracks,
     verify_whip_sdp_offer,
+};
+pub use v300_hdr_branch_regression_apex::{
+    ApexCertificationConfig, ApexCertificationReport, ApexCertificationTier, BranchMergeStrategy,
+    BranchTimelineConfig, BranchTimelineReport, HdrCalibrationConfig, HdrCalibrationPatchResult,
+    HdrCalibrationReport, HdrMasteringTarget, RegressionGateCheck, RegressionGateProfile,
+    TimelineSnapshotNode, ZeroRegressionConfig, ZeroRegressionReport, ciede2000_delta_e,
+    create_timeline_snapshot, evaluate_hdr_lut_calibration_v300,
+    evaluate_studio_os_v30_apex_certification, evaluate_zero_regression_harness,
+    linear_rgb_to_cie_lab, verify_branch_timeline_dag,
 };
 pub use vfx_paint::{PaintStroke, PaintToolKind, VfxPaintConfig};
 pub use vtuber_rig::{

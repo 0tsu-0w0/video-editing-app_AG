@@ -381,6 +381,14 @@ pub(super) fn apply_command(
                     crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig::default(),
                 webrtc_review:
                     crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig::default(),
+                hdr_calibration:
+                    crate::v300_hdr_branch_regression_apex::HdrCalibrationConfig::default(),
+                branch_timeline:
+                    crate::v300_hdr_branch_regression_apex::BranchTimelineConfig::default(),
+                zero_regression:
+                    crate::v300_hdr_branch_regression_apex::ZeroRegressionConfig::default(),
+                apex_certification:
+                    crate::v300_hdr_branch_regression_apex::ApexCertificationConfig::default(),
                 layers: new_layers,
             };
             project.scenes.push(new_scene);
@@ -2321,6 +2329,34 @@ pub(super) fn apply_command(
                 .active_scene_mut()
                 .ok_or(CommandError::NoActiveScene)?;
             scene.webrtc_review = webrtc_review.sanitized();
+            Ok(())
+        }
+        EditCommand::SetHdrCalibration { hdr_calibration } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.hdr_calibration = hdr_calibration.sanitized();
+            Ok(())
+        }
+        EditCommand::SetBranchTimeline { branch_timeline } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.branch_timeline = branch_timeline.sanitized();
+            Ok(())
+        }
+        EditCommand::SetZeroRegression { zero_regression } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.zero_regression = zero_regression.sanitized();
+            Ok(())
+        }
+        EditCommand::SetApexCertification { apex_certification } => {
+            let scene = project
+                .active_scene_mut()
+                .ok_or(CommandError::NoActiveScene)?;
+            scene.apex_certification = apex_certification.sanitized();
             Ok(())
         }
         EditCommand::Batch { commands, .. } => {

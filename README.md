@@ -11,9 +11,10 @@ After Effects の**高度な表現力・アニメーション制御**、AviUtl2 
 
 ---
 
-## 主な特徴（v29.0.0 Ultra — ロードマップ 136/140 項目完了・全 180 MCP ツール / 29 ドメイン・全 27 WGSL）
+## 主な特徴（v30.0.0 Apex Edition — ロードマップ全 140/140 項目完全達成・全 184 MCP ツール / 30 ドメイン・全 28 WGSL）
 
-* **プロ・クロマキーヤー（27th WGSL）・AI ショット連続性チェッカー・Reaper/AAF DAW 交換・低遅延 WebRTC/WHIP 試写ルーム（v29.0 新搭載）:** グリーン／ブルー／カスタム背景の色差マット生成・Black/White クリップ・補色スピル抑制・エッジ色境界デコンタミネーションと **第 27 本目の組み込み WGSL Compute シェーダー `PRO_CHROMA_KEYER_V290_WGSL`** を統合した **プロ・クロマキーヤー（#133）**、隣接ショット間の 180 度ルール・視線方向（アイライン）・衣装タグ・照明色温度ジャンプを一括監査する **AI ショット連続性チェッカー（#134）**、REAPER `.rpp` ＆ 拡張 AAF-XML をタイムコード・BPM・マーカー同期で出力・往復検証する **DAW / MIDI 交換（#135）**、および RFC 8829 / WHIP 準拠 SDP Offer・DTLS SHA-256 フィンガープリント・ガラス間遅延バジェットを検証する **低遅延 WebRTC / WHIP リモート試写ルーム（#136）** を Pure Rust・ゼロ `unsafe`・追加外部依存ゼロで実装。
+* **Studio OS v30.0 Apex Edition — HDR ΔE2000 3D LUT 検証（28th WGSL）・Git-like ブランチタイムライン・Zero-Regression ゲート・140/140 完全認定（v30.0 新搭載）:** Rec.2020 ST 2084 PQ / HLG / DCI-P3 ターゲットに対して ISO/CIE 11664-6 厳密 CIEDE2000 ΔE2000 12 パッチ検証と **第 28 本目の組み込み WGSL Compute シェーダー `HDR_DELTAE2000_V300_WGSL`** を統合した **ハードウェア HDR キャリブレーション＆3D LUT 検証（#137）**、SHA-256 コンテンツアドレス DAG スナップショットと WAL クラッシュ復旧の **Git-like ブランチタイムライン＆分散キャッシュ（#138）**、全 28 本 WGSL・全 184 MCP / 30 ドメイン・フレーム/メモリ予算を一括判定する **Zero-Regression Harness 自動ゲート（#139）**、および 140/140 ロードマップ完全達成を FIPS SHA-256 署名で証明する **Studio OS v30.0 Apex 完全認定スイート（#140）** を Pure Rust・ゼロ `unsafe`・追加外部依存ゼロで実装。
+* **プロ・クロマキーヤー（27th WGSL）・AI ショット連続性チェッカー・Reaper/AAF DAW 交換・低遅延 WebRTC/WHIP 試写ルーム（v29.0）:** 色差マット＆スピル抑制＆エッジデコンタミ＆第 27 WGSL `PRO_CHROMA_KEYER_V290_WGSL`（#133）、180 度ルール・視線・衣装・色温度ジャンプ監査 AI（#134）、REAPER `.rpp` ＆ 拡張 AAF-XML タイムコード同期交換（#135）、RFC 8829 / WHIP SDP Offer＆DTLS SHA-256 リモート試写ルーム（#136）。
 * **時間軸 NLM デノイズ（26th WGSL）・3D カメラプロジェクション・対話修復デエッサー／デリバーブ・Supplemental IMP 差分納品（v28.0）:** 輝度/色差独立バイラテラル・高周波ディテール復元・2D ラプラシアン MAD ノイズ推定と第 26 WGSL `TEMPORAL_DENOISE_V280_WGSL`（#129）、平面・曲面サイクロラマ・部屋角・多層 2.5D パララックスの 3D カメラプロジェクション合成（#130）、対話スペクトル修復＆デエッサー／デリバーブ（#131）、SMPTE ST 2067-2 Supplemental IMP 差分パッケージング（#132）。
 * **レンズ歪み＆アナモルフィック光学（25th WGSL）・3 バンドマスタリング＆4x True-Peak リミッタ・JA/EN 自動リップシンク Viseme・4 形式インタラクティブチャプター（v27.0）:** Brown-Conrady 放射/接線歪み・アナモルフィックデスクイーズ・R/B 放射色収差補正・CG 向け逆歪み＆第 25 WGSL `LENS_DISTORTION_V270_WGSL`（#125）、3 バンド Linkwitz-Riley 分割＋4x True-Peak リミッタ（#126）、JA/EN 7 クラス Viseme 自動リップシンク（#127）、YouTube/WebVTT/FFMETADATA1/Podcast JSON v1.2 一括オーサリング（#128）。
 * **UI/UX 全面刷新（v26.1 / v26.1.1）:** OS 日本語/CJK フォント自動登録（豆腐ゼロ）、2 カラム Master-Detail 統合 Studio Hub（`1040×700`・左サイドバーリアルタイム検索）、スリムヘッダー＆ステータスバー、`Ctrl+S` 保存＆カスタムキーマップ完全連動、起動直後プレビュー＆CJK 全角対応 Transform Gizmo。
@@ -28,9 +29,9 @@ After Effects の**高度な表現力・アニメーション制御**、AviUtl2 
 * **自律マルチカム監督 AI・プロシージャル 3D 世界/気象/群衆・SMPTE DCP/IMF マスタリング・耐量子 50 年アーカイブ（v18.0）:** 感情曲線ペーシング＆ピーク B-Roll 挿入（#89）、日英プロンプト対応 fBm 地形・気象・Boids 群衆（#90）、第 16 WGSL（CIE XYZ D65 12-bit）＆SMPTE CPL/PKL/ASSETMAP XML（#91）、耐量子 WOTS+ (SHA-256) 署名＆GF(2^8) Reed-Solomon 自己修復パリティ 50 年アーカイブ（#92）。
 * **NDI / SMPTE ST 2110 LAN 低遅延バス・ライブ多言語字幕翻訳＆焼込・P2P E2EE 同期＆音声通話・Euphonix/Tangent カラーパネル（v17.0）:** PTP IEEE 1588-2008・CRC-32・SDP ＆ 第 15 WGSL（#85）、オフライン用語集ライブ多言語翻訳＆WebVTT（#86）、ChaCha20+HMAC-SHA256 E2EE 差分チャンク＆μ-law LAN 通話（#87）、Tangent XML＆EuCon LED カラーパネルマッピング（#88）。
 * **ローカル AI インペインティング＆ロトマット 2.0・Deep Compositing・6DoF SLAM＆AR オクルージョン・Camera RAW / CinemaDNG デベイヤ（v16.0）:** 完全オフラインの動画オブジェクト除去インペインティング＆ロトマット 2.0（#81）、Beer-Lambert 厳密体積分割＆`.vedeep` 入出力の Deep Compositing（#82）、6DoF SLAM カメラ追跡＆AR 深度オクルージョン（#83）、5×5 Malvar-He-Cutler デベイヤ（第 14 WGSL）＆CinemaDNG 入出力（#84）。
-* **GPU プレビュー直結スワップチェーン・並列フィルムストリップ/4 段階波形ピラミッド・3DGS/NeRF・Dolby Atmos ADM BWF（v15.0）:** Direct Zero-Copy Surface Present（全 27 本組み込み WGSL Naga 一括検証）、`std::thread::scope` 並列フィルムストリップ＆4 段階波形ピラミッド、3DGS `.ply` EWA 楕円体ガウス α ソート＆簡易 NeRF レイマーチ、Dolby Atmos 互換 ADM BWF (`bext`/`axml`/`chna`) 7.1.4/5.1.2 ＆ バイノーラル HRTF モニタ。
-* **Tri-Workspace UX（3 空間）× 6 スタジオ Hub 統合 ＆ `Ctrl+K` ファジー検索コマンドパレット:** 「メイン編集空間」「モーション合成空間」「ノード合成空間」の **3 空間を維持** しつつ、v0.9〜v29.0 **全 136 実装済み機能** を制作ロール別の **6 スタジオ Hub（`Edit` / `VFX & Motion` / `Color` / `Audio` / `AI & Collab` / `Deliver`）** へ機能ゼロ欠落で完全統合。**`Ctrl+K` ファジー検索コマンドパレット**（日英・`#1`〜`#136`・MRU 優先）から全ツールへ 1 秒で到達できます。
-* **内蔵 MCP ドメイン別モジュール分割（全 180 MCP ツール / 29 ドメイン・完全オフライン AI 連携）:** 内蔵 MCP サーバー（ローカル Streamable HTTP + ベアラートークン認証）をドメイン別 **29 サブモジュール群** へ体系化し、v29.0 新規 4 ツールを含む **全 180 MCP ツール** を提供。GUI・ハードウェア・AI の全操作が `CommandBus` を経由し、`Ctrl+Z` Undo/Redo・`history.jsonl` クラッシュ復旧・承認ゲート・SSIM 視覚自己検査を保証。
+* **GPU プレビュー直結スワップチェーン・並列フィルムストリップ/4 段階波形ピラミッド・3DGS/NeRF・Dolby Atmos ADM BWF（v15.0）:** Direct Zero-Copy Surface Present（全 28 本組み込み WGSL Naga 一括検証）、`std::thread::scope` 並列フィルムストリップ＆4 段階波形ピラミッド、3DGS `.ply` EWA 楕円体ガウス α ソート＆簡易 NeRF レイマーチ、Dolby Atmos 互換 ADM BWF (`bext`/`axml`/`chna`) 7.1.4/5.1.2 ＆ バイノーラル HRTF モニタ。
+* **Tri-Workspace UX（3 空間）× 6 スタジオ Hub 統合 ＆ `Ctrl+K` ファジー検索コマンドパレット:** 「メイン編集空間」「モーション合成空間」「ノード合成空間」の **3 空間を維持** しつつ、v0.9〜v30.0 **全 140 実装済み機能** を制作ロール別の **6 スタジオ Hub（`Edit` / `VFX & Motion` / `Color` / `Audio` / `AI & Collab` / `Deliver`）** へ機能ゼロ欠落で完全統合。**`Ctrl+K` ファジー検索コマンドパレット**（日英・`#1`〜`#140`・MRU 優先）から全ツールへ 1 秒で到達できます。
+* **内蔵 MCP ドメイン別モジュール分割（全 184 MCP ツール / 30 ドメイン・完全オフライン AI 連携）:** 内蔵 MCP サーバー（ローカル Streamable HTTP + ベアラートークン認証）をドメイン別 **30 サブモジュール群** へ体系化し、v30.0 新規 4 ツールを含む **全 184 MCP ツール** を提供。GUI・ハードウェア・AI の全操作が `CommandBus` を経由し、`Ctrl+Z` Undo/Redo・`history.jsonl` クラッシュ復旧・承認ゲート・SSIM 視覚自己検査を保証。
 
 ---
 
@@ -38,14 +39,14 @@ After Effects の**高度な表現力・アニメーション制御**、AviUtl2 
 
 | クレート | 役割 |
 | :--- | :--- |
-| `crates/core` (`ve-core`) | 有理数タイムベース、**v29.0 プロ・クロマキーヤー・ショット連続性監査・DAW 交換・WebRTC 試写ルーム（`v290_keyer_continuity_daw_webrtc`）**、v28.0〜v0.1 全コア機能、`CommandBus`（`Arc<Project>` 50% 省メモリ Undo/Redo・クラッシュ復旧） |
+| `crates/core` (`ve-core`) | 有理数タイムベース、**v30.0 HDR ΔE2000 キャリブレーション・Git-like ブランチタイムライン・Zero-Regression ゲート・Apex 140/140 完全認定（`v300_hdr_branch_regression_apex`）**、v29.0〜v0.1 全コア機能、`CommandBus`（`Arc<Project>` 50% 省メモリ Undo/Redo・クラッシュ復旧） |
 | `crates/media` (`ve-media`) | FFmpeg / FFprobe 外部 CLI ラッパー（RTMP/RTMPS/SRT＋MKV ISO tee・SMPTE TC 抽出・HW デコード・常駐 `VideoStreamDecoder`・可変プロキシ・HDR10 PQ 10-bit HEVC・NVENC/QSV/AMF）、`symphonia` 音声デコード |
 | `crates/audio` (`ve-audio`) | プレビュー／書き出し共通 `AudioGraph`、v15.0 Dolby Atmos 互換 ADM BWF 7.1.4/5.1.2/5.1 VBAP＋最大 16 移動 3D オブジェクト＆バイノーラル HRTF モニタ（`atmos_mixer`）、v12.0 統合プロ DAW（FFT/8-Band EQ/Phase Vocoder/STEM+AAF）、オーディオ修復・ADR・5.1ch/FOA Ambisonics、ポッドキャスト、自動 BGM、Foley/SFX、AI 吹替、DSP 18 種、WASAPI 出力 |
 | `crates/plugin-api` (`ve-plugin-api`) | OSS 公開プラグイン API ＋ Pure-Rust ゼロ `unsafe` WebAssembly 1.0 サンドボックス VM ＆ v14.0 プラグインエコシステム v2（音声 DSP / トランジション / ジェネレータ / 宣言的 UI / SemVer / SHA-256 パッケージ管理 `ecosystem_v2`） |
-| `crates/render` (`ve-render`) | Linear sRGB（`Rgba16Float`）+ Premultiplied Alpha 合成、**v29.0 第 27 WGSL シェーダー `PRO_CHROMA_KEYER_V290_WGSL`・プロクロマキーヤー・連続性/DAW/WebRTC HUD（`v290_render`）**、v28.0〜v0.1 全レンダラ（全 27 本 WGSL Naga 検証済）＆ゴールデン視覚回帰テスト |
+| `crates/render` (`ve-render`) | Linear sRGB（`Rgba16Float`）+ Premultiplied Alpha 合成、**v30.0 第 28 WGSL シェーダー `HDR_DELTAE2000_V300_WGSL`・HDR キャリブレーション・ブランチ/回帰ゲート/Apex 認定 HUD（`v300_render`）**、v29.0〜v0.1 全レンダラ（全 28 本 WGSL Naga 検証済）＆ゴールデン視覚回帰テスト |
 | `crates/ai` (`ve-ai`) | 自動文字起こし 3 モード（ローカル Whisper/VAD・Gemini・Claude）、Claude 字幕文脈補正、OS 資格情報ストア、課金確認ガード、TTS ファイルペア取込＆ローカル API |
-| `crates/mcp` (`ve-mcp`) | 内蔵 MCP サーバー（ローカル Streamable HTTP `127.0.0.1` + 起動時ベアラートークン認証、**ドメイン別 29 サブモジュール分割構成 `crates/mcp/src/tools/`**、v29.0 新規 4 ツール含む **全 180 ツール**） |
-| `crates/app` (`ve-app`) | `eframe`（`wgpu`）+ `egui_dock` デスクトップアプリ（3 空間 UI・2 カラム 6 スタジオ Hub 統合ウィンドウ＆`Ctrl+K` コマンドパレット・**v29.0 プロキーヤー・連続性監査・DAW 交換・WebRTC 試写パネル**・v28.0〜v0.1 全機能統合） |
+| `crates/mcp` (`ve-mcp`) | 内蔵 MCP サーバー（ローカル Streamable HTTP `127.0.0.1` + 起動時ベアラートークン認証、**ドメイン別 30 サブモジュール分割構成 `crates/mcp/src/tools/`**、v30.0 新規 4 ツール含む **全 184 ツール**） |
+| `crates/app` (`ve-app`) | `eframe`（`wgpu`）+ `egui_dock` デスクトップアプリ（3 空間 UI・2 カラム 6 スタジオ Hub 統合ウィンドウ＆`Ctrl+K` コマンドパレット・**v30.0 HDR ΔE2000・ブランチタイムライン・Zero-Regression・Apex 140/140 認定パネル**・v29.0〜v0.1 全機能統合） |
 
 ---
 

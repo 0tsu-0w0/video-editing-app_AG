@@ -36,6 +36,7 @@ mod v260_panels;
 mod v270_panels;
 mod v280_panels;
 mod v290_panels;
+mod v300_panels;
 mod v30_panels;
 mod v40_panels;
 mod v50_panels;
@@ -94,6 +95,7 @@ use v260_panels::V260PanelsState;
 use v270_panels::V270PanelsState;
 use v280_panels::V280PanelsState;
 use v290_panels::V290PanelsState;
+use v300_panels::V300PanelsState;
 use ve_audio::{AudioEngineState, AudioGraph, WaveformPeaks};
 use ve_core::{
     AbCompareConfig, AbCompareMode, AbReferenceSource, AssetResolution, BlendMode, CommandBus,
@@ -221,6 +223,7 @@ struct EditorApp {
     v270_panels: V270PanelsState,
     v280_panels: V280PanelsState,
     v290_panels: V290PanelsState,
+    v300_panels: V300PanelsState,
     user_settings: EditorUserSettings,
     hw_decode: HwDecodeBackend,
     visuals_dirty: bool,
@@ -480,6 +483,7 @@ impl EditorApp {
             v270_panels: V270PanelsState::default(),
             v280_panels: V280PanelsState::default(),
             v290_panels: V290PanelsState::default(),
+            v300_panels: V300PanelsState::default(),
             user_settings: EditorUserSettings::default(),
             hw_decode: HwDecodeBackend::Auto,
             visuals_dirty: true,
@@ -2864,6 +2868,7 @@ impl eframe::App for EditorApp {
             &mut self.v270_panels,
             &mut self.v280_panels,
             &mut self.v290_panels,
+            &mut self.v300_panels,
             &mut hub_outcome,
         );
         self.v70_hub.show_command_palette_modal(
@@ -2994,7 +2999,7 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1480.0, 900.0])
-            .with_title("Next-Gen Hybrid Video Editor v29.0.0 Ultra (OSS Edition)"),
+            .with_title("Next-Gen Hybrid Video Editor v30.0.0 Apex (OSS Edition)"),
         wgpu_options: egui_wgpu::WgpuConfiguration::default(),
         ..Default::default()
     };

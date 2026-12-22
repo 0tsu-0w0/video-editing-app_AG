@@ -1,7 +1,7 @@
 # 機能追加ロードマップ（Future Features Roadmap）
 
 > 更新日: 2026-12-22  
-> **🚀 v29.0（#133〜#136）完了（累計 136/140 項目・全 180 MCP ツール / 29 ドメイン・全 27 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **v29.0「Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review」（#133〜#136）— プロ・クロマキーヤー＆スピル抑制／エッジデコンタミネーション（第 27 本目 WGSL `PRO_CHROMA_KEYER_V290_WGSL`）・AI ショット連続性チェッカー＆180 度ルール監査・タイムコード同期 Reaper `.rpp`/AAF 拡張 DAW 交換・低遅延 WebRTC/WHIP リモート試写ルーム** を実装しました！
+> **🏆 v30.0「Studio OS Apex Edition」（#137〜#140）完了 — 全ロードマップ 140/140 項目完全達成（全 184 MCP ツール / 30 ドメイン・全 28 本組み込み WGSL シェーダー・Pure Rust / ゼロ `unsafe` / ゼロ追加依存）**: **ハードウェア HDR キャリブレーション＆3D LUT ΔE2000 検証（第 28 本目 WGSL `HDR_DELTAE2000_V300_WGSL`）・クラッシュレス分散キャッシュ＆Git-like ブランチタイムライン・全 28 WGSL ＆ 184 MCP 回帰自動ゲート（Zero-Regression Harness）・Studio OS v30.0 Apex 完全認定スイート（140/140）** を実装しました！
 
 ## 全体マイルストーン俯瞰
 
@@ -40,7 +40,7 @@ flowchart LR
   V270["✅ v27.0 Finishing VFX, Mastering & Chapters\nレンズ歪み/アナモルフィック(25 WGSL)・3バンドTrue-Peak\n自動リップシンクViseme・4形式チャプター(172 MCP)"]
   V280["✅ v28.0 Cinema Denoise, Projection & Speech\n時間軸デノイズ(26 WGSL)・3Dカメラプロジェクション\n対話ノイズ除去・IMF差分パッケージ(176 MCP)"]
   V290["✅ v29.0 Pro Keyer, Continuity & WebRTC\nスピル抑制Pro Keyer(27 WGSL)・ショット連続性監査\nReaper/AAF連携・WebRTC試写ルーム(180 MCP)"]
-  V300["🗓 v30.0 Studio OS Apex Edition\nHDR Delta-E 2000検証(28 WGSL)・ブランチタイムライン\n回帰自動ゲート＆140/140完全認定(184 MCP)"]
+  V300["✅ v30.0 Studio OS Apex Edition\nHDR Delta-E 2000検証(28 WGSL)・ブランチタイムライン\n回帰自動ゲート＆140/140完全認定(184 MCP)"]
 
   V07 --> V08 --> V09 --> V10 --> V20 --> V21 --> V30 --> V40 --> V50 --> V60 --> V70 --> V80 --> V90 --> V100 --> V110 --> V120 --> V130 --> V140 --> V150 --> V160 --> V170 --> V180 --> V190 --> V200 --> V210 --> V220 --> V230 --> V240 --> V250 --> V260 --> V270 --> V280 --> V290 --> V300
 ```
@@ -85,7 +85,7 @@ flowchart LR
 | **v27.0** | Finishing VFX, Pro Mastering, Auto Lip-Sync & Interactive Chapters（Brown-Conrady レンズ歪み＆アナモルフィック＆25 WGSL・3 バンドマスタリング＆4x True-Peak リミッタ・JA/EN 自動リップシンク音素＆Viseme・4 形式チャプター一括オーサリング＆172 MCP） | **#125〜#128** | ✅ 完了 |
 | **v28.0** | Cinema Denoise, 3D Projection, Speech Enhancer & Supplemental IMF（時間軸 NLM/ウェーブレットデノイズ＆26 WGSL・3D カメラプロジェクション＆マット合成・対話スペクトル除去/デエッサー・IMF 差分パッケージ＆176 MCP） | **#129〜#132** | ✅ 完了 |
 | **v29.0** | Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review（スピル抑制＆エッジデコンタミ Pro Keyer＆27 WGSL・180 度ルール＆衣装連続性監査 AI・Reaper `.rpp`/AAF 拡張交換・低遅延 WebRTC/WHIP リモート試写＆180 MCP） | **#133〜#136** | ✅ 完了 |
-| **v30.0** | Studio OS v30.0 Apex Edition（HDR キャリブレーション＆Delta-E 2000 3D LUT 検証＆28 WGSL・Git-like ブランチタイムライン＆分散キャッシュ・全 28 WGSL/184 MCP 回帰ゲート・140/140 Apex 完全認定） | **#137〜#140** | 🗓 計画中 |
+| **v30.0** | Studio OS v30.0 Apex Edition（HDR キャリブレーション＆Delta-E 2000 3D LUT 検証＆28 WGSL・Git-like ブランチタイムライン＆分散キャッシュ・全 28 WGSL/184 MCP 回帰ゲート・140/140 Apex 完全認定） | **#137〜#140** | ✅ 完了 |
 
 ---
 
@@ -936,11 +936,27 @@ flowchart LR
   - `ve-core` / `ve-render`: `WebRtcReviewConfig` / `WebRtcVideoCodec`（H.264 / AV1 / VP9）/ `WebRtcReviewReport`（`Scene::webrtc_review` / `EditCommand::SetWebRtcReview`）、RFC 8829 / WHIP 準拠 SDP Offer・DTLS SHA-256 フィンガープリント・ガラス間遅延バジェット検証 `build_whip_sdp_offer` / `verify_whip_sdp_offer`、および LIVE レイテンシ HUD パス `apply_webrtc_review_hud_pass` を統合。
   - `ve-app` / `ve-mcp`: Deliver Hub 内「📡 低遅延 WebRTC / WHIP ライブプレビュー＆リモート試写ルーム (#136)」タブ、MCP `create_webrtc_whip_review_room` ツール（第 29 ドメイン `v290_keyer_continuity_daw_webrtc`・**全 180 MCP ツール / 29 ドメイン**・**全 27 本 WGSL**）、およびゴールデン視覚回帰テスト `golden_v290_keyer_continuity_daw_and_webrtc`。
 
-## 🗓 v30.0（計画中）：Studio OS v30.0 Apex Edition（#137〜#140）
-- **#137**: ハードウェア HDR キャリブレーション＆3D LUT 検証レポート（第 28 WGSL Delta-E 2000 Verifier）
-- **#138**: クラッシュレス分散キャッシュ＆プロジェクトスナップショット Git-like ブランチタイムライン
-- **#139**: 全 28 WGSL ＆ 184 MCP ツール・パフォーマンス回帰自動ゲート（Zero-Regression Harness）
-- **#140**: Studio OS v30.0 Apex 完全認定スイート（140/140 項目・全 28 WGSL・全 184 MCP ツール）
+## ✅ v30.0（実装済み）：Studio OS v30.0 Apex Edition（#137〜#140 — 全 140/140 完全達成！）
+
+### 137. ~~ハードウェア HDR キャリブレーション＆3D LUT 検証レポート（第 28 WGSL Delta-E 2000 Verifier）~~ ✅ 実装済み（v30.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `HdrCalibrationConfig` / `HdrMasteringTarget`（Rec.2020 PQ 1000 / PQ 4000 / HLG 1000 / DCI-P3 D65）/ `HdrCalibrationReport`（`Scene::hdr_calibration` / `EditCommand::SetHdrCalibration`）、ISO/CIE 11664-6 厳密 CIEDE2000 色差計算 `ciede2000_delta_e`・12 パッチ検証＆LUT SHA-256 署名 `evaluate_hdr_lut_calibration_v300`、**第 28 本目の組み込み WGSL Compute シェーダー `HDR_DELTAE2000_V300_WGSL`**、および決定論 HDR キャリブレーション＆ΔE2000 合格バッジ HUD パス `apply_hdr_calibration_v300_pass` を `RenderGraph` へ統合。
+  - `ve-app` / `ve-mcp`: Color Hub 内「🎯 ハードウェア HDR キャリブレーション＆3D LUT ΔE2000 検証 (#137)」タブ、MCP `calibrate_hdr_3d_lut_delta_e2000` ツール。
+
+### 138. ~~クラッシュレス分散キャッシュ＆プロジェクトスナップショット Git-like ブランチタイムライン~~ ✅ 実装済み（v30.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `BranchTimelineConfig` / `TimelineSnapshotNode` / `BranchMergeStrategy` / `BranchTimelineReport`（`Scene::branch_timeline` / `EditCommand::SetBranchTimeline`）、コンテンツアドレス SHA-256 スナップショット作成 `create_timeline_snapshot`・DAG 親リンク整合性＆WAL 分散キャッシュ検証 `verify_branch_timeline_dag`、およびブランチ＆キャッシュヒット率 HUD パス `apply_branch_timeline_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Edit Hub 内「🌿 Git-like ブランチタイムライン＆クラッシュレス分散キャッシュ (#138)」タブ、MCP `manage_git_branch_timeline_snapshot` ツール。
+
+### 139. ~~全 28 WGSL ＆ 184 MCP ツール・パフォーマンス回帰自動ゲート（Zero-Regression Harness）~~ ✅ 実装済み（v30.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ZeroRegressionConfig` / `RegressionGateProfile`（StrictReleaseCi / Realtime4k60Budget / Archive8k30Budget）/ `ZeroRegressionReport`（`Scene::zero_regression` / `EditCommand::SetZeroRegression`）、全 28 本 WGSL・全 184 MCP / 30 ドメイン・フレーム/メモリ予算を一括自動判定する `evaluate_zero_regression_harness`、および自動ゲート PASS HUD パス `apply_zero_regression_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 全 28 WGSL ＆ 184 MCP パフォーマンス回帰自動ゲート (#139)」タブ、MCP `run_zero_regression_harness_v30` ツール。
+
+### 140. ~~Studio OS v30.0 Apex 完全認定スイート（140/140 項目・全 28 WGSL・全 184 MCP ツール）~~ ✅ 実装済み（v30.0）
+- **実装内容**:
+  - `ve-core` / `ve-render`: `ApexCertificationConfig` / `ApexCertificationTier`（StudioOsApex140 / BroadcastMasterApex / CinemaFinishingApex）/ `ApexCertificationReport`（`Scene::apex_certification` / `EditCommand::SetApexCertification`）、140/140 ロードマップ完全達成を FIPS SHA-256 署名付きで認定する `evaluate_studio_os_v30_apex_certification`、およびゴールド認定バッジ HUD パス `apply_apex_certification_hud_pass` を統合。
+  - `ve-app` / `ve-mcp`: Deliver Hub 内「👑 Studio OS v30.0 Apex 完全認定スイート (#140)」タブ、MCP `certify_studio_os_v30_apex` ツール（第 30 ドメイン `v300_hdr_branch_regression_apex`・**全 184 MCP ツール / 30 ドメイン**・**全 28 本 WGSL**）、およびゴールデン視覚回帰テスト `golden_v300_hdr_branch_regression_and_apex_certified`。
 
 ---
 

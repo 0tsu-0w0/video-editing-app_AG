@@ -29,6 +29,7 @@
 //! - `v270_lens_mastering_lipsync_chapters`: レンズ歪み＆アナモルフィック（25th WGSL）・3バンドマスタリング＆True-Peak・自動リップシンク Viseme・インタラクティブチャプター
 //! - `v280_denoise_projection_speech_imf`: 時間軸デノイズ（26th WGSL）・3D カメラプロジェクション・対話修復デエッサー／デリバーブ・Supplemental IMP
 //! - `v290_keyer_continuity_daw_webrtc`: プロ・クロマキーヤー（27th WGSL）・AI ショット連続性監査・Reaper/AAF DAW 交換・WebRTC/WHIP リモート試写
+//! - `v300_hdr_branch_regression_apex`: Studio OS v30.0 Apex Edition — HDR ΔE2000（28th WGSL）・Git-like ブランチタイムライン・Zero-Regression ゲート・140/140 完全認定
 
 mod ai_collab;
 mod audio_voice;
@@ -55,6 +56,7 @@ mod v260_playout_lto_bench_certified;
 mod v270_lens_mastering_lipsync_chapters;
 mod v280_denoise_projection_speech_imf;
 mod v290_keyer_continuity_daw_webrtc;
+mod v300_hdr_branch_regression_apex;
 mod v70_unified;
 mod v80_cinema_audio;
 mod v90_broadcast_ecosystem;
@@ -308,6 +310,11 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
             v290_keyer_continuity_daw_webrtc::DOMAIN_LABEL,
             v290_keyer_continuity_daw_webrtc::definitions(),
         ),
+        (
+            v300_hdr_branch_regression_apex::DOMAIN_ID,
+            v300_hdr_branch_regression_apex::DOMAIN_LABEL,
+            v300_hdr_branch_regression_apex::definitions(),
+        ),
     ];
 
     groups
@@ -324,9 +331,9 @@ pub fn tool_domain_catalog() -> Vec<McpDomainSummary> {
         .collect()
 }
 
-/// 全ドメインの MCP ツール定義（全 180 ツール / 29 ドメイン）を JSON 配列として返す
+/// 全ドメインの MCP ツール定義（全 184 ツール / 30 ドメイン）を JSON 配列として返す
 pub fn tool_definitions() -> Value {
-    let mut tools = Vec::with_capacity(180);
+    let mut tools = Vec::with_capacity(184);
     tools.extend(edit_nle::definitions());
     tools.extend(vfx_motion::definitions());
     tools.extend(color_finishing::definitions());
@@ -356,6 +363,7 @@ pub fn tool_definitions() -> Value {
     tools.extend(v270_lens_mastering_lipsync_chapters::definitions());
     tools.extend(v280_denoise_projection_speech_imf::definitions());
     tools.extend(v290_keyer_continuity_daw_webrtc::definitions());
+    tools.extend(v300_hdr_branch_regression_apex::definitions());
     Value::Array(tools)
 }
 
@@ -457,6 +465,9 @@ pub fn call_tool(session: &SharedEditorSession, name: &str, args: &Value) -> Res
         return res;
     }
     if let Some(res) = v290_keyer_continuity_daw_webrtc::try_call(&mut guard, fps, name, args) {
+        return res;
+    }
+    if let Some(res) = v300_hdr_branch_regression_apex::try_call(&mut guard, fps, name, args) {
         return res;
     }
 

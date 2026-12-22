@@ -1,5 +1,25 @@
 # Changelog
 
+## [30.0.0] - 2026-12-22
+
+**v30.0「Studio OS Apex Edition」（#137〜#140）** を実装し、**ロードマップ全 140/140 項目を完全達成** しました（**全 184 MCP ツール / 30 ドメイン・全 28 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。
+
+### #137 ハードウェア HDR キャリブレーション＆3D LUT 検証レポート（第 28 WGSL Delta-E 2000 Verifier）
+* `ve-core` / `ve-render`: `v300_hdr_branch_regression_apex` / `v300_render` — `HdrCalibrationConfig` / `HdrMasteringTarget`（Rec.2020 PQ 1000 / PQ 4000 / HLG 1000 / DCI-P3 D65）（`Scene::hdr_calibration` / `EditCommand::SetHdrCalibration`）、ISO/CIE 11664-6 厳密 CIEDE2000 色差算出 `ciede2000_delta_e`・12 パッチ検証＆LUT SHA-256 署名 `evaluate_hdr_lut_calibration_v300`、**第 28 本目の組み込み WGSL Compute シェーダー `HDR_DELTAE2000_V300_WGSL`**（全 28 本 Naga 静的検証済）、および決定論 HDR キャリブレーション＆ΔE2000 HUD パス `apply_hdr_calibration_v300_pass` を `RenderGraph` へ統合
+* `ve-app` / `ve-mcp`: Color Hub 内「🎯 ハードウェア HDR キャリブレーション＆3D LUT ΔE2000 検証 (#137)」タブ、MCP `calibrate_hdr_3d_lut_delta_e2000` ツールを追加
+
+### #138 クラッシュレス分散キャッシュ＆プロジェクトスナップショット Git-like ブランチタイムライン
+* `ve-core` / `ve-render`: `BranchTimelineConfig` / `TimelineSnapshotNode` / `BranchMergeStrategy`（`Scene::branch_timeline` / `EditCommand::SetBranchTimeline`）、コンテンツアドレス SHA-256 スナップショット生成 `create_timeline_snapshot`・DAG 親リンク整合性＆WAL 分散キャッシュ検証 `verify_branch_timeline_dag`、およびブランチ＆キャッシュ HUD パス `apply_branch_timeline_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Edit Hub 内「🌿 Git-like ブランチタイムライン＆クラッシュレス分散キャッシュ (#138)」タブ、MCP `manage_git_branch_timeline_snapshot` ツールを追加
+
+### #139 全 28 WGSL ＆ 184 MCP ツール・パフォーマンス回帰自動ゲート（Zero-Regression Harness）
+* `ve-core` / `ve-render`: `ZeroRegressionConfig` / `RegressionGateProfile`（StrictReleaseCi / Realtime4k60Budget / Archive8k30Budget）（`Scene::zero_regression` / `EditCommand::SetZeroRegression`）、全 28 WGSL・全 184 MCP / 30 ドメイン・フレーム/メモリ予算を一括ゲート判定する `evaluate_zero_regression_harness`、および自動ゲート PASS HUD パス `apply_zero_regression_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「🛡 全 28 WGSL ＆ 184 MCP パフォーマンス回帰自動ゲート (#139)」タブ、MCP `run_zero_regression_harness_v30` ツールを追加
+
+### #140 Studio OS v30.0 Apex 完全認定スイート（140/140・全 28 WGSL・全 184 MCP ツール）
+* `ve-core` / `ve-render`: `ApexCertificationConfig` / `ApexCertificationTier`（StudioOsApex140 / BroadcastMasterApex / CinemaFinishingApex）（`Scene::apex_certification` / `EditCommand::SetApexCertification`）、140/140 ロードマップ完全達成証明書 SHA-256 発行 `evaluate_studio_os_v30_apex_certification`、およびゴールド認定バッジ HUD パス `apply_apex_certification_hud_pass` を統合
+* `ve-app` / `ve-mcp`: Deliver Hub 内「👑 Studio OS v30.0 Apex 完全認定スイート (#140)」タブ、MCP `certify_studio_os_v30_apex` ツール（第 30 ドメイン `v300_hdr_branch_regression_apex`・**全 184 MCP ツール / 30 ドメイン**）、およびゴールデン視覚回帰テスト `golden_v300_hdr_branch_regression_and_apex_certified` を追加
+
 ## [29.0.0] - 2026-12-22
 
 **v29.0「Pro Chroma Keyer, Continuity AI, DAW Interchange & WebRTC Review」（#133〜#136）** を実装しました（累計 **136/140 項目完了・全 180 MCP ツール / 29 ドメイン・全 27 本組み込み WGSL シェーダー**・Pure Rust / ゼロ `unsafe` / `Cargo.toml`・`Cargo.lock` 無変更）。

@@ -448,6 +448,11 @@ pub fn build_shorts_clip_scene_command(
         shot_continuity: crate::v290_keyer_continuity_daw_webrtc::ShotContinuityConfig::default(),
         daw_interchange: crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig::default(),
         webrtc_review: crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig::default(),
+        hdr_calibration: crate::v300_hdr_branch_regression_apex::HdrCalibrationConfig::default(),
+        branch_timeline: crate::v300_hdr_branch_regression_apex::BranchTimelineConfig::default(),
+        zero_regression: crate::v300_hdr_branch_regression_apex::ZeroRegressionConfig::default(),
+        apex_certification:
+            crate::v300_hdr_branch_regression_apex::ApexCertificationConfig::default(),
         layers: new_layers,
     };
 

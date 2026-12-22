@@ -37,6 +37,7 @@ pub mod v260_render;
 pub mod v270_render;
 pub mod v280_render;
 pub mod v290_render;
+pub mod v300_render;
 pub mod v60_render;
 pub mod v80_render;
 pub mod v90_render;
@@ -198,6 +199,10 @@ pub use v280_render::{
 pub use v290_render::{
     PRO_CHROMA_KEYER_V290_WGSL, apply_daw_interchange_hud_pass, apply_pro_chroma_keyer_v290_pass,
     apply_shot_continuity_hud_pass, apply_webrtc_review_hud_pass,
+};
+pub use v300_render::{
+    HDR_DELTAE2000_V300_WGSL, apply_apex_certification_hud_pass, apply_branch_timeline_hud_pass,
+    apply_hdr_calibration_v300_pass, apply_zero_regression_hud_pass,
 };
 pub use ve_core::{VisualDiffCriteria, VisualDiffVerifyReport};
 pub use vfx_track::{

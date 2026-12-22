@@ -2164,6 +2164,18 @@ pub struct Scene {
     /// v29.0 #136: 低遅延 WebRTC/WHIP リモート試写ルーム設定
     #[serde(default)]
     pub webrtc_review: crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig,
+    /// v30.0 #137: ハードウェア HDR キャリブレーション＆3D LUT ΔE2000 検証設定
+    #[serde(default)]
+    pub hdr_calibration: crate::v300_hdr_branch_regression_apex::HdrCalibrationConfig,
+    /// v30.0 #138: クラッシュレス分散キャッシュ＆Git-like ブランチタイムライン設定
+    #[serde(default)]
+    pub branch_timeline: crate::v300_hdr_branch_regression_apex::BranchTimelineConfig,
+    /// v30.0 #139: 全 28 WGSL ＆ 184 MCP 回帰自動ゲート設定
+    #[serde(default)]
+    pub zero_regression: crate::v300_hdr_branch_regression_apex::ZeroRegressionConfig,
+    /// v30.0 #140: Studio OS v30.0 Apex 完全認定スイート設定
+    #[serde(default)]
+    pub apex_certification: crate::v300_hdr_branch_regression_apex::ApexCertificationConfig,
     pub layers: Vec<Layer>,
 }
 
@@ -2283,6 +2295,14 @@ impl Scene {
                 crate::v290_keyer_continuity_daw_webrtc::DawInterchangeConfig::default(),
             webrtc_review:
                 crate::v290_keyer_continuity_daw_webrtc::WebRtcReviewConfig::default(),
+            hdr_calibration:
+                crate::v300_hdr_branch_regression_apex::HdrCalibrationConfig::default(),
+            branch_timeline:
+                crate::v300_hdr_branch_regression_apex::BranchTimelineConfig::default(),
+            zero_regression:
+                crate::v300_hdr_branch_regression_apex::ZeroRegressionConfig::default(),
+            apex_certification:
+                crate::v300_hdr_branch_regression_apex::ApexCertificationConfig::default(),
             layers: vec![
                 Layer::new("Layer 1"),
                 Layer::new("Layer 2"),
